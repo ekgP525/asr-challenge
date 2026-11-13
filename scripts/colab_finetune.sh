@@ -3,7 +3,8 @@
 #   MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=<user>/campusvoice-rt-s3-0.6b nohup bash scripts/colab_finetune.sh > ft.log 2>&1 &
 # Prerequisites: data/train/train.jsonl + dev.jsonl (data/scripts/build_train_set.py), `huggingface-cli login`
 # (write token) so the checkpoint can be uploaded, qwen-asr installed.
-# Re-running resumes from the last checkpoint in $OUT (--resume 1).
+# Re-running resumes from the last checkpoint in $OUT (--resume 1). SKIP_TRAIN=1 skips training and only
+# repairs/tests/uploads the last checkpoint.
 set -eu
 cd "$(dirname "$0")/.."
 MODEL="${MODEL:-Qwen/Qwen3-ASR-0.6B}"
@@ -20,14 +21,32 @@ if [ ! -f "$SFT_DIR/finetuning/qwen3_asr_sft.py" ]; then
 fi
 python -c "import flash_attn" 2>/dev/null || echo "note: flash-attn not installed; training uses the default attention (slower, more memory)"
 mkdir -p "$OUT"
-echo "== train $(date) model=$MODEL out=$OUT bs=$BS ga=$GA lr=$LR epochs=$EPOCHS"
-python "$SFT_DIR/finetuning/qwen3_asr_sft.py" \
-  --model_path "$MODEL" --train_file "$TRAIN" --eval_file "$DEV" --output_dir "$OUT" \
-  --batch_size "$BS" --grad_acc "$GA" --lr "$LR" --epochs "$EPOCHS" \
-  --save_strategy steps --save_steps "$SAVE_STEPS" --save_total_limit 2 --log_steps 10 \
-  --num_workers 4 --resume 1
+# The SFT script copies config/processor/tokenizer files from --model_path into every checkpoint with
+# os.path.exists(), so a Hub id ("Qwen/...") silently copies nothing. Resolve the base model to a local
+# snapshot first (same HF cache that from_pretrained uses, so no extra download).
+BASE_LOCAL=$(python - "$MODEL" <<'PY'
+import os, sys
+from huggingface_hub import snapshot_download
+m = sys.argv[1]
+print(m if os.path.isdir(m) else snapshot_download(m))
+PY
+)
+echo "== base model files: $BASE_LOCAL"
+if [ "${SKIP_TRAIN:-0}" != 1 ]; then
+  echo "== train $(date) model=$MODEL out=$OUT bs=$BS ga=$GA lr=$LR epochs=$EPOCHS"
+  python "$SFT_DIR/finetuning/qwen3_asr_sft.py" \
+    --model_path "$BASE_LOCAL" --train_file "$TRAIN" --eval_file "$DEV" --output_dir "$OUT" \
+    --batch_size "$BS" --grad_acc "$GA" --lr "$LR" --epochs "$EPOCHS" \
+    --save_strategy steps --save_steps "$SAVE_STEPS" --save_total_limit 2 --log_steps 10 \
+    --num_workers 4 --resume 1
+fi
 LAST=$(ls -d "$OUT"/checkpoint-* | sort -t- -k2 -n | tail -1)
 echo "== last checkpoint: $LAST"
+# belt and braces: make sure the checkpoint is self-contained (also repairs checkpoints from older runs)
+for fn in config.json generation_config.json preprocessor_config.json processor_config.json tokenizer_config.json \
+          tokenizer.json special_tokens_map.json chat_template.json merges.txt vocab.json; do
+  [ -f "$LAST/$fn" ] || { [ -f "$BASE_LOCAL/$fn" ] && cp "$BASE_LOCAL/$fn" "$LAST/" && echo "   added $fn"; }
+done
 # quick sanity: offline transcription of one dev file with the fine-tuned weights
 python - "$LAST" "$DEV" <<'PY'
 import json, sys, torch
