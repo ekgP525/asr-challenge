@@ -80,7 +80,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | S2 | 위와 같은 엔드포인터 + Qwen3-ASR-1.7B | 측정 완료: 18.46, 0 dB 반복 루프 1건 |
 | S2b | S2 + 반복 가드 (인식기·엔드포인터 동일) | L4 측정 대기 (S2 기록에 가드만 적용한 추정 15.30, 0 dB 38.2 → 25.5) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4 측정 대기 (추정 15.95) |
-| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 1차 학습 실패 분석 후 재학습 중 (5절) |
+| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 2차 학습: 오프라인은 기본보다 좋아졌지만 스트리밍은 붕괴 → 잘린 오디오 쌍으로 3차 학습 중 (5절) |
 | W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | L4 측정 대기 |
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | L4 측정 대기 |
 | V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | L4 측정 대기 |
@@ -150,7 +150,9 @@ SNR은 −3~20 dB 연속, 15%는 clean이다.
 ```bash
 python data/scripts/build_train_set.py noise --per-category 150
 python data/scripts/build_train_set.py speech --workers 10           # data/train/train.jsonl (Qwen SFT 형식), dev/
-MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=<user>/campusvoice-rt-s3-0.6b bash scripts/colab_finetune.sh
+python data/scripts/build_prefix_set.py align                          # 강제 정렬 단어 시각 (GPU)
+python data/scripts/build_prefix_set.py cut --per-utt 1                # 잘린 오디오 쌍 + train_v3.jsonl
+TRAIN=data/train/train_v3.jsonl RUN=v3 MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=<user>/campusvoice-rt-s3-0.6b bash scripts/colab_finetune.sh
 ```
 
 학습은 Qwen3-ASR 공식 `finetuning/qwen3_asr_sft.py`(전체 파라미터 SFT)를 `scripts/sft_patched.py`로 감싸서 돌리고, 마지막
@@ -165,4 +167,23 @@ MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=<user>/campusvoice-rt-s3-0.6b bash scripts/col
 - **완결 문장만 학습하면 스트리밍이 무너진다.** qwen-asr 스트리밍은 0.5 s마다 "지금까지의 부분 오디오"를 전사하고 앞부분을 확정한다.
   완결 문장만 본 모델은 2 s 조각에도 문장을 지어서 끝맺고(기본: "이제 과학적 데이터가." / 학습 후: "이제 과학적 데이터가 거리"),
   그 환각이 확정되어 dev 스트리밍 CER 57.8%(기본 9.7%)가 됐다. 대책: 강제 정렬(Qwen3-ForcedAligner)로 단어 시각을 얻어
-  **잘린 오디오 + 그 시점까지의 텍스트** 쌍을 학습셋에 섞는다(진행 중).
+  **잘린 오디오 + 그 시점까지의 텍스트** 쌍을 학습셋에 섞는다(아래 3차 학습).
+
+### 2차 학습(2026-12-04, L4, collator 수정)에서 확인한 것
+
+- collator 수정은 맞았다. 첫 배치 라벨이 정답 텍스트 + `<|im_end|>`만 남고(`[sft_patched]` 로그), 시작 loss 3.8(1차 50),
+  eval_loss 0.177 → 0.175. **오프라인 dev noisy CER 5.35%로 기본 0.6B(5.87%)보다 좋아졌다**(clean 2.00, snr0 10.60).
+- 그런데 **스트리밍 dev CER은 92.3%**(1차 57.8%, 기본 S1b 9.9%)로 더 나빠졐다. 예측을 보면 첫 0.5~1 s 조각에 오디오와 무관한
+  완결 문장("이런 식으로 계속해서 데이터를 수집하고 분석해 나가고 있습니다.")을 지어내고, 그것이 확정 접두로 굳어 뒤까지 끌고 간다.
+  같은 GPU에서 S3 측정이 S1b의 5배(2 h 37 m vs 30 m) 걸린 것도 생성이 길어졌다는 증거다. 학습이 제대로 될수록 "문장을 끝까지
+  쓰는" 사전이 강해지므로 완결 문장만으로는 스트리밍 모델을 만들 수 없다는 결론.
+- 운영 교훈: `--resume 1`을 기본으로 두면 같은 출력 폴더의 끝난 체크포인트를 이어받아 0 step으로 끝나고 옛 가중치를 다시 올릴 수
+  있다. 이제 실행마다 `RUN` 태그 폴더를 쓰고 `RESUME=1`을 줄 때만 이어받는다.
+
+### 3차 학습(v3): 잘린 오디오 쌍
+
+`data/scripts/build_prefix_set.py`. `align`은 Qwen3-ForcedAligner-0.6B로 학습 발화의 단어 시각을 **깨끗한 원본 음성**에서 구해
+lead 패딩(`speech_start`)만큼 밀고, 범위를 벗어나거나 역행하는 정렬은 버린다. `cut`은 발화마다 시뮬레이터와 같은 조건의 조각을
+만든다: 시작은 발화 시작 직전(VAD 시작 흔들림 0~0.4 s), 길이는 0.5 s 청크의 정수배, 끝은 발화가 끝나기 전. 정답은 **끝이 cut −
+0.1 s 이전인 단어까지의 원문**(없으면 빈 문자열, 모두 들렸으면 전체 문장). 원본 23.7k행 + 잘린 쌍 23.7k행을 섞어 `train_v3.jsonl`.
+빈 정답 행은 "아직 알아들을 말이 없으면 쓰지 않는다"를 가르친다.

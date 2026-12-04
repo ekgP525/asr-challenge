@@ -132,3 +132,20 @@ def test_mock_runner_with_custom_endpointer(tmp_path):
                     "--out-md", str(rd / "lb.md"), "--out-json", str(rd / "lb.json"), "--no-plot"], check=True, cwd=ROOT)
     md = (rd / "lb.md").read_text(encoding="utf-8")
     assert "| Endpointer |" in md and "custom:participants.energy_endpointer.EnergyEndpointer" in md
+
+
+def test_smart_turn_endpointer_ends_inside_the_fed_audio():
+    pytest.importorskip("onnxruntime")
+    pytest.importorskip("transformers")
+    sf = pytest.importorskip("soundfile")
+    wav = os.path.join(ROOT, "data", "eval", "audio", "clean", "zeroth_0000.wav")
+    if not os.path.exists(wav):
+        pytest.skip("no evaluation audio")
+    audio, sr = sf.read(wav, dtype="float32")
+    cfg = load_config()
+    with open(os.path.join(ROOT, "participants", "S4.json"), encoding="utf-8") as f:
+        ep = build_endpointer(cfg, json.load(f)["endpointer"])
+    rec = run_streaming(audio, sr, {"id": "x", "speech_start": 1.0, "speech_end": len(audio) / sr - 1.0}, Echo(), cfg, ep)
+    assert rec.vad_start is not None and rec.vad_end is not None
+    assert rec.vad_start < rec.vad_end <= len(audio) / sr
+    assert rec.t_final >= rec.vad_end        # the model's CPU time is charged, never refunded

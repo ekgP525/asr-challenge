@@ -1,0 +1,24 @@
+{
+  "system_id": "S4",
+  "model": "Qwen/Qwen3-ASR-0.6B",
+  "mode": "streaming",
+  "description": "S1 recognizer with the Smart Turn endpointer (pause found by Silero, end decided by pipecat-ai/smart-turn-v3.2; probe after 400 ms, complete >= 0.9, unconditional end at 600 ms). Parameters chosen on the campus scenario set; projected onto the recorded B4 run it is faster but cuts more (est. noisy CER 22.8), so it is not expected to beat S1",
+  "backend": "vllm",
+  "gpu_memory_utilization": 0.8,
+  "max_new_tokens": 256,
+  "streaming": {
+    "chunk_sec": 0.5,
+    "unfixed_chunk_num": 2,
+    "unfixed_token_num": 5
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.smart_turn_endpointer",
+    "class": "SmartTurnEndpointer",
+    "params": {
+      "probe_silence_ms": 400,
+      "complete_threshold": 0.9,
+      "max_silence_ms": 600
+    }
+  }
+}
