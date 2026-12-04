@@ -27,6 +27,7 @@ baseline/
   configs/B1..B4.json
 data/
   eval/                   manifest_clean_<source>.jsonl (클린 중간), manifest.jsonl (최종), clean_subset_ids_<source>.txt
+                          campus_sentences.tsv, manifest_campus.jsonl: 학사 용어 질문 100문장 TTS 시나리오 세트 (순위 제외)
                           오디오(919 MB)는 HF Datasets: https://huggingface.co/datasets/ekgP115/campusvoice-rt-eval
   noise_list.csv          사용 잡음 클립 160개 + 개별 라이선스
   LICENSES/               FSD50K 출처 표기 (생성)
@@ -35,6 +36,7 @@ data/
     filter_noise.py       FSD50K CC0·CC BY 필터, 4범주 선택, 클립만 다운로드
     p56.py                ITU-T P.56 활성 음성 레벨
     mix_noise.py          SNR 4조건 합성, 앞뒤 1 s 잡음 패딩, 시드 고정
+    synth_tts.py          시나리오 세트: 문장을 Qwen3-TTS로 합성, Whisper 받아쓰기로 검수
     upload_hf.py          평가셋 Hugging Face Datasets 업로드
     build_train_set.py    참가 시스템 학습셋 (train split + 평가셋과 겹치지 않는 잡음, Qwen SFT jsonl)
     common.py

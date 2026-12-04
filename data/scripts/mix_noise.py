@@ -1,6 +1,9 @@
 """Build the evaluation set: clean + SNR 20/10/5/0 dB outdoor-noise versions of every source utterance.
 
-For each utterance in data/eval/manifest_clean_*.jsonl:
+    python data/scripts/mix_noise.py                                       # main set (fleurs + zeroth)
+    python data/scripts/mix_noise.py --sources campus --out manifest_campus.jsonl
+
+For each utterance in data/eval/manifest_clean_<source>.jsonl of every --sources entry:
   * pad 1 s (--pad) before and after the utterance; noisy conditions get noise over
     the whole padded length, so the endpointer has to find the end of speech inside
     noise. The clean condition gets a seeded Gaussian microphone noise floor at
@@ -22,13 +25,16 @@ For each utterance in data/eval/manifest_clean_*.jsonl:
 
 Outputs
   data/eval/audio/{clean,snr20,snr10,snr5,snr0}/<id>.wav      16 kHz mono PCM16
-  data/eval/manifest.jsonl                                     one row per file
+  data/eval/manifest.jsonl (--out)                             one row per file
+
+The main set is fixed to MAIN_SOURCES. Other sources (the TTS campus scenario set,
+data/scripts/synth_tts.py) are built into their own manifest so that the ranked
+evaluation set does not change when a source is added.
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import glob
 import os
 import random
 import sys
@@ -41,6 +47,7 @@ from common import ROOT, SR, read_jsonl, read_wav, write_jsonl, write_wav  # noq
 from p56 import active_speech_level, rms_db  # noqa: E402
 
 SNRS = [20, 10, 5, 0]
+MAIN_SOURCES = ["fleurs", "zeroth"]
 XFADE_S = 0.05
 PEAK = 0.99
 
@@ -80,6 +87,8 @@ def main(argv=None):
     ap.add_argument("--clean-floor", type=float, default=-60.0, help="clean-condition noise floor (dBov RMS)")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--snrs", default=",".join(map(str, SNRS)))
+    ap.add_argument("--sources", default=",".join(MAIN_SOURCES), help="comma list of manifest_clean_<source>.jsonl to mix")
+    ap.add_argument("--out", default="manifest.jsonl", help="output manifest name inside --eval-dir")
     ap.add_argument("--limit", type=int, default=None)
     args = ap.parse_args(argv)
     snrs = [int(s) for s in args.snrs.split(",")]
@@ -95,8 +104,8 @@ def main(argv=None):
         return cache[rel]
 
     src_rows = []
-    for p in sorted(glob.glob(os.path.join(args.eval_dir, "manifest_clean_*.jsonl"))):
-        src_rows.extend(read_jsonl(p))
+    for src in args.sources.split(","):
+        src_rows.extend(read_jsonl(os.path.join(args.eval_dir, f"manifest_clean_{src}.jsonl")))
     if args.limit:
         src_rows = src_rows[: args.limit]
     print(f"{len(src_rows)} source utterances")
@@ -160,7 +169,7 @@ def main(argv=None):
         if (k + 1) % 50 == 0:
             print(f"{k + 1}/{len(src_rows)}", flush=True)
 
-    out = os.path.join(args.eval_dir, "manifest.jsonl")
+    out = os.path.join(args.eval_dir, args.out)
     m = write_jsonl(out, out_rows)
     print(f"wrote {m} rows -> {out}; {clipped} mixtures scaled to avoid clipping")
 

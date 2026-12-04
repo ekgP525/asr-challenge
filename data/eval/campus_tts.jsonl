@@ -1,0 +1,100 @@
+{"id": "R01", "text": "수강신청 언제부터 시작해?", "voice": "sohee", "attempt": 0, "seed": 795122327, "duration": 2.24, "check_cer": 0.0, "check_text": "수강 신청 언제부터 시작해?"}
+{"id": "R02", "text": "수강신청 장바구니에 담아 둔 과목은 자동으로 신청되는 거야?", "voice": "ryan", "attempt": 0, "seed": 2151440064, "duration": 5.36, "check_cer": 0.0, "check_text": "수강신청 장바구니에 담아둔 과목은 자동으로 신청되는 거야."}
+{"id": "R03", "text": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?", "voice": "serena", "attempt": 0, "seed": 3719671305, "duration": 6.88, "check_cer": 0.0, "check_text": "수강 정정기간에 과목을 바꾸고 싶은데… 정원이 다 찼으면 어떻게 해야 돼?"}
+{"id": "R04", "text": "수강철회는 언제까지 할 수 있나요?", "voice": "aiden", "attempt": 1, "seed": 1448985645, "duration": 2.4, "check_cer": 0.0, "check_text": "수강 철회는 언제까지 할 수 있나요?"}
+{"id": "R05", "text": "이번 학기에 최대 몇 학점까지 들을 수 있어요?", "voice": "vivian", "attempt": 0, "seed": 1278320920, "duration": 3.28, "check_cer": 0.0, "check_text": "이번 학기에 최대 몇 학점까지 들을 수 있어요?"}
+{"id": "R06", "text": "계절학기 수강신청은 따로 하는 건가요?", "voice": "uncle_fu", "attempt": 0, "seed": 2946855203, "duration": 2.96, "check_cer": 0.0, "check_text": "계절학기 수강 신청은 따로 하는 건가요?"}
+{"id": "R07", "text": "선수과목을 안 들었는데, 이 과목을 신청해도 되나요?", "voice": "sohee", "attempt": 0, "seed": 3137443958, "duration": 4.96, "check_cer": 0.0, "check_text": "선수 과목을 안 들었는데 이 과목을 신청해도 되나요?"}
+{"id": "R08", "text": "강의계획서 볼 수 있는 곳 좀 알려 줘.", "voice": "ryan", "attempt": 0, "seed": 2192976895, "duration": 3.04, "check_cer": 0.0, "check_text": "강의 계획서 볼 수 있는 곳 좀 알려줘."}
+{"id": "R09", "text": "재수강하면 이전 성적은 어떻게 처리돼요?", "voice": "serena", "attempt": 0, "seed": 1316153165, "duration": 2.72, "check_cer": 0.0, "check_text": "재수강하면 이전 성적은 어떻게 처리돼요?"}
+{"id": "R10", "text": "초과 학점 신청은 평점이 얼마 이상이어야 가능해요?", "voice": "aiden", "attempt": 0, "seed": 2801858996, "duration": 3.84, "check_cer": 0.0, "check_text": "초과 학점 신청은 평점이 얼마 이상이어야 가능해요?"}
+{"id": "G01", "text": "성적 확인은 언제부터 할 수 있어?", "voice": "vivian", "attempt": 1, "seed": 1905159138, "duration": 2.4, "check_cer": 0.0, "check_text": "성적 확인은 언제부터 할 수 있어?"}
+{"id": "G02", "text": "성적 이의신청은 어디에서 하는 거예요?", "voice": "uncle_fu", "attempt": 1, "seed": 3372085116, "duration": 2.88, "check_cer": 0.0, "check_text": "성적 이의 신청은 어디에서 하는 거예요?"}
+{"id": "G03", "text": "평점 평균이 삼 점 오를 넘으면 성적우수 장학금을 받을 수 있나요?", "voice": "sohee", "attempt": 0, "seed": 2006330365, "duration": 5.04, "check_cer": 0.0, "check_text": "평점 평균이 3.5를 넘으면 성적우수 장학금을 받을 수 있나요?"}
+{"id": "G04", "text": "학사경고를 받으면 어떻게 되는 거야?", "voice": "ryan", "attempt": 0, "seed": 534753786, "duration": 2.72, "check_cer": 0.0, "check_text": "학사 경고를 받으면 어떻게 되는 거야?"}
+{"id": "G05", "text": "학사경고가 누적되면 제적될 수도 있다고 들었는데, 맞아요?", "voice": "serena", "attempt": 1, "seed": 3649943776, "duration": 5.52, "check_cer": 0.0, "check_text": "학사 경고가 누적되면 제적될 수도 있다고 들었는데 맞아요?"}
+{"id": "G06", "text": "상대평가 과목이랑 절대평가 과목은 어떻게 구분해요?", "voice": "aiden", "attempt": 0, "seed": 1658934743, "duration": 4.0, "check_cer": 0.0, "check_text": "상대평가 과목이랑 절대평가 과목은 어떻게 구분해요?"}
+{"id": "G07", "text": "출석 점수는 성적에 몇 퍼센트 반영돼요?", "voice": "vivian", "attempt": 2, "seed": 61947194, "duration": 3.12, "check_cer": 0.0, "check_text": "출석 점수는 성적에 몇 퍼센트 반영돼요?"}
+{"id": "G08", "text": "이번 학기 성적표는 어디에서 출력해?", "voice": "uncle_fu", "attempt": 0, "seed": 2360076748, "duration": 2.64, "check_cer": 0.0, "check_text": "이번 학기 성적표는 어디에서 출력해?"}
+{"id": "G09", "text": "재수강한 과목은 최고 성적이 제한된다던데, 정말이야?", "voice": "sohee", "attempt": 0, "seed": 2404519083, "duration": 5.2, "check_cer": 0.0, "check_text": "재수강한 과목은 최고 성적이 제한된다던데, 정말이야?"}
+{"id": "G10", "text": "직전 학기 평점이 사 점 영 이상이면 몇 학점까지 더 신청할 수 있어요?", "voice": "ryan", "attempt": 0, "seed": 3053026908, "duration": 5.36, "check_cer": 0.0, "check_text": "직전 학기 평점이 4.0 이상이면 몇 학점까지 더 신청할 수 있어요?"}
+{"id": "L01", "text": "휴학 신청하고 싶은데, 언제까지 해야 돼요?", "voice": "serena", "attempt": 0, "seed": 2336951047, "duration": 3.36, "check_cer": 0.0, "check_text": "휴학 신청하고 싶은데 언제까지 해야 돼요?"}
+{"id": "L02", "text": "군휴학을 하려면 어떤 서류가 필요해?", "voice": "aiden", "attempt": 0, "seed": 2984232802, "duration": 2.88, "check_cer": 0.0, "check_text": "군 휴학을 하려면 어떤 서류가 필요해?"}
+{"id": "L03", "text": "일반휴학은 최대 몇 학기까지 할 수 있나요?", "voice": "vivian", "attempt": 0, "seed": 2240096670, "duration": 3.6, "check_cer": 0.0, "check_text": "일반 휴학은 최대 몇 학기까지 할 수 있나요?"}
+{"id": "L04", "text": "복학 신청 기간을 놓쳤는데, 지금이라도 할 수 있을까요?", "voice": "uncle_fu", "attempt": 0, "seed": 136108339, "duration": 4.16, "check_cer": 0.0, "check_text": "복학 신청 기간을 놓쳤는데 지금이라도 할 수 있을까요?"}
+{"id": "L05", "text": "휴학 중에도 계절학기를 들을 수 있어?", "voice": "sohee", "attempt": 0, "seed": 3699703043, "duration": 2.96, "check_cer": 0.0, "check_text": "휴학 중에도 계절학기를 들을 수 있어?"}
+{"id": "L06", "text": "학기 중간에 휴학하면 등록금은 돌려받을 수 있나요?", "voice": "ryan", "attempt": 0, "seed": 3159126816, "duration": 3.52, "check_cer": 0.0, "check_text": "학기 중간에 휴학하면 등록금은 돌려받을 수 있나요?"}
+{"id": "L07", "text": "창업휴학이라는 제도가 있다던데, 조건이 뭐예요?", "voice": "serena", "attempt": 0, "seed": 2487041373, "duration": 4.08, "check_cer": 0.0, "check_text": "창업휴학이라는 제도가 있다던데, 조건이 뭐예요?"}
+{"id": "L08", "text": "복학하고 나서 수강신청은 어떻게 하는 거야?", "voice": "aiden", "attempt": 0, "seed": 3813273698, "duration": 2.64, "check_cer": 0.0, "check_text": "복학하고 나서 수강신청은 어떻게 하는 거야?"}
+{"id": "L09", "text": "질병 때문에 휴학하려면 진단서를 내야 하나요?", "voice": "vivian", "attempt": 0, "seed": 101964854, "duration": 4.64, "check_cer": 0.0, "check_text": "질병 때문에 휴학하려면 진단서를 내야 하나요?"}
+{"id": "L10", "text": "미복학하면 제적 처리된다는데, 사실이에요?", "voice": "uncle_fu", "attempt": 1, "seed": 849042174, "duration": 4.4, "check_cer": 0.0, "check_text": "미복학하면 제적 처리된다는데, 사실이에요?"}
+{"id": "D01", "text": "졸업하려면 총 몇 학점을 들어야 해?", "voice": "sohee", "attempt": 0, "seed": 3317360201, "duration": 2.64, "check_cer": 0.0, "check_text": "졸업하려면 총 몇 학점을 들어야 해?"}
+{"id": "D02", "text": "졸업요건을 다 채웠는지 확인하고 싶어요.", "voice": "ryan", "attempt": 1, "seed": 2032171228, "duration": 2.8, "check_cer": 0.0, "check_text": "졸업요건을 다 채웠는지 확인하고 싶어요."}
+{"id": "D03", "text": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?", "voice": "serena", "attempt": 0, "seed": 1012253320, "duration": 5.44, "check_cer": 0.0, "check_text": "졸업 이수학점이 130학점인데, 전공은 그중에 얼마나 들어야 하나요?"}
+{"id": "D04", "text": "조기졸업 신청 자격이 어떻게 돼요?", "voice": "aiden", "attempt": 0, "seed": 2059706503, "duration": 2.64, "check_cer": 0.0, "check_text": "조기 졸업 신청 자격이 어떻게 돼요?"}
+{"id": "D05", "text": "졸업유예는 어떻게 신청하는 거야?", "voice": "vivian", "attempt": 1, "seed": 918680529, "duration": 2.48, "check_cer": 0.0, "check_text": "졸업 유예는 어떻게 신청하는 거야?"}
+{"id": "D06", "text": "졸업논문 대신 졸업작품으로 대체할 수 있나요?", "voice": "uncle_fu", "attempt": 0, "seed": 1027675994, "duration": 3.44, "check_cer": 0.0, "check_text": "졸업 논문 대신 졸업 작품으로 대체할 수 있나요?"}
+{"id": "D07", "text": "영어 졸업인증은 어떤 시험 점수로 낼 수 있어요?", "voice": "sohee", "attempt": 0, "seed": 1897212738, "duration": 3.52, "check_cer": 0.0, "check_text": "영어 졸업 인증은 어떤 시험 점수로 낼 수 있어요?"}
+{"id": "D08", "text": "수료랑 졸업은 뭐가 다른 거예요?", "voice": "ryan", "attempt": 1, "seed": 1845555714, "duration": 2.56, "check_cer": 0.0, "check_text": "수료랑 졸업은 뭐가 다른 거예요?"}
+{"id": "D09", "text": "학위수여식은 언제 어디에서 열려?", "voice": "serena", "attempt": 0, "seed": 3632648312, "duration": 2.96, "check_cer": 0.0, "check_text": "학위 수여식은 언제 어디에서 열려?"}
+{"id": "D10", "text": "졸업사정에서 탈락하면, 다음 학기에 다시 신청해야 하나요?", "voice": "aiden", "attempt": 0, "seed": 1239329147, "duration": 4.64, "check_cer": 0.0, "check_text": "졸업 사정에서 탈락하면 다음 학기에 다시 신청해야 하나요?"}
+{"id": "M01", "text": "복수전공 신청은 몇 학년부터 할 수 있어?", "voice": "vivian", "attempt": 0, "seed": 3616544363, "duration": 3.2, "check_cer": 0.0, "check_text": "복수 전공 신청은 몇 학년부터 할 수 있어?"}
+{"id": "M02", "text": "부전공이랑 복수전공은 이수학점이 어떻게 달라요?", "voice": "uncle_fu", "attempt": 1, "seed": 717615388, "duration": 4.0, "check_cer": 0.0, "check_text": "부전공이랑 복수전공은 이 수학점이 어떻게 달라요?"}
+{"id": "M03", "text": "전과하려면 평점이 얼마 이상이어야 하나요?", "voice": "sohee", "attempt": 0, "seed": 1964255310, "duration": 4.0, "check_cer": 0.0, "check_text": "전과하려면 평점이 얼마 이상이어야 하나요?"}
+{"id": "M04", "text": "전공필수 과목을 못 들으면 졸업을 못 하는 거야?", "voice": "ryan", "attempt": 2, "seed": 3357188128, "duration": 3.12, "check_cer": 0.0, "check_text": "전공필수과목을 못 들으면 졸업을 못 하는 거야?"}
+{"id": "M05", "text": "전공선택이랑 교양선택은 어떻게 구분해요?", "voice": "serena", "attempt": 0, "seed": 107899245, "duration": 3.6, "check_cer": 0.0, "check_text": "전공선택이랑 교양선택은 어떻게 구분해요?"}
+{"id": "M06", "text": "교양필수 과목은 일 학년 때 다 들어야 하나요?", "voice": "aiden", "attempt": 0, "seed": 1546406387, "duration": 3.36, "check_cer": 0.0, "check_text": "교양 필수 과목은 1학년 때 다 들어야 하나요?"}
+{"id": "M07", "text": "연계전공은 어떤 학과들이 같이 운영하는 거예요?", "voice": "vivian", "attempt": 4, "seed": 1770495618, "duration": 3.76, "check_cer": 0.0, "check_text": "연계전공은 어떤 학과들이 같이 운영하는 거예요?"}
+{"id": "M08", "text": "전공 배정은 이 학년 올라갈 때 하는 건가요?", "voice": "uncle_fu", "attempt": 0, "seed": 1621822533, "duration": 3.2, "check_cer": 0.0, "check_text": "전공 배정은 2학년 올라갈 때 하는 건가요?"}
+{"id": "M09", "text": "다산학부대학 교양 과목은 어디에서 확인해?", "voice": "sohee", "attempt": 0, "seed": 4218269137, "duration": 3.2, "check_cer": 0.0, "check_text": "다산학부 대학 교양과목은 어디에서 확인해?"}
+{"id": "M10", "text": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?", "voice": "ryan", "attempt": 3, "seed": 2132729456, "duration": 4.72, "check_cer": 0.0, "check_text": "파란 학기에 참여하면 몇 학점까지 인정받을 수 있어요?"}
+{"id": "S01", "text": "등록금 납부 기간이 언제야?", "voice": "serena", "attempt": 0, "seed": 39270903, "duration": 2.16, "check_cer": 0.0, "check_text": "등록금 납부 기간이 언제야?"}
+{"id": "S02", "text": "등록금 분할납부도 신청할 수 있나요?", "voice": "aiden", "attempt": 0, "seed": 3481543628, "duration": 2.56, "check_cer": 0.0, "check_text": "등록금 분할 납부도 신청할 수 있나요?"}
+{"id": "S03", "text": "국가장학금 신청은 언제까지 해야 돼요?", "voice": "vivian", "attempt": 0, "seed": 4529080, "duration": 3.44, "check_cer": 0.0, "check_text": "국가장학금 신청은 언제까지 해야 돼요?"}
+{"id": "S04", "text": "성적우수 장학금은 따로 신청해야 받을 수 있어?", "voice": "uncle_fu", "attempt": 0, "seed": 2373237069, "duration": 3.28, "check_cer": 0.0, "check_text": "성적우수 장학금은 따로 신청해야 받을 수 있어."}
+{"id": "S05", "text": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?", "voice": "sohee", "attempt": 0, "seed": 3551059855, "duration": 4.4, "check_cer": 0.0, "check_text": "근로장 학생에 지원하고 싶습니다. 어떻게 하면 되죠?"}
+{"id": "S06", "text": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?", "voice": "ryan", "attempt": 0, "seed": 3253157677, "duration": 5.6, "check_cer": 0.0, "check_text": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?"}
+{"id": "S07", "text": "학자금 대출이랑 장학금을 같이 받을 수 있어요?", "voice": "serena", "attempt": 0, "seed": 3532662650, "duration": 3.2, "check_cer": 0.0, "check_text": "학자금 대출이랑 장학금을 같이 받을 수 있어요?"}
+{"id": "S08", "text": "등록금 고지서는 어디에서 출력해?", "voice": "aiden", "attempt": 0, "seed": 3014466801, "duration": 2.64, "check_cer": 0.0, "check_text": "등록금 고지서는 어디에서 출력해?"}
+{"id": "S09", "text": "추가 등록 기간에도 등록금을 낼 수 있나요?", "voice": "vivian", "attempt": 0, "seed": 397820066, "duration": 2.96, "check_cer": 0.0, "check_text": "추가 등록 기간에도 등록금을 낼 수 있나요?"}
+{"id": "S10", "text": "장학금 이중수혜에 걸리면, 받은 금액을 돌려줘야 하나요?", "voice": "uncle_fu", "attempt": 0, "seed": 2068287257, "duration": 4.4, "check_cer": 0.0, "check_text": "장학금 이중수혜에 걸리면 받은 금액을 돌려줘야 하나요?"}
+{"id": "E01", "text": "중간고사 기간이 언제부터인지 알려 줄래?", "voice": "sohee", "attempt": 0, "seed": 1858293524, "duration": 3.44, "check_cer": 0.0, "check_text": "중간고사 기간이 언제부터인지 알려줄래?"}
+{"id": "E02", "text": "기말고사 시간표는 어디에 올라와?", "voice": "ryan", "attempt": 0, "seed": 1139813815, "duration": 1.92, "check_cer": 0.0, "check_text": "기말고사 시간표는 어디에 올라와?"}
+{"id": "E03", "text": "시험 시간이 겹치는데, 추가시험을 볼 수 있나요?", "voice": "serena", "attempt": 0, "seed": 4281701916, "duration": 3.84, "check_cer": 0.0, "check_text": "시험 시간이 겹치는데 추가 시험을 볼 수 있나요?"}
+{"id": "E04", "text": "예비군 훈련 때문에 결석하면 공결 처리가 돼요?", "voice": "aiden", "attempt": 0, "seed": 3640715897, "duration": 3.84, "check_cer": 0.0, "check_text": "예비군 훈련 때문에 결석하면 공결 처리가 돼요."}
+{"id": "E05", "text": "출석을 몇 번 빠지면 성적이 안 나와?", "voice": "vivian", "attempt": 0, "seed": 3632316255, "duration": 2.96, "check_cer": 0.0, "check_text": "출석을 몇 번 빠지면 성적이 안 나와?"}
+{"id": "E06", "text": "휴강한 수업은 보강을 꼭 해야 하는 거예요?", "voice": "uncle_fu", "attempt": 0, "seed": 3190821717, "duration": 3.76, "check_cer": 0.0, "check_text": "휴강한 수업은 보강을 꼭 해야 하는 거예요?"}
+{"id": "E07", "text": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?", "voice": "sohee", "attempt": 0, "seed": 485246173, "duration": 5.12, "check_cer": 0.0, "check_text": "강의 평가를 안 하면 성적을 못 본다던데? 진짜야?"}
+{"id": "E08", "text": "온라인 강의 출석 인정 기간은 언제까지예요?", "voice": "ryan", "attempt": 0, "seed": 2305307013, "duration": 2.72, "check_cer": 0.0, "check_text": "온라인 강의 출석 인정 기간은 언제까지예요?"}
+{"id": "E09", "text": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?", "voice": "serena", "attempt": 0, "seed": 820202121, "duration": 4.64, "check_cer": 0.0, "check_text": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?"}
+{"id": "E10", "text": "수강 인원이 적어서 폐강되면, 다른 과목으로 바꿀 수 있나요?", "voice": "aiden", "attempt": 0, "seed": 2906446886, "duration": 5.36, "check_cer": 0.0, "check_text": "수강인원이 적어서 폐강되면 다른 과목으로 바꿀 수 있나요?"}
+{"id": "A01", "text": "재학증명서 발급받는 방법 좀 알려 주세요.", "voice": "vivian", "attempt": 5, "seed": 2371588861, "duration": 3.28, "check_cer": 0.0, "check_text": "재학증명서 발급받는 방법 좀 알려주세요."}
+{"id": "A02", "text": "성적증명서를 영문으로도 뗄 수 있나요?", "voice": "uncle_fu", "attempt": 0, "seed": 566853645, "duration": 3.12, "check_cer": 0.0, "check_text": "성적 증명서를 영문으로도 뗄 수 있나요?"}
+{"id": "A03", "text": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?", "voice": "sohee", "attempt": 0, "seed": 386245892, "duration": 4.96, "check_cer": 0.0, "check_text": "학생증을 잃어버렸는데 재발급은 어떻게 해요?"}
+{"id": "A04", "text": "졸업예정증명서는 언제부터 발급돼요?", "voice": "ryan", "attempt": 0, "seed": 1346116473, "duration": 3.6, "check_cer": 0.0, "check_text": "졸업 예정 증명서는 언제부터 발급돼요?"}
+{"id": "A05", "text": "학적 정보에 있는 주소를 바꾸고 싶은데, 어디에서 수정해?", "voice": "serena", "attempt": 0, "seed": 2670190400, "duration": 5.36, "check_cer": 0.0, "check_text": "학적 정보에 있는 주소를 바꾸고 싶은데 어디에서 수정해?"}
+{"id": "A06", "text": "증명서 자동발급기는 어느 건물에 있어요?", "voice": "aiden", "attempt": 0, "seed": 726927042, "duration": 2.8, "check_cer": 0.0, "check_text": "증명서 자동 발급기는 어느 건물에 있어요?"}
+{"id": "A07", "text": "휴학증명서도 인터넷으로 발급받을 수 있나요?", "voice": "vivian", "attempt": 0, "seed": 217444406, "duration": 3.44, "check_cer": 0.0, "check_text": "휴학증명서도 인터넷으로 발급받을 수 있나요?"}
+{"id": "A08", "text": "학사 일정은 어디에서 확인할 수 있어?", "voice": "uncle_fu", "attempt": 1, "seed": 1474110968, "duration": 3.36, "check_cer": 0.0, "check_text": "학사 일정은 어디에서 확인할 수 있어?"}
+{"id": "A09", "text": "교학팀 사무실은 몇 시까지 운영해요?", "voice": "sohee", "attempt": 0, "seed": 2202382536, "duration": 3.28, "check_cer": 0.0, "check_text": "교학팀 사무실은 몇 시까지 운영해요?"}
+{"id": "A10", "text": "개명을 했는데, 학적부 이름은 어떻게 바꾸나요?", "voice": "ryan", "attempt": 0, "seed": 3599810558, "duration": 4.4, "check_cer": 0.0, "check_text": "개명을 했는데 학적부 이름은 어떻게 바꾸나요?"}
+{"id": "X01", "text": "교환학생은 몇 학년부터 지원할 수 있어?", "voice": "serena", "attempt": 0, "seed": 429457144, "duration": 3.76, "check_cer": 0.0, "check_text": "교환 학생은 몇 학년부터 지원할 수 있어?"}
+{"id": "X02", "text": "교환학생으로 가서 들은 학점은 다 인정되나요?", "voice": "aiden", "attempt": 0, "seed": 3591239980, "duration": 3.36, "check_cer": 0.0, "check_text": "교환학생으로 가서 들은 학점은 다 인정되나요?"}
+{"id": "X03", "text": "다른 대학교랑 학점교류를 하고 싶습니다. 신청 방법이 궁금해요.", "voice": "vivian", "attempt": 0, "seed": 3755521428, "duration": 7.92, "check_cer": 0.0, "check_text": "다른 대학교랑 학점 교류를 하고 싶습니다, 신청 방법이 궁금해요."}
+{"id": "X04", "text": "현장실습을 하면 학점으로 인정받을 수 있어?", "voice": "uncle_fu", "attempt": 1, "seed": 2985514352, "duration": 4.32, "check_cer": 0.0, "check_text": "현장 실습을 하면 학점으로 인정받을 수 있어?"}
+{"id": "X05", "text": "인턴십 학점 인정은 최대 몇 학점까지예요?", "voice": "sohee", "attempt": 0, "seed": 1939051748, "duration": 4.16, "check_cer": 0.0, "check_text": "인턴십 학점 인정은 최대 몇 학점까지예요?"}
+{"id": "X06", "text": "어학연수 프로그램은 방학 때만 갈 수 있나요?", "voice": "ryan", "attempt": 1, "seed": 500846716, "duration": 4.8, "check_cer": 0.0, "check_text": "어학연수 프로그램은 방학 때만 갈 수 있나요?"}
+{"id": "X07", "text": "비교과 프로그램에 참여하면 마일리지가 쌓이는 거야?", "voice": "serena", "attempt": 1, "seed": 4004175045, "duration": 3.76, "check_cer": 0.0, "check_text": "비교과 프로그램에 참여하면 마일리지가 쌓이는 거야?"}
+{"id": "X08", "text": "봉사활동 시간도 졸업요건에 들어가나요?", "voice": "aiden", "attempt": 0, "seed": 2047043619, "duration": 2.72, "check_cer": 0.0, "check_text": "봉사활동 시간도 졸업요건에 들어가나요?"}
+{"id": "X09", "text": "교직이수는 어떻게 신청하고, 몇 명이나 뽑아요?", "voice": "vivian", "attempt": 0, "seed": 2552264754, "duration": 4.48, "check_cer": 0.0, "check_text": "교직 이수는 어떻게 신청하고 몇 명이나 뽑아요?"}
+{"id": "X10", "text": "대학원 학석사 연계과정은 언제 지원하는 거예요?", "voice": "uncle_fu", "attempt": 0, "seed": 1460362802, "duration": 3.84, "check_cer": 0.0, "check_text": "대학원 학석사 연계 과정은 언제 지원하는 거예요?"}
+{"id": "C01", "text": "중앙도서관은 시험 기간에 밤새 열어?", "voice": "sohee", "attempt": 0, "seed": 492501489, "duration": 4.32, "check_cer": 0.0, "check_text": "중앙도서관은 시험 기간에 밤새 열어?"}
+{"id": "C02", "text": "도서관 열람실 자리는 어떻게 예약해요?", "voice": "ryan", "attempt": 0, "seed": 3199679324, "duration": 3.36, "check_cer": 0.0, "check_text": "도서관 열람실 자리는 어떻게 예약해요?"}
+{"id": "C03", "text": "팔달관까지 가는 길 좀 알려 줘.", "voice": "serena", "attempt": 2, "seed": 3659620829, "duration": 2.24, "check_cer": 0.0, "check_text": "팔달관까지 가는 길 좀 알려줘."}
+{"id": "C04", "text": "성호관이랑 율곡관 중에 어디가 더 가까워요?", "voice": "aiden", "attempt": 1, "seed": 4138228290, "duration": 3.2, "check_cer": 0.0, "check_text": "성호관이랑 율곡관 중에 어디가 더 가까워요?"}
+{"id": "C05", "text": "원천관에 있는 컴퓨터 실습실은 아무나 쓸 수 있나요?", "voice": "vivian", "attempt": 0, "seed": 694110997, "duration": 4.88, "check_cer": 0.0, "check_text": "원천관에 있는 컴퓨터 실습실은 아무나 쓸 수 있나요?"}
+{"id": "C06", "text": "다산관 강의실은 주말에도 빌릴 수 있어?", "voice": "uncle_fu", "attempt": 8, "seed": 757919604, "duration": 2.72, "check_cer": 0.0, "check_text": "다산관 강의실은 주말에도 빌릴 수 있어?"}
+{"id": "C07", "text": "기숙사 입사 신청은 언제부터 받아요?", "voice": "sohee", "attempt": 0, "seed": 870609409, "duration": 2.24, "check_cer": 0.0, "check_text": "기숙사 입사 신청은 언제부터 받아요?"}
+{"id": "C08", "text": "학생식당 오늘 점심 메뉴가 뭐야?", "voice": "ryan", "attempt": 0, "seed": 2287388579, "duration": 2.56, "check_cer": 0.0, "check_text": "학생 식당 오늘 점심 메뉴가 뭐야?"}
+{"id": "C09", "text": "셔틀버스는 어디에서 타고, 배차 간격은 얼마나 돼요?", "voice": "serena", "attempt": 0, "seed": 1273213955, "duration": 5.2, "check_cer": 0.0, "check_text": "셔틀버스는 어디에서 타고, 배차 간격은 얼마나 돼요?"}
+{"id": "C10", "text": "학생회관 동아리방은 몇 층에 있어요?", "voice": "aiden", "attempt": 0, "seed": 4101479234, "duration": 2.56, "check_cer": 0.0, "check_text": "학생회관 동아리방은 몇 층에 있어요?"}
