@@ -34,7 +34,8 @@ PY
 echo "== base model files: $BASE_LOCAL"
 if [ "${SKIP_TRAIN:-0}" != 1 ]; then
   echo "== train $(date) model=$MODEL out=$OUT bs=$BS ga=$GA lr=$LR epochs=$EPOCHS"
-  python "$SFT_DIR/finetuning/qwen3_asr_sft.py" \
+  # scripts/sft_patched.py = official script + corrected collator (right padding; see its docstring)
+  python scripts/sft_patched.py --sft-dir "$SFT_DIR" \
     --model_path "$BASE_LOCAL" --train_file "$TRAIN" --eval_file "$DEV" --output_dir "$OUT" \
     --batch_size "$BS" --grad_acc "$GA" --lr "$LR" --epochs "$EPOCHS" \
     --save_strategy steps --save_steps "$SAVE_STEPS" --save_total_limit 2 --log_steps 10 \

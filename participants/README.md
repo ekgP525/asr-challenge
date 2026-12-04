@@ -79,7 +79,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | S1 | Qwen3-ASR-0.6B 스트리밍(디코드 청크 0.5 s) + `adaptive_silero.AdaptiveSileroEndpointer` | 측정 완료: 잡음 CER 17.20, 제약 통과 (메인 순위 1위) |
 | S2 | 위와 같은 엔드포인터 + Qwen3-ASR-1.7B | 측정 완료: 18.46, 0 dB 반복 루프 1건 |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4 측정 대기 (추정 15.95) |
-| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 학습 대기 |
+| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 1차 학습 실패 분석 후 재학습 중 (5절) |
 | S0 | 예시 설정(에너지 엔드포인터 템플릿) | 결과 아님 |
 
 ## 5. 모델 적응 (S3)
@@ -94,5 +94,16 @@ python data/scripts/build_train_set.py speech --workers 10           # data/trai
 MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=<user>/campusvoice-rt-s3-0.6b bash scripts/colab_finetune.sh
 ```
 
-학습은 Qwen3-ASR 공식 `finetuning/qwen3_asr_sft.py`(전체 파라미터 SFT)를 그대로 쓰고, 마지막 체크포인트를 비공개 HF 레포에 올려
-`participants/S3.json`의 `model`로 지정한다.
+학습은 Qwen3-ASR 공식 `finetuning/qwen3_asr_sft.py`(전체 파라미터 SFT)를 `scripts/sft_patched.py`로 감싸서 돌리고, 마지막
+체크포인트를 비공개 HF 레포에 올려 `participants/S3.json`의 `model`로 지정한다.
+
+### 1차 학습(2026-11-13)에서 배운 것
+
+- **공식 collator의 라벨 마스크 버그.** Qwen3-ASR processor는 텍스트를 기본으로 *왼쪽* 패딩하는데 공식 collator는 오른쪽 패딩을
+  가정하고 `labels[:, :prefix_len]`만 가린다. 길이가 섞인 배치에서는 짧은 행의 프롬프트 꼬리(오디오 placeholder 토큰 포함)가
+  정답으로 남는다. 기본 모델 loss가 단일 행 0.37, Zeroth 8행 배치 12.8, 학습 시작 50이었던 이유. 그 결과 2 epoch 뒤 모델은 더
+  나빠졌다(dev 오프라인 noisy CER 6.58 vs 기본 5.87). `scripts/sft_patched.py`가 오른쪽 패딩 + attention mask 기반 마스크로 고친다.
+- **완결 문장만 학습하면 스트리밍이 무너진다.** qwen-asr 스트리밍은 0.5 s마다 "지금까지의 부분 오디오"를 전사하고 앞부분을 확정한다.
+  완결 문장만 본 모델은 2 s 조각에도 문장을 지어서 끝맺고(기본: "이제 과학적 데이터가." / 학습 후: "이제 과학적 데이터가 거리"),
+  그 환각이 확정되어 dev 스트리밍 CER 57.8%(기본 9.7%)가 됐다. 대책: 강제 정렬(Qwen3-ForcedAligner)로 단어 시각을 얻어
+  **잘린 오디오 + 그 시점까지의 텍스트** 쌍을 학습셋에 섞는다(진행 중).
