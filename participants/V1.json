@@ -1,0 +1,26 @@
+{
+  "system_id": "V1",
+  "model": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+  "mode": "streaming",
+  "description": "Voxtral Mini 4B Realtime (Transformers, 480 ms transcription delay, 240 ms end padding), streaming, with S1's endpointer",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "VoxtralRealtime",
+    "params": {
+      "right_pad_ms": 240
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 700,
+      "use_text": true
+    }
+  }
+}

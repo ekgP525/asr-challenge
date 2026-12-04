@@ -1,0 +1,27 @@
+{
+  "system_id": "W2",
+  "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "mode": "streaming",
+  "description": "Whisper large-v3-turbo made to stream by re-transcribing the buffer every 1 s (final = one pass over the segment), with S1's endpointer",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "FasterWhisper",
+    "params": {
+      "beam_size": 1,
+      "decode_every_sec": 1.0
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 700,
+      "use_text": true
+    }
+  }
+}

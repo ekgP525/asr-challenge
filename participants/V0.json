@@ -1,0 +1,23 @@
+{
+  "system_id": "V0",
+  "model": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+  "mode": "offline",
+  "description": "Batch reference for V1: the same Voxtral Realtime weights, one pass over the endpointed segment (W1's endpointer)",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "VoxtralRealtime",
+    "params": {}
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "use_text": false
+    }
+  }
+}

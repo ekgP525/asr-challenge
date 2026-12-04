@@ -81,7 +81,65 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | S2b | S2 + 반복 가드 (인식기·엔드포인터 동일) | L4 측정 대기 (S2 기록에 가드만 적용한 추정 15.30, 0 dB 38.2 → 25.5) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4 측정 대기 (추정 15.95) |
 | S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 1차 학습 실패 분석 후 재학습 중 (5절) |
+| W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | L4 측정 대기 |
+| W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | L4 측정 대기 |
+| V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | L4 측정 대기 |
+| N1 | Nemotron 3.5 ASR Streaming 0.6B (Transformers, 스트리밍, ko-KR 프롬프트, 560 ms 청크) + S1 엔드포인터 | L4 측정 대기 |
 | S0 | 예시 설정(에너지 엔드포인터 템플릿) | 결과 아님 |
+
+### Qwen3-ASR이 아닌 인식기 (W1, W2, V1, N1)
+
+설정에 `"asr": {"module": "participants.asr_models", "class": "FasterWhisper", "params": {...}}`를 넣으면 실행 스크립트가
+Qwen 대신 그 클래스를 `cls(cfg)`로 만든다(`participants/asr_models.py`). 클래스는 설정의 `mode`에 맞는 1절의 인터페이스를 구현한다.
+
+| ID | 모델 | 구조 | 방식 |
+|---|---|---|---|
+| W1 | Whisper large-v3-turbo (`deepdml/faster-whisper-large-v3-turbo-ct2`, MIT) | 인코더-디코더, 입력을 30 s로 패딩 | 오프라인 |
+| W2 | 같은 모델 | 같음 | 청크(오프라인 모델을 반복 호출) |
+| V1 | Voxtral Mini 4B Realtime (`mistralai/Voxtral-Mini-4B-Realtime-2602`, Apache-2.0) | 인과적 오디오 인코더 + 3.4B LLM, 80 ms마다 토큰 하나 | 스트리밍 |
+| N1 | Nemotron 3.5 ASR Streaming (`nvidia/nemotron-3.5-asr-streaming-0.6b`, OpenMDW-1.1) | 캐시 인지 FastConformer + RNN-T | 스트리밍 |
+
+- **W1**은 오프라인이라 종료 검출 뒤 발화 전체를 한 번에 인식하고, 그 추론 시간이 최종 지연에 그대로 더해진다. 부분결과가
+  없으므로 엔드포인터는 S1의 종료 임계값만 쓰고 무음 500 ms로 고정했다.
+- **W2**는 W1과 같은 모델을 청크 방식으로 돌린다: 들어온 오디오 전체를 `decode_every_sec`(1 s)마다 다시 인식해 부분결과를 내고,
+  종료 검출 뒤 한 번 더 인식한 것이 최종 결과다. 부분결과가 생기므로 S1의 엔드포인터를 그대로 쓴다.
+- **V1, N1**은 스트리밍이고 부분결과(`system.text`)가 있으므로 S1의 엔드포인터를 그대로 쓴다. S1과 인식기만 다르다.
+  Transformers의 스트리밍 API(`generate(input_features=<멜 청크 제너레이터>)`)를 `push()/finalize()`로 감쌌다: `push()`는 지금까지
+  들어온 오디오로 채워지는 모델 청크를 넘기고, 모델이 다음 청크를 요청할 때 돌아온다. 그래서 push에 청구되는 시간이 모델이 그
+  오디오에 쓴 시간이다.
+- V1의 전사 지연은 모델 기본값 480 ms다(`tekken.json`의 `transcription_delay_ms`). 모델 카드는 끝에 무음 패딩을 붙여 지연 뒤에
+  남은 텍스트를 내보내는데, 여기서는 엔드포인터가 finalize 전에 이미 500 ms 이상의 비음성을 흘려보냈으므로 `right_pad_ms`를
+  240으로 줄였다. 패딩 80 ms마다 LLM 한 스텝이 최종 지연에 더해진다. 문장 끝이 잘리면 이 값을 키운다.
+- N1의 `num_lookahead_tokens`는 0/1/6/13 (청크 80/160/560/1120 ms) 중 6이다. 청크가 클수록 정확하지만 부분결과가 그만큼 늦다.
+  finalize는 마지막 청크를 0으로 채워 한 번 더 돌린다.
+
+#### 비교 축: 오프라인 모델 + 청크 vs 네이티브 스트리밍
+
+| 그룹 | 시스템 | 스트리밍을 만드는 방법 |
+|---|---|---|
+| 오프라인 모델 + 청크 | B3, B4, S1, S2 (Qwen3-ASR), W2 (Whisper) | 전체 문맥으로 학습된 모델에 지금까지의 오디오를 반복해서 넣는다 |
+| 네이티브 스트리밍 | V1 (Voxtral Realtime), N1 (Nemotron) | 미래를 제한적으로만 보도록 학습된 모델이 오디오를 한 번만 지나간다 |
+
+잡음이 심해질수록 두 그룹의 차이가 어떻게 변하는지를 본다. 지표는 CER, 첫 부분결과 시간(`first_partial`), 최종 지연(p50/p90),
+RTFx이고 모두 `evaluation/evaluate.py`가 낸다. 여기에 **배치 대비 스트리밍 손실 비율**을 더한다: 같은 가중치의 스트리밍 CER을
+오프라인 CER로 나눈 값으로, 1.0이면 스트리밍으로 잃는 정확도가 없다.
+
+```bash
+python evaluation/stream_factor.py        # B3:B1, B4:B2, W2:W1, V1:V0, N1:N0 중 결과가 있는 쌍
+```
+
+V0, N0은 이 비율의 분모로 쓰는 참조 설정이다(V1, N1과 같은 가중치를 종료 검출 뒤 한 번에 인식, 엔드포인터는 W1과 동일).
+측정된 Qwen 쌍은 clean 1.11~1.12, 0 dB 1.17~1.18로, 잡음이 심할수록 스트리밍 손실이 커진다.
+
+V1, N1은 Transformers 5.13 이상(Python 3.10 이상)이 필요하고 qwen-asr은 4.x에 묶여 있으므로, **Qwen 측정과 다른 런타임**에서 돌린다.
+
+```bash
+pip install faster-whisper                                   # W1: qwen-asr 환경에 추가해도 된다
+SYSTEMS="W1 W2" bash scripts/colab_run_all.sh
+
+pip install -U "transformers>=5.13" "mistral-common[audio]" silero-vad soundfile librosa   # V1, N1: 새 런타임
+SYSTEMS="V1 N1 V0 N0" bash scripts/colab_run_all.sh
+```
 
 ## 5. 모델 적응 (S3)
 

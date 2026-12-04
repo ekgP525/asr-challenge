@@ -1,0 +1,27 @@
+{
+  "system_id": "N1",
+  "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "mode": "streaming",
+  "description": "Nemotron 3.5 ASR Streaming 0.6B (Transformers, ko-KR prompt, 560 ms chunk), streaming, with S1's endpointer",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "NemotronStreaming",
+    "params": {
+      "language": "ko-KR",
+      "num_lookahead_tokens": 6
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 700,
+      "use_text": true
+    }
+  }
+}

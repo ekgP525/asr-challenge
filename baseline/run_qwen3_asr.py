@@ -16,6 +16,8 @@ Config keys (baseline/configs/*.json)
     max_new_tokens
     streaming.chunk_sec      model-side decode granularity (the simulator always feeds 0.5 s)
     streaming.unfixed_chunk_num / unfixed_token_num   qwen-asr prefix-rollback parameters
+    asr                      omitted = Qwen3-ASR (this file). {"module": ..., "class": ..., "params": {...}}
+                             loads another recognizer, built as cls(cfg) (participants/asr_models.py)
     postprocess.collapse_repeats   true = truncate a repeating loop in the final text (evaluation/postprocess.py)
     endpointer               omitted / "default" = shared Silero VAD (latency_config.json);
                              {"type": "silero", "vad": {...}} overrides its parameters;
@@ -116,6 +118,15 @@ class QwenStreaming:
         return (self.state.text if self.state is not None else "") or ""
 
 
+def load_system(cfg: dict):
+    """The recognizer a config asks for: its own "asr" class, or Qwen3-ASR by mode."""
+    spec = cfg.get("asr")
+    if spec:
+        import importlib
+        return getattr(importlib.import_module(spec["module"]), spec["class"])(cfg)
+    return QwenStreaming(cfg) if cfg["mode"] == "streaming" else QwenOffline(cfg)
+
+
 class Mock:
     """CPU stand-in: offline returns the reference-length placeholder; streaming grows per chunk."""
 
@@ -150,7 +161,7 @@ def environment_info() -> dict:
     from importlib.metadata import PackageNotFoundError, version
 
     info = {"python": platform.python_version(), "platform": platform.platform()}
-    for name in ("torch", "transformers", "vllm", "qwen-asr", "silero-vad"):
+    for name in ("torch", "transformers", "vllm", "qwen-asr", "silero-vad", "faster-whisper", "ctranslate2", "mistral-common"):
         try:
             info[name] = version(name)
         except PackageNotFoundError:
@@ -243,7 +254,7 @@ def main(argv=None):
     if args.mock:
         system = Mock(cfg)
     else:
-        system = QwenStreaming(cfg) if streaming else QwenOffline(cfg)   # load the model only when needed
+        system = load_system(cfg)   # load the model only when needed
     pred_f = open(pred_path, "a" if args.resume else "w", encoding="utf-8")
     lat_f = None if args.no_latency else open(lat_path, "a" if args.resume else "w", encoding="utf-8")
     vad = None if args.no_latency else build_endpointer(lcfg, cfg.get("endpointer"), system)

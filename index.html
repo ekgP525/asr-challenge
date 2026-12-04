@@ -520,7 +520,11 @@ const ATTEMPTS = [
   { id:"S2",  date:"2026-11-13", base:"S1", change:"인식기를 Qwen3-ASR-1.7B로 교체" },
   { id:"S1b", base:"S1", change:"미완결 문장 대기 700 → 900 ms, 반복 가드 추가", status:"측정 대기" },
   { id:"S2b", base:"S2", change:"반복 가드 추가 (0 dB 반복 루프 대응)", status:"측정 대기" },
-  { id:"S3",  base:"S1b", change:"인식기를 잡음 합성 학습셋(Zeroth·FLEURS train)으로 파인튜닝", status:"학습 중" }
+  { id:"S3",  base:"S1b", change:"인식기를 잡음 합성 학습셋(Zeroth·FLEURS train)으로 파인튜닝", status:"학습 중" },
+  { id:"W1",  base:"S1", change:"인식기를 Whisper large-v3-turbo(오프라인)로 교체. 부분결과가 없어 종료 무음은 500 ms 고정", status:"측정 대기" },
+  { id:"W2",  base:"W1", change:"Whisper를 청크 방식으로 실행(버퍼를 1 s마다 다시 인식). 부분결과가 생겨 S1의 엔드포인터를 그대로 사용", status:"측정 대기" },
+  { id:"V1",  base:"S1", change:"인식기를 Voxtral Mini 4B Realtime(스트리밍, 전사 지연 480 ms)으로 교체(네이티브 스트리밍). 엔드포인터는 S1과 동일", status:"측정 대기" },
+  { id:"N1",  base:"S1", change:"인식기를 Nemotron 3.5 ASR Streaming 0.6B(스트리밍, 560 ms 청크)로 교체. 엔드포인터는 S1과 동일", status:"측정 대기" }
 ];
 
 const C = () => ({ cer:null, p50:null, p90:null, start_err:null, endpoint:null, missed:null, early_cut:null, revision:null, first_partial:null, premature_partial:null });

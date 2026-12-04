@@ -1,0 +1,26 @@
+{
+  "system_id": "N0",
+  "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "mode": "offline",
+  "description": "Batch reference for N1: the same Nemotron weights, one pass over the endpointed segment (W1's endpointer)",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "NemotronStreaming",
+    "params": {
+      "language": "ko-KR",
+      "num_lookahead_tokens": 6
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "use_text": false
+    }
+  }
+}

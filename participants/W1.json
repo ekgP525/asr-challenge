@@ -1,0 +1,25 @@
+{
+  "system_id": "W1",
+  "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "mode": "offline",
+  "description": "Whisper large-v3-turbo (faster-whisper, greedy), offline, with S1's end thresholds (no transcript available while speaking, so a fixed 500 ms silence)",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "FasterWhisper",
+    "params": {
+      "beam_size": 1
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "use_text": false
+    }
+  }
+}
