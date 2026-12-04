@@ -3,12 +3,15 @@
 #   MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=<user>/campusvoice-rt-s3-0.6b nohup bash scripts/colab_finetune.sh > ft.log 2>&1 &
 # Prerequisites: data/train/train.jsonl + dev.jsonl (data/scripts/build_train_set.py), `huggingface-cli login`
 # (write token) so the checkpoint can be uploaded, qwen-asr installed.
-# Re-running resumes from the last checkpoint in $OUT (--resume 1). SKIP_TRAIN=1 skips training and only
-# repairs/tests/uploads the last checkpoint.
+# Each run writes to its own directory ($OUT, default /content/ft/<model>-s3-$RUN). A finished checkpoint in $OUT
+# is NOT resumed unless RESUME=1: resuming from a completed run trains for 0 steps and re-uploads the old weights.
+# SKIP_TRAIN=1 skips training and only repairs/tests/uploads the last checkpoint in $OUT.
 set -eu
 cd "$(dirname "$0")/.."
 MODEL="${MODEL:-Qwen/Qwen3-ASR-0.6B}"
-OUT="${OUT:-/content/ft/$(basename "$MODEL")-s3}"
+RUN="${RUN:-$(date +%m%d-%H%M)}"
+OUT="${OUT:-/content/ft/$(basename "$MODEL")-s3-$RUN}"
+RESUME="${RESUME:-0}"
 HF_REPO="${HF_REPO:-}"                 # e.g. ekgP115/campusvoice-rt-s3-0.6b (private); empty = no upload
 TRAIN="${TRAIN:-data/train/train.jsonl}"
 DEV="${DEV:-data/train/dev/dev.jsonl}"
@@ -33,13 +36,17 @@ PY
 )
 echo "== base model files: $BASE_LOCAL"
 if [ "${SKIP_TRAIN:-0}" != 1 ]; then
-  echo "== train $(date) model=$MODEL out=$OUT bs=$BS ga=$GA lr=$LR epochs=$EPOCHS"
+  if [ "$RESUME" != 1 ] && ls -d "$OUT"/checkpoint-* >/dev/null 2>&1; then
+    echo "ERROR: $OUT already has checkpoints. Set RESUME=1 to continue that run, or use a new RUN/OUT." >&2
+    exit 1
+  fi
+  echo "== train $(date) model=$MODEL out=$OUT bs=$BS ga=$GA lr=$LR epochs=$EPOCHS resume=$RESUME"
   # scripts/sft_patched.py = official script + corrected collator (right padding; see its docstring)
   python scripts/sft_patched.py --sft-dir "$SFT_DIR" \
     --model_path "$BASE_LOCAL" --train_file "$TRAIN" --eval_file "$DEV" --output_dir "$OUT" \
     --batch_size "$BS" --grad_acc "$GA" --lr "$LR" --epochs "$EPOCHS" \
     --save_strategy steps --save_steps "$SAVE_STEPS" --save_total_limit 2 --log_steps 10 \
-    --num_workers 4 --resume 1
+    --num_workers 4 --resume "$RESUME"
 fi
 LAST=$(ls -d "$OUT"/checkpoint-* | sort -t- -k2 -n | tail -1)
 echo "== last checkpoint: $LAST"
