@@ -126,17 +126,21 @@ class _ChunkedGenerate:
         """(first mel chunk, generate kwargs) from the first chunk's processor output."""
         raise NotImplementedError
 
+    def _features(self, k: int, n: int) -> list:
+        """Mel chunks k .. k+n-1 (k >= 1). A subclass may compute them in one processor call."""
+        return [self._inputs(self._audio[slice(*self._span(j))], False).input_features for j in range(k, k + n)]
+
     # -- worker ------------------------------------------------------------- #
     def _chunks(self):
         first = True
         while True:
             if not first:
-                self._idle.set()        # generate came back for more: the previous chunk is done
+                self._idle.set()        # generate came back for more: everything handed over is done
             first = False
-            x = self._q.get()
-            if x is None:
+            batch = self._q.get()
+            if batch is None:
                 return
-            yield x
+            yield from batch
 
     def _run(self, kwargs) -> None:
         try:
@@ -159,22 +163,24 @@ class _ChunkedGenerate:
         if self._error is not None:
             raise RuntimeError(f"{type(self).__name__}: generate failed") from self._error
 
-    def _give(self, a: int, b: int) -> None:
+    def _give(self, n: int) -> None:
+        """Hand the next n model chunks to generate and wait until it has consumed them."""
         import threading
 
-        first = self._thread is None
-        inputs = self._inputs(self._audio[a:b], first)
-        self._idle.clear()
-        if first:
-            feats, kwargs = self._begin(inputs)
-            self._q.put(feats)
+        if n and self._thread is None:
+            self._idle.clear()
+            feats, kwargs = self._begin(self._inputs(self._audio[slice(*self._span(0))], True))
+            self._q.put([feats])
             kwargs = {**kwargs, "input_features": self._chunks(), "streamer": self}
             self._thread = threading.Thread(target=self._run, args=(kwargs,), daemon=True)
             self._thread.start()
-        else:
-            self._q.put(inputs.input_features)
-        self._k += 1
-        self._wait()
+            self._k, n = 1, n - 1
+            self._wait()
+        if n:
+            self._idle.clear()
+            self._q.put(self._features(self._k, n))
+            self._k += n
+            self._wait()
 
     # -- StreamingSystem ---------------------------------------------------- #
     def reset(self) -> None:
@@ -199,8 +205,10 @@ class _ChunkedGenerate:
 
         assert sample_rate == 16000
         self._audio = np.concatenate([self._audio, np.asarray(chunk, dtype=np.float32)])
-        while self._span(self._k)[1] <= len(self._audio):
-            self._give(*self._span(self._k))
+        n = 0
+        while self._span(self._k + n)[1] <= len(self._audio):
+            n += 1
+        self._give(n)
         return self.text or None
 
     def finalize(self) -> str:
@@ -208,10 +216,13 @@ class _ChunkedGenerate:
 
         total = len(self._audio) + self.tail_pad
         # zero-pad until every sample (and the tail padding) is inside a chunk the model has seen
-        while (self._span(self._k - 1)[1] if self._k else 0) < total or self._k == 0:
-            a, b = self._span(self._k)
-            self._audio = np.concatenate([self._audio, np.zeros(max(0, b - len(self._audio)), dtype=np.float32)])
-            self._give(a, b)
+        n = 1 if self._k == 0 else 0
+        while self._span(self._k + n - 1)[1] < total:
+            n += 1
+        if n:
+            end = self._span(self._k + n - 1)[1]
+            self._audio = np.concatenate([self._audio, np.zeros(max(0, end - len(self._audio)), dtype=np.float32)])
+            self._give(n)
         self._q.put(None)
         self._thread.join()
         self._thread = None
@@ -257,6 +268,18 @@ class VoxtralRealtime(_ChunkedGenerate):
     def _inputs(self, audio, first: bool):
         x = self.processor(audio, is_streaming=True, is_first_audio_chunk=first, return_tensors="pt")
         return x.to(self.model.device, dtype=self.model.dtype)
+
+    def _features(self, k: int, n: int) -> list:
+        # One 80 ms chunk per LLM step: a processor call and a thread hand-over for each costs more than the
+        # step can spare on an L4. The chunks are consecutive mel frames and the features are normalized with a
+        # fixed maximum, so one STFT over the whole run, split every `chunk_frames`, gives the same tensors.
+        fe = self.processor.feature_extractor
+        if n == 1 or fe.global_log_mel_max is None:
+            return super()._features(k, n)
+        a, b = self._span(k)[0], self._span(k + n - 1)[1]
+        x = fe(self._audio[a:b], center=False, sampling_rate=16000, padding=True, return_tensors="pt").input_features
+        x = x.to(self.model.device, dtype=self.model.dtype)
+        return list(x[..., : n * self.chunk_frames].split(self.chunk_frames, dim=-1))
 
     def _begin(self, inputs) -> tuple:
         return inputs.input_features, {"input_ids": inputs.input_ids, "num_delay_tokens": inputs.num_delay_tokens}
