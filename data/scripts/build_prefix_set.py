@@ -163,7 +163,7 @@ def stage_align(args):
 # --------------------------------------------------------------------------- #
 def stage_cut(args):
     out_dir = args.out_dir
-    manifest = read_jsonl(os.path.join(out_dir, "train_manifest.jsonl"))
+    manifest = list(read_jsonl(os.path.join(out_dir, "train_manifest.jsonl")))
     align = {r["id"]: r for r in read_jsonl(args.align_file) if r.get("ok")}
     os.makedirs(os.path.join(out_dir, "audio_prefix"), exist_ok=True)
     rows, n_empty, n_full, skipped = [], 0, 0, 0
@@ -200,7 +200,7 @@ def stage_cut(args):
     print(f"prefix: {len(rows)} rows, {hours:.1f} h, empty text {n_empty}, full text {n_full}, "
           f"utterances without alignment {skipped}")
 
-    full = read_jsonl(os.path.join(out_dir, "train.jsonl"))
+    full = list(read_jsonl(os.path.join(out_dir, "train.jsonl")))
     merged = full + sft
     random.Random(args.seed).shuffle(merged)
     write_jsonl(os.path.join(out_dir, "train_v3.jsonl"), merged)
