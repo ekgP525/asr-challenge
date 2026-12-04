@@ -365,14 +365,11 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   </div>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>ID</th><th>인식기</th><th>엔드포인터</th><th>상태</th></tr></thead>
-      <tbody>
-        <tr><td><b>S1</b></td><td>Qwen3-ASR-0.6B 스트리밍, 디코드 청크 0.5초</td><td>시작은 기본과 같은 Silero 0.5. 종료는 0.8/0.65로 올리고, 부분결과가 종결 어미(다·요·까·죠 등)로 끝나면 500 ms, 아니면 700 ms의 무음을 요구</td><td>측정 완료, 제약 통과</td></tr>
-        <tr><td><b>S2</b></td><td>Qwen3-ASR-1.7B, 나머지 동일</td><td>동일</td><td>측정 완료, 비교용</td></tr>
-        <tr><td><b>S1b</b></td><td>S1 + 반복 가드</td><td>미완결 대기 900 ms</td><td>측정 대기</td></tr>
-      </tbody>
+      <thead><tr><th>시도</th><th>측정일</th><th>ID</th><th>기준</th><th>기준에서 바꾼 것</th><th class="r">CER<br>잡음 평균 ↓</th><th class="r">p90 지연<br>0 dB</th><th>결과</th></tr></thead>
+      <tbody id="attempt-rows"></tbody>
     </table>
   </div>
+  <p class="small">시도 하나는 인식기와 엔드포인터 한 쌍을 평가셋 전체에 한 번 측정한 것입니다. CER 옆 괄호는 기준 시스템과의 차이이고, 측정이 끝나면 리더보드와 함께 채워집니다.</p>
   <ul class="plain small">
     <li>엔드포인터는 GPU 없이 골랐습니다. 엔드포인터만 전체 평가셋에 돌리는 도구(<code>evaluation/endpointer_eval.py</code>, CPU 1분)와 기록된 실행에 투영해 최종 지연·CER을 추정하는 도구(<code>evaluation/endpointer_whatif.py</code>)로 후보 10여 개를 비교했습니다. S1의 부분결과를 재생하면 실제 S1의 종료 시각을 2,120개 중 2,086개에서 20 ms 이내로 재현합니다.</li>
     <li>버린 시도: 에너지가 잡음 바닥 근처면 무음으로 보는 게이트. 0 dB에서는 말소리 에너지가 바닥과 겹쳐 발화 중간이 끊깁니다(조기 절단 48~71%).</li>
@@ -518,6 +515,15 @@ const BASELINES = [
   { id:"B4", model:"Qwen3-ASR-0.6B", mode:"스트리밍", role:"지연 하한" }
 ];
 
+const ATTEMPTS = [
+  // 측정한 순서. 수치와 결과는 RESULTS에서 읽고, 아직 RESULTS에 없는 시도는 status를 표시
+  { id:"S1",  date:"2026-11-13", base:"B4", change:"엔드포인터 교체: 종료 임계값을 0.8/0.65로 올리고, 부분결과가 종결 어미(다·요·까·죠 등)로 끝나면 500 ms, 아니면 700 ms의 무음을 요구. 디코드 청크 1.0 → 0.5초" },
+  { id:"S2",  date:"2026-11-13", base:"S1", change:"인식기를 Qwen3-ASR-1.7B로 교체" },
+  { id:"S1b", base:"S1", change:"미완결 문장 대기 700 → 900 ms, 반복 가드 추가", status:"측정 대기" },
+  { id:"S2b", base:"S2", change:"반복 가드 추가 (0 dB 반복 루프 대응)", status:"측정 대기" },
+  { id:"S3",  base:"S1b", change:"인식기를 잡음 합성 학습셋(Zeroth·FLEURS train)으로 파인튜닝", status:"학습 중" }
+];
+
 const C = () => ({ cer:null, p50:null, p90:null, start_err:null, endpoint:null, missed:null, early_cut:null, revision:null, first_partial:null, premature_partial:null });
 const RESULTS = [
   { id:"B1", name:"Qwen3-ASR-1.7B 오프라인", ep:"default", rtfx:22.35, cond:{"clean": {"cer": 10.31, "p50": 1.0579, "p90": 1.3273, "start_err": -0.018, "endpoint": 0.504, "missed": 0.0, "early_cut": 10.14, "revision": null, "first_partial": null, "premature_partial": null}, "snr20": {"cer": 9.88, "p50": 1.0797, "p90": 1.3578, "start_err": -0.018, "endpoint": 0.528, "missed": 0.0, "early_cut": 9.2, "revision": null, "first_partial": null, "premature_partial": null}, "snr10": {"cer": 12.53, "p50": 1.1165, "p90": 1.4623, "start_err": -0.01, "endpoint": 0.548, "missed": 0.0, "early_cut": 10.61, "revision": null, "first_partial": null, "premature_partial": null}, "snr5": {"cer": 16.01, "p50": 1.1268, "p90": 1.5451, "start_err": -0.002, "endpoint": 0.552, "missed": 0.0, "early_cut": 12.5, "revision": null, "first_partial": null, "premature_partial": null}, "snr0": {"cer": 22.86, "p50": 1.116, "p90": 1.5933, "start_err": 0.01, "endpoint": 0.56, "missed": 0.0, "early_cut": 15.09, "revision": null, "first_partial": null, "premature_partial": null}} },
@@ -588,6 +594,19 @@ $('#lb-rows').innerHTML =
   ranked.map((r,i) => row(r, i+1)).join('') +
   over.map(r => row(r, '<span class="tag amber">지연 초과</span>', 'out')).join('') +
   waiting.map(r => row(r, '<span class="tag">측정 전</span>', 'out')).join('');
+
+/* attempts: numbers come from RESULTS so the table follows the leaderboard */
+$('#attempt-rows').innerHTML = ATTEMPTS.map((a, i) => {
+  const r = RESULTS.find(x => x.id === a.id && x.measured), b = RESULTS.find(x => x.id === a.base && x.measured);
+  const diff = r && b ? r.cerNoisy - b.cerNoisy : null;
+  const rank = r ? ranked.indexOf(r) + 1 : 0;
+  const result = !r ? `<span class="tag">${esc(a.status || '측정 전')}</span>`
+               : rank ? `제약 통과, ${rank}위` : '<span class="tag amber">지연 초과</span>';
+  return `<tr><td class="num">${i+1}</td><td class="num" style="white-space:nowrap">${r ? esc(a.date) : DASH}</td><td><b>${a.id}</b></td><td>${esc(a.base)}</td>
+  <td class="small">${esc(a.change)}</td>
+  <td class="r num" style="white-space:nowrap">${r ? `<b>${val(r.cerNoisy)}</b>` + (isNum(diff) ? ` (${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(1)})` : '') : DASH}</td>
+  <td class="r num">${r ? val(r.cond.snr0.p90, 2) : DASH}</td><td style="white-space:nowrap">${result}</td></tr>`;
+}).join('');
 
 /* trajectory chart: x = p90 latency, y = CER, one path per system from clean to 0 dB */
 (function(){

@@ -78,6 +78,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 |---|---|---|
 | S1 | Qwen3-ASR-0.6B 스트리밍(디코드 청크 0.5 s) + `adaptive_silero.AdaptiveSileroEndpointer` | 측정 완료: 잡음 CER 17.20, 제약 통과 (메인 순위 1위) |
 | S2 | 위와 같은 엔드포인터 + Qwen3-ASR-1.7B | 측정 완료: 18.46, 0 dB 반복 루프 1건 |
+| S2b | S2 + 반복 가드 (인식기·엔드포인터 동일) | L4 측정 대기 (S2 기록에 가드만 적용한 추정 15.30, 0 dB 38.2 → 25.5) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4 측정 대기 (추정 15.95) |
 | S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 1차 학습 실패 분석 후 재학습 중 (5절) |
 | S0 | 예시 설정(에너지 엔드포인터 템플릿) | 결과 아님 |

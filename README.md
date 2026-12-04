@@ -131,6 +131,7 @@ Track B는 `evaluation/stream_sim.py`의 `OfflineSystem` / `StreamingSystem` 인
 |---|---|---|---|
 | S1 | Qwen3-ASR-0.6B 스트리밍, 디코드 청크 0.5 s | `participants/adaptive_silero.py`: 시작 0.5(기본과 동일), 종료 0.8/0.65, 부분결과가 종결 어미로 끝나면 500 ms, 아니면 700 ms | 측정 완료 |
 | S2 | Qwen3-ASR-1.7B, 나머지 동일 | 동일 | 측정 완료 (비교용) |
+| S2b | S2 + 반복 가드 | 동일 | 측정 대기 (S2 기록에 가드만 적용한 추정: 잡음 CER 15.30) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드 | 동일 | 측정 대기 (S1 부분결과 재생 추정: 잡음 CER 15.95, 0 dB p90 0.94 s) |
 | S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 학습 대기 |
 
