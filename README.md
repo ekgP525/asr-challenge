@@ -133,8 +133,9 @@ Track B는 `evaluation/stream_sim.py`의 `OfflineSystem` / `StreamingSystem` 인
 | S2 | Qwen3-ASR-1.7B, 나머지 동일 | 동일 | 측정 완료 (비교용) |
 | S2b | S2 + 반복 가드 | 동일 | 측정 대기 (S2 기록에 가드만 적용한 추정: 잡음 CER 15.30) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드 | 동일 | 측정 대기 (S1 부분결과 재생 추정: 잡음 CER 15.95, 0 dB p90 0.94 s) |
-| W1 | Whisper large-v3-turbo (오프라인, `participants/asr_models.py`) | S1 종료 임계값, 무음 500 ms | 측정 대기 |
-| W2 | Whisper large-v3-turbo (청크: 버퍼를 1 s마다 다시 인식) | S1과 동일 | 측정 대기 |
+| W1 | Whisper large-v3-turbo (오프라인, `participants/asr_models.py`) | S1 종료 임계값, 무음 500 ms | 잡음 평균 CER 18.22, 제약 통과 |
+| W2 | Whisper large-v3-turbo (청크: 버퍼를 1 s마다 다시 인식) | S1과 동일 | 잡음 평균 CER 14.97, 지연 초과(0 dB p90 1.03 s) |
+| W3 | W2와 동일 | W2에서 미완결 문장 대기 700 → 600 ms | 측정 대기 |
 | V1 / N1 | Voxtral Mini 4B Realtime / Nemotron 3.5 ASR Streaming 0.6B (스트리밍, `participants/asr_models.py`) | S1과 동일 | 측정 대기 |
 | S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 학습 대기 |
 | S4 | S1과 동일 | Smart Turn v3.2가 쉼 구간에서 종료 여부 판단 (`participants/smart_turn_endpointer.py`) | 측정 대기 |

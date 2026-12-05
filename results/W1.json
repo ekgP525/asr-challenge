@@ -1,0 +1,295 @@
+{
+  "system_id": "W1",
+  "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "mode": "offline",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 53.31,
+  "cond": {
+    "clean": {
+      "cer": 11.69,
+      "p50": 0.7112,
+      "p90": 0.7698,
+      "endpoint": 0.476,
+      "early_cut": 11.79,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 54.98,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 11.1,
+      "p50": 0.7245,
+      "p90": 0.794,
+      "endpoint": 0.5,
+      "early_cut": 10.38,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 55.05,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 14.24,
+      "p50": 0.7355,
+      "p90": 0.8385,
+      "endpoint": 0.504,
+      "early_cut": 12.74,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 53.22,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 18.62,
+      "p50": 0.7223,
+      "p90": 0.8715,
+      "endpoint": 0.5,
+      "early_cut": 15.33,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 53.64,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 28.91,
+      "p50": 0.7058,
+      "p90": 0.9115,
+      "endpoint": 0.476,
+      "early_cut": 22.88,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 50.0,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 18.22,
+    "p90": 0.8539,
+    "p90_max": 0.9115
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 14.65,
+      "snr20": 15.53,
+      "snr10": 18.61,
+      "snr5": 21.77,
+      "snr0": 27.61
+    },
+    "zeroth": {
+      "clean": 9.28,
+      "snr20": 7.5,
+      "snr10": 10.7,
+      "snr5": 16.07,
+      "snr0": 29.96
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0242_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이 의원은 곡성은 부모님께서 지금도 살고 계시는 저의 영원한 고향이자 마음의 지역구라면서도 순천 발전을 위한 큰 구상을 갖고 있다고 강조했다",
+      "hyp": "일요일요"
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "으으으으으으으"
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "으으으으으으으으으으으"
+    },
+    {
+      "id": "zeroth_0183_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이들 작품은 그의 인생을 바꿨고 오늘의 그를 있게 했다",
+      "hyp": "우리도 잡지 마세요."
+    },
+    {
+      "id": "zeroth_0098_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "오히려 그는 사람들이 이 문제에 대해 서로 다른 결정을 내릴 수 있다는 사실을 인정하였습니다",
+      "hyp": "아멘."
+    },
+    {
+      "id": "zeroth_0098_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "오히려 그는 사람들이 이 문제에 대해 서로 다른 결정을 내릴 수 있다는 사실을 인정하였습니다",
+      "hyp": "아멘!"
+    },
+    {
+      "id": "zeroth_0052_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "공정위는 이천 십 삼 년 유통산업발전법 개정을 근거로 이 공약이 이행된 것으로 평가했다",
+      "hyp": "아멘"
+    },
+    {
+      "id": "zeroth_0048_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "처음 하느님을 믿게 되었을 때 나는 대학교에서 삼 년째 과학 연구를 하던 중이었지요",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "zeroth_0028_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "야권은 여당에서 분명한 입장을 표해야 한다고 연일 압박 수위를 높이고 있다",
+      "hyp": "약속네요."
+    },
+    {
+      "id": "zeroth_0001_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "현재 백화점과 영화관 등은 오픈해 영업하고 있고 테마파크 및 아파트 등의 공사는 이천 십 팔 년 완공을 목표로 진행돼 왔다",
+      "hyp": "한글자막 by 한효정"
+    },
+    {
+      "id": "zeroth_0001_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "현재 백화점과 영화관 등은 오픈해 영업하고 있고 테마파크 및 아파트 등의 공사는 이천 십 팔 년 완공을 목표로 진행돼 왔다",
+      "hyp": "한글자막 by 한효정"
+    },
+    {
+      "id": "zeroth_0001_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "현재 백화점과 영화관 등은 오픈해 영업하고 있고 테마파크 및 아파트 등의 공사는 이천 십 팔 년 완공을 목표로 진행돼 왔다",
+      "hyp": "다음 주에 만나요."
+    },
+    {
+      "id": "fleurs_0145_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "한글자막 by 한효정"
+    },
+    {
+      "id": "fleurs_0145_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "한글자막 by 한효정"
+    },
+    {
+      "id": "fleurs_0136_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "해당 도서 지역에서는 영국 통화와 미국 통화는 사용할 수 있지만 신용카드는 사용할 수 없습니다. 허용되는 결제 수단이 무엇인지 결정하려면 미리 소유주에게 확인하시기 바랍니다.",
+      "hyp": "arts and crafts building."
+    },
+    {
+      "id": "fleurs_0129_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "한글자막 by 한효정"
+    },
+    {
+      "id": "fleurs_0105_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "아멘"
+    },
+    {
+      "id": "fleurs_0068_snr5",
+      "condition": "snr5",
+      "cer": 98.8,
+      "ref": "사람들은 고대부터 금, 은, 구리와 같은 기본적인 화학 원소를 알고 있었는데, 이것들은 모두 자연에서 천연 그대로의 형태로 발견이 가능하고 원시적인 도구로 채굴하는 것이 비교적 간단하기 때문이다",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "fleurs_0068_snr10",
+      "condition": "snr10",
+      "cer": 98.8,
+      "ref": "사람들은 고대부터 금, 은, 구리와 같은 기본적인 화학 원소를 알고 있었는데, 이것들은 모두 자연에서 천연 그대로의 형태로 발견이 가능하고 원시적인 도구로 채굴하는 것이 비교적 간단하기 때문이다",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "fleurs_0068_snr0",
+      "condition": "snr0",
+      "cer": 98.8,
+      "ref": "사람들은 고대부터 금, 은, 구리와 같은 기본적인 화학 원소를 알고 있었는데, 이것들은 모두 자연에서 천연 그대로의 형태로 발견이 가능하고 원시적인 도구로 채굴하는 것이 비교적 간단하기 때문이다",
+      "hyp": "감사합니다."
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W1",
+      "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "mode": "offline",
+      "description": "Whisper large-v3-turbo (faster-whisper, greedy), offline, with S1's end thresholds (no transcript available while speaking, so a fixed 500 ms silence)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "use_text": false
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}

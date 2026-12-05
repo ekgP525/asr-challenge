@@ -1,0 +1,296 @@
+{
+  "system_id": "N0",
+  "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "mode": "offline",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 51.94,
+  "cond": {
+    "clean": {
+      "cer": 13.76,
+      "p50": 0.7288,
+      "p90": 0.8314,
+      "endpoint": 0.476,
+      "early_cut": 11.79,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 50.76,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 13.58,
+      "p50": 0.749,
+      "p90": 0.8504,
+      "endpoint": 0.5,
+      "early_cut": 10.38,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 50.36,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 18.1,
+      "p50": 0.7544,
+      "p90": 0.8911,
+      "endpoint": 0.504,
+      "early_cut": 12.74,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 51.23,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 24.78,
+      "p50": 0.7361,
+      "p90": 0.9212,
+      "endpoint": 0.5,
+      "early_cut": 15.33,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 52.26,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 38.24,
+      "p50": 0.7116,
+      "p90": 0.9315,
+      "endpoint": 0.476,
+      "early_cut": 22.88,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 55.38,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 23.68,
+    "p90": 0.8985,
+    "p90_max": 0.9315
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 16.33,
+      "snr20": 17.59,
+      "snr10": 21.56,
+      "snr5": 26.6,
+      "snr0": 36.23
+    },
+    "zeroth": {
+      "clean": 11.66,
+      "snr20": 10.33,
+      "snr10": 15.29,
+      "snr5": 23.3,
+      "snr0": 39.88
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0242_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이 의원은 곡성은 부모님께서 지금도 살고 계시는 저의 영원한 고향이자 마음의 지역구라면서도 순천 발전을 위한 큰 구상을 갖고 있다고 강조했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0240_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "일각에서는 카드사가 현금서비스 카드론 등의 금리를 높이는 방법으로 줄어든 수수료수입을 벌충할 수 있다는 우려도 나온다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0235_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0235_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0235_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0235_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0235_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0220_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "사례 일 은 영어유치원에 다니는 아이의 생활이라는 인터넷에서 떠도는 글을 재구성한 것이다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0220_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "사례 일 은 영어유치원에 다니는 아이의 생활이라는 인터넷에서 떠도는 글을 재구성한 것이다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0217_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "그러나 서면이나 전화보고는 쌍방향 소통이 아닌 일방적 지시 성격이 강하다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0216_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "유재환 잠원 한신 부동산 대표는 서초 잠원동에 신규 물량이 없는 상황에서 전셋값이 많이 올랐지만 이마저도 빠르게 소진되고 있다고 말했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0213_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "손재주가 별로 없는 사람들은 처음에 자주 상처를 입었을 것입니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0210_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0210_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0210_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0210_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0206_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "성과상여금 부당수령자의 수령액을 환수 조치하고 다음해 성과상여금을 지급하지 않는 한편 징계 조치하기로 했다",
+      "hyp": ""
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "N0",
+      "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "mode": "offline",
+      "description": "Batch reference for N1: the same Nemotron weights, one pass over the endpointed segment (W1's endpointer)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "NemotronStreaming",
+        "params": {
+          "language": "ko-KR",
+          "num_lookahead_tokens": 6
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "use_text": false
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}

@@ -81,10 +81,11 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | S2b | S2 + 반복 가드 (인식기·엔드포인터 동일) | L4 측정 대기 (S2 기록에 가드만 적용한 추정 15.30, 0 dB 38.2 → 25.5) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4 측정 대기 (추정 15.95) |
 | S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 2차 학습: 오프라인은 기본보다 좋아졌지만 스트리밍은 붕괴 → 잘린 오디오 쌍으로 3차 학습 중 (5절) |
-| W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | L4 측정 대기 |
-| W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | L4 측정 대기 |
+| W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | 잡음 평균 CER 18.22, 제약 통과 (p90 최대 0.91 s) |
+| W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | 잡음 평균 CER 14.97로 가장 낮지만 지연 초과 (p90 5 dB 1.002 s, 0 dB 1.034 s) |
+| W3 | W2에서 미완결 문장 대기 700 → 600 ms | L4 측정 대기 |
 | V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | L4 측정 대기 |
-| N1 | Nemotron 3.5 ASR Streaming 0.6B (Transformers, 스트리밍, ko-KR 프롬프트, 560 ms 청크) + S1 엔드포인터 | L4 측정 대기 |
+| N1 | Nemotron 3.5 ASR Streaming 0.6B (Transformers, 스트리밍, ko-KR 프롬프트, 560 ms 청크) + S1 엔드포인터 | 잡음 평균 CER 20.25, 제약 통과 (p90 최대 0.93 s). 0 dB CER 35.1로 잡음에 약함 |
 | S4 | S1 인식기 + Smart Turn 엔드포인터(Silero가 쉼을 찾고 Smart Turn v3.2가 종료 여부 판단, `onnxruntime` 필요). 추정 CER은 S1보다 나쁨 ([S4_notes.md](S4_notes.md)) | L4 측정 대기 |
 | S0 | 예시 설정(에너지 엔드포인터 템플릿) | 결과 아님 |
 
@@ -131,6 +132,11 @@ python evaluation/stream_factor.py        # B3:B1, B4:B2, W2:W1, V1:V0, N1:N0 �
 
 V0, N0은 이 비율의 분모로 쓰는 참조 설정이다(V1, N1과 같은 가중치를 종료 검출 뒤 한 번에 인식, 엔드포인터는 W1과 동일).
 측정된 Qwen 쌍은 clean 1.11~1.12, 0 dB 1.17~1.18로, 잡음이 심할수록 스트리밍 손실이 커진다.
+
+W2:W1(잡음 평균 0.82)과 N1:N0(0.85)은 1보다 작게 나왔는데, 스트리밍이 더 정확하다는 뜻이 아니다. Qwen 쌍은 양쪽이 같은
+기본 엔드포인터를 쓰지만, 이 두 쌍은 엔드포인터가 다르다: 오프라인 쪽(W1, N0)은 부분결과가 없어 무음 500 ms 고정이라 0 dB에서
+22.9%를 일찍 자르고, 스트리밍 쪽은 부분결과를 보고 더 기다려 16.3~18.9%만 자른다. 이 두 쌍의 비율은 인식기와 엔드포인터를
+합친 시스템 단위의 차이로만 읽는다.
 
 V1, N1은 Transformers 5.13 이상(Python 3.10 이상)이 필요하고 qwen-asr은 4.x에 묶여 있으므로, **Qwen 측정과 다른 런타임**에서 돌린다.
 

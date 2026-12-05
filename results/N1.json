@@ -1,0 +1,297 @@
+{
+  "system_id": "N1",
+  "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 10.92,
+  "cond": {
+    "clean": {
+      "cer": 10.31,
+      "p50": 0.6174,
+      "p90": 0.8029,
+      "endpoint": 0.508,
+      "early_cut": 7.55,
+      "revision": 0.0,
+      "first_partial": 1.1091,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 10.77,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 10.74,
+      "p50": 0.635,
+      "p90": 0.8387,
+      "endpoint": 0.52,
+      "early_cut": 6.6,
+      "revision": 0.0,
+      "first_partial": 1.1091,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 10.71,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 14.4,
+      "p50": 0.648,
+      "p90": 0.8495,
+      "endpoint": 0.54,
+      "early_cut": 7.55,
+      "revision": 0.0,
+      "first_partial": 1.1094,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 10.78,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 20.78,
+      "p50": 0.6497,
+      "p90": 0.8729,
+      "endpoint": 0.548,
+      "early_cut": 9.2,
+      "revision": 0.0,
+      "first_partial": 1.2087,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 10.91,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 35.08,
+      "p50": 0.6489,
+      "p90": 0.926,
+      "endpoint": 0.54,
+      "early_cut": 16.27,
+      "revision": 0.0,
+      "first_partial": 1.3082,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 11.46,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 20.25,
+    "p90": 0.8718,
+    "p90_max": 0.926
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 11.95,
+      "snr20": 13.36,
+      "snr10": 16.9,
+      "snr5": 22.08,
+      "snr0": 32.09
+    },
+    "zeroth": {
+      "clean": 8.98,
+      "snr20": 8.62,
+      "snr10": 12.37,
+      "snr5": 19.72,
+      "snr0": 37.52
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0242_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이 의원은 곡성은 부모님께서 지금도 살고 계시는 저의 영원한 고향이자 마음의 지역구라면서도 순천 발전을 위한 큰 구상을 갖고 있다고 강조했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0240_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "일각에서는 카드사가 현금서비스 카드론 등의 금리를 높이는 방법으로 줄어든 수수료수입을 벌충할 수 있다는 우려도 나온다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0217_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "그러나 서면이나 전화보고는 쌍방향 소통이 아닌 일방적 지시 성격이 강하다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0216_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "유재환 잠원 한신 부동산 대표는 서초 잠원동에 신규 물량이 없는 상황에서 전셋값이 많이 올랐지만 이마저도 빠르게 소진되고 있다고 말했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0213_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "손재주가 별로 없는 사람들은 처음에 자주 상처를 입었을 것입니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0205_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "생후 여섯 에서 열 두 개월까지는 모체로부터 받은 면역이 있지만 그 이후로는 면역성이 감소되기 때문이다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0204_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "애가 다니는 어린이집은 방학에 당직 근무를 하지 않고 통째로 쉰다네요",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0197_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "천 구백 육십 년대 초반 우리는 남부 아프리카에서 여행하는 봉사를 수행하라는 임무를 받았습니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0196_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "다시 한 번 카르타고의 운명은 로마의 운명과 뗄려야 뗄 수 없는 관계를 맺고 있었습니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0193_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "땅콩보트 운영업체와 모터보트 운전자는 운영허가와 운전면허는 갖춘 것으로 확인됐다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0183_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이들 작품은 그의 인생을 바꿨고 오늘의 그를 있게 했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0181_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "그런데 지금 미국은 중국보고 하라고 했는데 하지 않으면 우리가 하겠다 이러고 있는데요",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0180_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "매달 지원금이 들어와서 경제적인 부분도 부담이 덜 됩니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0176_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0176_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0167_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0167_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": ""
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "N1",
+      "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "mode": "streaming",
+      "description": "Nemotron 3.5 ASR Streaming 0.6B (Transformers, ko-KR prompt, 560 ms chunk), streaming, with S1's endpointer",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "NemotronStreaming",
+        "params": {
+          "language": "ko-KR",
+          "num_lookahead_tokens": 6
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 700,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}
