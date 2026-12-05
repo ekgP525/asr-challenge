@@ -17,6 +17,7 @@ echo "== $(date) train set ready: $(wc -l < data/train/train.jsonl) rows, dev $(
 echo "== $(date) train_v3 ready: $(wc -l < data/train/train_v3.jsonl) rows"
 case "$GPU" in *A100*|*H100*) BS=16; GA=4;; *) BS=8; GA=8;; esac
 export MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=ekgP115/campusvoice-rt-s3-0.6b RUN=v3 TRAIN=data/train/train_v3.jsonl BS GA EPOCHS=2 LR=1e-5
+ls -d "/content/ft/Qwen3-ASR-0.6B-s3-$RUN"/checkpoint-* >/dev/null 2>&1 && export RESUME=1   # interrupted run: continue it
 grep -q FT_DONE ft.log 2>/dev/null || bash scripts/colab_finetune.sh 2>&1 | tee ft.log | grep --line-buffered -E "^\{|== |\[sft_patched\]|ref:|hyp:|uploaded|FT_DONE|Error|error" || true
 grep -q FT_DONE ft.log || { echo "fine-tune did not finish"; tail -30 ft.log; exit 1; }
 echo "== $(date) fine-tune done"
