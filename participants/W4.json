@@ -1,0 +1,27 @@
+{
+  "system_id": "W4",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "description": "W3 with Whisper large-v3-turbo fully fine-tuned on Zeroth/FLEURS train with disjoint FSD50K noise plus truncated-audio pairs (scripts/whisper_sft.py, scripts/colab_whisper_ft.sh); model id = private HF repo with the CTranslate2 files",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "FasterWhisper",
+    "params": {
+      "beam_size": 1,
+      "decode_every_sec": 1.0
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 600,
+      "use_text": true
+    }
+  }
+}

@@ -85,6 +85,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | 잡음 평균 CER 18.22, 제약 통과 (p90 최대 0.91 s) |
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | 잡음 평균 CER 14.97로 가장 낮지만 지연 초과 (p90 5 dB 1.002 s, 0 dB 1.034 s) |
 | W3 | W2에서 미완결 문장 대기 700 → 600 ms | L4 측정 대기 |
+| W4 | W3 + S3와 같은 학습셋(`train_v3.jsonl`)으로 전체 파인튜닝한 Whisper large-v3-turbo (`scripts/whisper_sft.py`, `scripts/colab_whisper_ft.sh`, `notebooks/finetune_whisper_colab.ipynb`). 학습 뒤 CTranslate2로 변환해 비공개 HF 레포에 올린다 | 학습 대기 |
 | V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | L4 측정 대기 |
 | N1 | Nemotron 3.5 ASR Streaming 0.6B (Transformers, 스트리밍, ko-KR 프롬프트, 560 ms 청크) + S1 엔드포인터 | 잡음 평균 CER 20.25, 제약 통과 (p90 최대 0.93 s). 0 dB CER 35.1로 잡음에 약함 |
 | S4 | S1 인식기 + Smart Turn 엔드포인터(Silero가 쉼을 찾고 Smart Turn v3.2가 종료 여부 판단, `onnxruntime` 필요). 추정 CER은 S1보다 나쁨 ([S4_notes.md](S4_notes.md)) | L4 측정 대기 |

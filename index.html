@@ -524,6 +524,7 @@ const ATTEMPTS = [
   { id:"W1",  date:"2026-12-05", base:"S1", change:"인식기를 Whisper large-v3-turbo(오프라인)로 교체. 부분결과가 없어 종료 무음은 500 ms 고정", status:"측정 대기" },
   { id:"W2",  date:"2026-12-05", base:"W1", change:"Whisper를 청크 방식으로 실행(버퍼를 1 s마다 다시 인식). 부분결과가 생겨 S1의 엔드포인터를 그대로 사용", status:"측정 대기" },
   { id:"W3",  base:"W2", change:"미완결 문장 대기 700 → 600 ms (W2가 0 dB에서 지연 제약을 0.03초 넘어서)", status:"측정 대기" },
+  { id:"W4",  base:"W3", change:"Whisper large-v3-turbo를 잡음 합성 학습셋(Zeroth·FLEURS train, 잘린 오디오 쌍 포함)으로 파인튜닝", status:"학습 대기" },
   { id:"V1",  date:"2026-12-06", base:"S1", change:"인식기를 Voxtral Mini 4B Realtime(스트리밍, 전사 지연 480 ms)으로 교체(네이티브 스트리밍). 엔드포인터는 S1과 동일", status:"측정 대기" },
   { id:"N1",  date:"2026-12-05", base:"S1", change:"인식기를 Nemotron 3.5 ASR Streaming 0.6B(스트리밍, 560 ms 청크)로 교체. 엔드포인터는 S1과 동일", status:"측정 대기" },
   { id:"S4",  base:"S1", change:"엔드포인터 교체: Silero가 쉼을 찾으면 Smart Turn v3.2가 말이 끝났는지 음성으로 판단(완료 확률 0.9 이상이면 400 ms, 아니면 600 ms에서 종료)", status:"측정 대기" }
