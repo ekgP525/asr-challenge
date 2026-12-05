@@ -138,7 +138,7 @@ V1, N1은 Transformers 5.13 이상(Python 3.10 이상)이 필요하고 qwen-asr�
 pip install faster-whisper                                   # W1: qwen-asr 환경에 추가해도 된다
 SYSTEMS="W1 W2" bash scripts/colab_run_all.sh
 
-pip install -U "transformers>=5.13" "mistral-common[audio]" silero-vad soundfile librosa   # V1, N1: 새 런타임
+pip install -U "transformers>=5.13" "mistral-common[audio]" silero-vad==6.2.3 soundfile librosa   # V1, N1: 새 런타임
 SYSTEMS="V1 N1 V0 N0" bash scripts/colab_run_all.sh
 ```
 

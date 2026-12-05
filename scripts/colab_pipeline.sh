@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 export HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 echo "== $(date) GPU: $GPU"
-python -c "import vllm, qwen_asr, silero_vad, datasets" 2>/dev/null ||   pip -q install -U "qwen-asr[vllm]" datasets soundfile librosa silero-vad huggingface_hub >pip.log 2>&1 || { tail -20 pip.log; exit 1; }
+python -c "import vllm, qwen_asr, silero_vad, datasets" 2>/dev/null ||   pip -q install -U "qwen-asr[vllm]" datasets soundfile librosa silero-vad==6.2.3 huggingface_hub >pip.log 2>&1 || { tail -20 pip.log; exit 1; }
 echo "== $(date) packages ready"; python -c "import vllm, qwen_asr, torch; print('torch', torch.__version__, 'vllm', vllm.__version__)"
 [ -f data/noise_train_list.csv ] || python data/scripts/build_train_set.py noise --per-category 150
 echo "== $(date) noise bank ready"
