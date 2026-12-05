@@ -243,20 +243,29 @@ def iter_zeroth_train(shards, limit=None):
 
 
 def iter_fleurs(split, limit=None):
+    """Stream the split's tar.gz once, in archive order (random member access in a gzip tar re-reads from the
+    start for every file, which made the FLEURS part 20x slower than Zeroth)."""
     from huggingface_hub import hf_hub_download
     tsv = hf_hub_download("google/fleurs", f"data/ko_kr/{split}.tsv", repo_type="dataset")
     print(f"downloading google/fleurs/data/ko_kr/audio/{split}.tar.gz ...", flush=True)
     tgz = hf_hub_download("google/fleurs", f"data/ko_kr/audio/{split}.tar.gz", repo_type="dataset")
-    tf = tarfile.open(tgz, "r:gz")
-    members = {os.path.basename(m.name): m for m in tf.getmembers() if m.isfile()}
-    n = 0
+    wanted = {}
     with open(tsv, encoding="utf-8") as f:
         for r in csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
             sent_id, fname, raw, _norm, _chars, nsamp, gender = r[:7]
             text = raw.strip().strip('"').strip()
-            if fname not in members or _BAD.search(text):
+            if not _BAD.search(text):
+                wanted.setdefault(fname, (text, gender))
+    n = 0
+    with tarfile.open(tgz, "r|gz") as tf:          # streaming mode: one sequential pass
+        for m in tf:
+            if not m.isfile():
                 continue
-            yield {"uid": f"fleurs_{split}_{fname.replace('.wav', '')}", "wav_bytes": tf.extractfile(members[fname]).read(),
+            fname = os.path.basename(m.name)
+            if fname not in wanted:
+                continue
+            text, gender = wanted[fname]
+            yield {"uid": f"fleurs_{split}_{fname.replace('.wav', '')}", "wav_bytes": tf.extractfile(m).read(),
                    "text": text, "source": "fleurs", "speaker": f"fleurs_{gender.lower()}"}
             n += 1
             if limit and n >= limit:
