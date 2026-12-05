@@ -1,0 +1,30 @@
+{
+  "system_id": "S3b",
+  "model": "ekgP115/campusvoice-rt-s3-0.6b",
+  "mode": "streaming",
+  "description": "S3 with the incomplete-sentence wait lowered to 800 ms: S3's partials lag more than the base model's, so the 900 ms wait fired on 12-17% of utterances (S1b 3-9%) and the 0 dB p90 landed on 1.0003 s; chosen by replaying S3's own partials (est. noisy CER 14.19, p90 max 0.938 s)",
+  "backend": "vllm",
+  "gpu_memory_utilization": 0.8,
+  "max_new_tokens": 256,
+  "streaming": {
+    "chunk_sec": 0.5,
+    "unfixed_chunk_num": 2,
+    "unfixed_token_num": 5
+  },
+  "postprocess": {
+    "collapse_repeats": true
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 800,
+      "use_text": true
+    }
+  }
+}

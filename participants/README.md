@@ -79,8 +79,9 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | S1 | Qwen3-ASR-0.6B 스트리밍(디코드 청크 0.5 s) + `adaptive_silero.AdaptiveSileroEndpointer` | 측정 완료: 잡음 CER 17.20, 제약 통과 (메인 순위 1위) |
 | S2 | 위와 같은 엔드포인터 + Qwen3-ASR-1.7B | 측정 완료: 18.46, 0 dB 반복 루프 1건 |
 | S2b | S2 + 반복 가드 (인식기·엔드포인터 동일) | L4 측정 대기 (S2 기록에 가드만 적용한 추정 15.30, 0 dB 38.2 → 25.5) |
-| S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4 측정 대기 (추정 15.95) |
-| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 3차 학습(v3) dev 스트리밍 noisy CER 6.91% (S1b 9.85%), 오프라인 5.27% (기본 5.87%) — L4 공식 측정 대기 (5절) |
+| S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4: noisy CER 16.01, p90 최대 0.886 s — 현재 순위 1위 |
+| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | L4: noisy CER **13.75**(S1b 16.01)이지만 0 dB p90 1.0003 s로 제한을 0.3 ms 초과 → 순위 밖 (5절) |
+| S3b | S3 + 미완결 대기 800 ms (`participants/S3b.json`) | L4 측정 대기 (재생 추정 noisy CER 14.19, p90 최대 0.938 s) |
 | W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | 잡음 평균 CER 18.22, 제약 통과 (p90 최대 0.91 s) |
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | 잡음 평균 CER 14.97로 가장 낮지만 지연 초과 (p90 5 dB 1.002 s, 0 dB 1.034 s) |
 | W3 | W2에서 미완결 문장 대기 700 → 600 ms | L4 측정 대기 |
@@ -214,6 +215,27 @@ dev CER(%)과 S1b(기본 0.6B, 같은 엔드포인터)·2차 학습 비교:
   속 오인식이다. 2차 때처럼 뒤까지 끌려가지는 않지만 잡음 첫 조각에서 문장을 지어내는 습관은 "빈 정답" 행만으로는 다 못 잡았다.
 - 결과·예측·학습 로그는 HF `ekgP115/campusvoice-rt-s3-0.6b`의 `eval/v3/`에 있다(dev 측정은 A100이라 지연은 재지 않았다).
   리더보드 수치는 L4에서 `reproduce_colab.ipynb`로 다시 재야 한다.
+
+**L4 공식 측정(2026-12-05, silero-vad 6.2.3).** 본 평가셋 2,120파일. S3 noisy CER **13.75%**(S1b 16.01, clean 5.48 vs 7.42),
+조기 절단 0 dB 12.7%(S1b 13.9%), 수정률 0 dB 20.9%(35.1%), RTFx 9.6(같음). 그러나 최종 지연 p90이 0.94~0.95 s로 S1b(0.66~0.84)보다
+길고 **0 dB에서 1.0003 s**라 제한(≤ 1.0 s)을 0.3 ms 넘겨 순위 밖이다.
+
+- 원인은 모델 속도가 아니라 엔드포인터의 텍스트 규칙이다. 종료 후 계산 꼬리는 둘 다 p90 0.14 s. 차이는 종료 검출 대기: S3는
+  미완결 대기(900 ms)가 발화의 12~17%에서 걸렸고 S1b는 3~9%였다. 잘린 쌍으로 학습한 S3는 들린 만큼만 쓰는 보수적인 부분결과를
+  내므로(첫 부분결과 1.0 s vs 0.5 s, 조기 부분결과 0~1.9% vs 4.7~8.5%), 말이 끝난 직후의 부분결과가 종결어미로 끝나지 않은 채로
+  남는 경우가 많다. 그 조심성이 CER을 낮춘 바로 그 성질이다.
+- S3 자신의 부분결과를 재생(`endpointer_eval.py --replay runs/S3/latency.jsonl`)해 대기를 바꿔 본 추정(`endpointer_whatif.py`;
+  재생은 실측을 p90 0~40 ms, CER 0.1 pt 안에서 재현):
+
+  | 미완결 대기 | noisy CER 추정 | p90 최대 (0 dB) | 0 dB 조기 절단 |
+  |---|---|---|---|
+  | 900 ms (S3 실측) | 13.75 | 1.000 | 52 |
+  | **800 ms (S3b)** | 14.19 | 0.938 | 61 |
+  | 750 ms | 14.86 | 0.910 | 65 |
+  | 700 ms | 15.40 | 0.859 | 69 |
+  | 텍스트 규칙 끔(500 ms) | 19.28 | 0.769 | 97 |
+
+  추정은 새로 잘리는 발화에 그 조건의 "잘린 발화 평균 CER"을 주므로 비관적이다. 800 ms를 S3b로 두고 L4에서 다시 잰다.
 
 ### 4차 학습(v4) 재료: 학사 용어 TTS 학습 음성 (교수님 허용)
 
