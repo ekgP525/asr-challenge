@@ -1,0 +1,300 @@
+{
+  "system_id": "S3",
+  "model": "ekgP115/campusvoice-rt-s3-0.6b",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 9.6,
+  "cond": {
+    "clean": {
+      "cer": 5.48,
+      "p50": 0.6366,
+      "p90": 0.9377,
+      "endpoint": 0.52,
+      "early_cut": 3.3,
+      "revision": 5.05,
+      "first_partial": 1.0095,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 9.54,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 6.71,
+      "p50": 0.6431,
+      "p90": 0.939,
+      "endpoint": 0.532,
+      "early_cut": 4.01,
+      "revision": 5.53,
+      "first_partial": 1.0095,
+      "premature_partial": 0.94,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 9.58,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 9.13,
+      "p50": 0.6534,
+      "p90": 0.9479,
+      "endpoint": 0.552,
+      "early_cut": 4.95,
+      "revision": 8.36,
+      "first_partial": 1.0095,
+      "premature_partial": 1.65,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 9.61,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 14.5,
+      "p50": 0.6563,
+      "p90": 0.954,
+      "endpoint": 0.554,
+      "early_cut": 7.55,
+      "revision": 12.47,
+      "first_partial": 1.0098,
+      "premature_partial": 1.65,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 9.83,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 24.64,
+      "p50": 0.6516,
+      "p90": 1.0003,
+      "endpoint": 0.548,
+      "early_cut": 12.74,
+      "revision": 20.94,
+      "first_partial": 1.1089,
+      "premature_partial": 1.89,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 9.44,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 13.75,
+    "p90": 0.9603,
+    "p90_max": 1.0003
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "fleurs": {
+      "clean": 8.04,
+      "snr20": 10.07,
+      "snr10": 11.78,
+      "snr5": 16.96,
+      "snr0": 24.62
+    },
+    "zeroth": {
+      "clean": 3.4,
+      "snr20": 3.98,
+      "snr10": 6.99,
+      "snr5": 12.51,
+      "snr0": 24.65
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0140_snr0",
+      "condition": "snr0",
+      "cer": 118.2,
+      "ref": "실제로 우두머리 수컷은 화가 나거나 흥분하면 코가 부풀어 오르면서 빨개집니다",
+      "hyp": "맞춤형 배율의 스타트업이 실제로 오두막을 짓고 파도 나거나 하루 종일 하며 오두막을 운영하는 활동을 하게 되면"
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0181_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "그런데 지금 미국은 중국보고 하라고 했는데 하지 않으면 우리가 하겠다 이러고 있는데요",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0147_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "도시의 사람들은 나무와 자원을 확보하기 위해 아프리카 밀림을 파괴해 나갔다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0082_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "소망교회 관계자는 교회 세습을 막기 위해 김 담임목사가 부임했는데 이를 반대하고 교회를 어렵게 하는 사람들로 인해 송사가 끊이지 않고 있다고 말했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0064_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0064_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0064_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0047_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "분명히 배당률이 크게 변할 때는 무슨 일이 일어나고 있다는 얘기였다고 밝혔다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0016_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "이 기사에 언급된 모든 원칙은 하느님의 말씀인 성경에 나오는 것입니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0016_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "이 기사에 언급된 모든 원칙은 하느님의 말씀인 성경에 나오는 것입니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0016_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이 기사에 언급된 모든 원칙은 하느님의 말씀인 성경에 나오는 것입니다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0008_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "성과상여금 부당수령자의 수령액을 환수 조치하고 다음해 성과상여금을 지급하지 않는 한편 징계 조치하기로 했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0008_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "성과상여금 부당수령자의 수령액을 환수 조치하고 다음해 성과상여금을 지급하지 않는 한편 징계 조치하기로 했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0008_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "성과상여금 부당수령자의 수령액을 환수 조치하고 다음해 성과상여금을 지급하지 않는 한편 징계 조치하기로 했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0004_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "더 선은 이름이 밝혀지지 않은 이 노인이 이 년 전 피부암을 진단받은 뒤 자신의 양심과 씨름해왔다고 전했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0004_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "더 선은 이름이 밝혀지지 않은 이 노인이 이 년 전 피부암을 진단받은 뒤 자신의 양심과 씨름해왔다고 전했다",
+      "hyp": ""
+    },
+    {
+      "id": "fleurs_0167_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "하지만 적도에서 몇 도 정도에 위치한 \"\"고열대\"\" 지방에 놓이게 되면, 높은 기온(항상 높음)과 강한 태양의 내리쬠(드물지만 하늘이 맑을 때)을 상대해야 할 것입니다.",
+      "hyp": ""
+    },
+    {
+      "id": "fleurs_0167_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "하지만 적도에서 몇 도 정도에 위치한 \"\"고열대\"\" 지방에 놓이게 되면, 높은 기온(항상 높음)과 강한 태양의 내리쬠(드물지만 하늘이 맑을 때)을 상대해야 할 것입니다.",
+      "hyp": ""
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "vllm": "0.14.0",
+    "qwen-asr": "0.0.6",
+    "silero-vad": "6.2.3",
+    "faster-whisper": null,
+    "ctranslate2": null,
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.8",
+    "config": {
+      "system_id": "S3",
+      "model": "ekgP115/campusvoice-rt-s3-0.6b",
+      "mode": "streaming",
+      "description": "S1b endpointer + Qwen3-ASR-0.6B fully fine-tuned on Zeroth/FLEURS train with disjoint FSD50K noise (data/scripts/build_train_set.py, scripts/colab_finetune.sh); model id = private HF checkpoint",
+      "backend": "vllm",
+      "gpu_memory_utilization": 0.8,
+      "max_new_tokens": 256,
+      "streaming": {
+        "chunk_sec": 0.5,
+        "unfixed_chunk_num": 2,
+        "unfixed_token_num": 5
+      },
+      "postprocess": {
+        "collapse_repeats": true
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 900,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}
