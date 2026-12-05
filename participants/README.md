@@ -80,7 +80,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | S2 | 위와 같은 엔드포인터 + Qwen3-ASR-1.7B | 측정 완료: 18.46, 0 dB 반복 루프 1건 |
 | S2b | S2 + 반복 가드 (인식기·엔드포인터 동일) | L4 측정 대기 (S2 기록에 가드만 적용한 추정 15.30, 0 dB 38.2 → 25.5) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4 측정 대기 (추정 15.95) |
-| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 2차 학습: 오프라인은 기본보다 좋아졌지만 스트리밍은 붕괴 → 잘린 오디오 쌍으로 3차 학습 중 (5절) |
+| S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | 3차 학습(v3) dev 스트리밍 noisy CER 6.91% (S1b 9.85%), 오프라인 5.27% (기본 5.87%) — L4 공식 측정 대기 (5절) |
 | W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | 잡음 평균 CER 18.22, 제약 통과 (p90 최대 0.91 s) |
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | 잡음 평균 CER 14.97로 가장 낮지만 지연 초과 (p90 5 dB 1.002 s, 0 dB 1.034 s) |
 | W3 | W2에서 미완결 문장 대기 700 → 600 ms | L4 측정 대기 |
@@ -195,6 +195,25 @@ lead 패딩(`speech_start`)만큼 밀고, 범위를 벗어나거나 역행하는
 0.1 s 이전인 단어까지의 원문**(없으면 빈 문자열, 모두 들렸으면 전체 문장). 원본 23.7k행 + 잘린 쌍 23.7k행을 섞어 `train_v3.jsonl`.
 빈 정답 행은 "아직 알아들을 말이 없으면 쓰지 않는다"를 가르친다.
 
+**결과(2026-12-05, A100, 47,436행, bs 16 × ga 4, lr 1e-5, 2 epoch, 1h 34m; silero-vad 6.2.3).** 스트리밍 붕괴가 사라졌다.
+dev CER(%)과 S1b(기본 0.6B, 같은 엔드포인터)·2차 학습 비교:
+
+| dev FLEURS | clean | snr20 | snr10 | snr5 | snr0 | noisy 평균 |
+|---|---|---|---|---|---|---|
+| S1b (기본 0.6B) 스트리밍 | 5.62 | 7.22 | 7.28 | 10.29 | 14.62 | 9.85 |
+| S3 2차(v2) 스트리밍 | 81.24 | 115.6 | 77.44 | 79.91 | 96.4 | 92.34 |
+| **S3 3차(v3) 스트리밍** | **2.26** | **2.92** | **5.05** | **5.68** | **13.99** | **6.91** |
+| 기본 0.6B 오프라인 | | | | | | 5.87 |
+| S3 2차(v2) 오프라인 | 2.00 | 2.38 | 3.17 | 5.24 | 10.60 | 5.35 |
+| S3 3차(v3) 오프라인 | 1.87 | 2.20 | 3.10 | 4.75 | 11.03 | 5.27 |
+
+- 스트리밍이 오프라인에 가까워졌다(6.91 vs 5.27). 발화 790개 중 S1b보다 10pt 이상 좋아진 것 69개, 나빠진 것 15개. CER 0인 발화가
+  조건마다 1.5배(clean 61 → 91개).
+- 환각(발화 CER > 50%)은 S1b 22개 → v3 10개. 남은 것은 거의 snr0·snr10의 짧은 발화에서 첫 조각에 무관한 문장을 쓰는 경우라
+  v3의 "빈 정답" 행만으로는 다 못 잡았다. 2차 때처럼 끌려가지는 않고 한 발화 안에서 끝난다.
+- 결과·예측·학습 로그는 HF `ekgP115/campusvoice-rt-s3-0.6b`의 `eval/v3/`에 있다(dev 측정은 A100이라 지연은 재지 않았다).
+  리더보드 수치는 L4에서 `reproduce_colab.ipynb`로 다시 재야 한다.
+
 ### 4차 학습(v4) 재료: 학사 용어 TTS 학습 음성 (교수님 허용)
 
 평가 시나리오 세트(학사 질문 100문장, Qwen3-TTS 프리셋 음색)와 **문장도 음색도 겹치지 않게** 만든다.
@@ -205,7 +224,7 @@ lead 패딩(`speech_start`)만큼 밀고, 범위를 벗어나거나 역행하는
 - 음성: `data/scripts/synth_tts_train.py`. `refs`가 Zeroth **train** 화자별로 3~8 s 발화 하나를 골라 참조로 쓰고, `synth`가
   Qwen3-TTS 1.7B **Base**(Apache-2.0)의 음성 복제로 문장을 읽힌다(화자는 문장마다 시드 기반 배정). 평가 세트의 프리셋 음색과는
   다른 수십 명의 음색이 나오고, Zeroth(CC BY 4.0)·Qwen3-TTS 라이선스로 공개에 문제가 없다. 합성본은 Whisper large-v3-turbo로
-  역전사해 CER > 0.1이면 최대 3회 다시 합성하고 최선을 남긴다. Mac(mlx-audio, `--backend mlx`)과 CUDA(qwen-tts) 둘 다 지원.
+  역전사해 CER > 10%면 최대 3회 다시 합성하고 최선을 남긴다. Mac(mlx-audio, `--backend mlx`)과 CUDA(qwen-tts) 둘 다 지원.
 - 혼합·잘린 쌍: `synth_tts_train.py mix`가 학습셋과 같은 패딩·SNR·clean 비율로 잡음을 섞어 `train_tts.jsonl`을 만들고,
   `build_prefix_set.py align/cut --manifest train_tts_manifest.jsonl`이 같은 방식으로 잘린 쌍을 만든다. `merge --merge train_v4`로
   원본 + 잘린 쌍 + TTS + TTS 잘린 쌍을 합친다. 평가는 본 평가셋과 학사 시나리오 세트(`results/campus/`) 양쪽에서 본다.
