@@ -1,0 +1,25 @@
+{
+  "system_id": "W5",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "offline",
+  "description": "W1 (offline, fixed 500 ms silence) with the fine-tuned Whisper large-v3-turbo of W4: the same weights where the latency margin is wider (W1 p90 max 0.91 s, W3 0.997 s)",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "FasterWhisper",
+    "params": {
+      "beam_size": 1
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "use_text": false
+    }
+  }
+}

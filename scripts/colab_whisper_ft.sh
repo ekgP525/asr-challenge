@@ -65,12 +65,13 @@ print("uploaded", repo)
 PY
 echo "== $(date) W4_UPLOADED"
 
-# dev CER (FLEURS dev x 5 conditions, never the evaluation set): W3 = base weights, W4 = fine-tuned, same settings
+# dev CER (FLEURS dev x 5 conditions, never the evaluation set): base vs fine-tuned weights with the same settings,
+# chunked (W3 -> W4) and offline (W1 -> W5)
 # faster-whisper (CTranslate2) loads the CUDA 12 cuBLAS and cuDNN 9 itself; point it at the pip copies
 pip -q install nvidia-cublas-cu12 "nvidia-cudnn-cu12>=9,<10" >>pip.log 2>&1 || true
 export LD_LIBRARY_PATH="$(python -c "import glob, site; print(':'.join(d for sp in site.getsitepackages() for d in glob.glob(sp + '/nvidia/*/lib')))"):${LD_LIBRARY_PATH:-}"
 MAN=data/train/dev/dev_manifest.jsonl; AUD=data/train/dev
-for sid in W3 W4; do
+for sid in W3 W4 W1 W5; do
   python baseline/run_qwen3_asr.py --config participants/$sid.json --manifest $MAN --audio-root $AUD --out-dir runs/dev_$sid --no-latency 2>&1 | grep -E "^[0-9]+/|done|Error" || true
   python evaluation/evaluate.py --config participants/$sid.json --manifest $MAN --predictions runs/dev_$sid/predictions.jsonl --out results/dev_$sid.json --hardware "$GPU"
 done

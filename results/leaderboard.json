@@ -94,6 +94,97 @@
     },
     {
       "rank": 2,
+      "system_id": "W3",
+      "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "mode": "streaming",
+      "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+      "noisy_cer": 16.37,
+      "noisy_p90": 0.9427,
+      "noisy_p90_max": 0.9966,
+      "clean_cer": 9.4,
+      "cond": {
+        "clean": {
+          "cer": 9.4,
+          "p50": 0.7278,
+          "p90": 0.8643,
+          "endpoint": 0.484,
+          "early_cut": 8.73,
+          "revision": 41.72,
+          "first_partial": 1.0084,
+          "premature_partial": 1.18,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 6.94,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 9.12,
+          "p50": 0.7462,
+          "p90": 0.8786,
+          "endpoint": 0.504,
+          "early_cut": 7.78,
+          "revision": 44.07,
+          "first_partial": 1.0086,
+          "premature_partial": 2.83,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 6.84,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 12.16,
+          "p50": 0.7514,
+          "p90": 0.9283,
+          "endpoint": 0.51,
+          "early_cut": 9.91,
+          "revision": 49.66,
+          "first_partial": 1.0086,
+          "premature_partial": 5.66,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 6.9,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 16.48,
+          "p50": 0.7455,
+          "p90": 0.9674,
+          "endpoint": 0.504,
+          "early_cut": 12.74,
+          "revision": 56.46,
+          "first_partial": 1.0087,
+          "premature_partial": 5.66,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 6.85,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 27.72,
+          "p50": 0.7238,
+          "p90": 0.9966,
+          "endpoint": 0.484,
+          "early_cut": 20.99,
+          "revision": 64.54,
+          "first_partial": 1.0588,
+          "premature_partial": 5.9,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 7.0,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 6.91,
+      "meets_latency_constraint": true,
+      "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": 3,
       "system_id": "S1",
       "model": "Qwen/Qwen3-ASR-0.6B",
       "mode": "streaming",
@@ -184,7 +275,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "system_id": "W1",
       "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
       "mode": "offline",
@@ -275,7 +366,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "system_id": "S2",
       "model": "Qwen/Qwen3-ASR-1.7B",
       "mode": "streaming",
@@ -366,7 +457,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "system_id": "N1",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "streaming",
@@ -457,7 +548,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "system_id": "N0",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "offline",
