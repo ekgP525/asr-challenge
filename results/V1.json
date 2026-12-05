@@ -1,0 +1,296 @@
+{
+  "system_id": "V1",
+  "model": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 1.49,
+  "cond": {
+    "clean": {
+      "cer": 9.04,
+      "p50": 2.1776,
+      "p90": 2.4983,
+      "endpoint": 0.668,
+      "early_cut": 5.9,
+      "revision": 0.08,
+      "first_partial": 1.4328,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 1.46,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 10.4,
+      "p50": 2.1951,
+      "p90": 2.5531,
+      "endpoint": 0.688,
+      "early_cut": 5.9,
+      "revision": 0.11,
+      "first_partial": 1.435,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 1.46,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 14.98,
+      "p50": 2.2177,
+      "p90": 2.6419,
+      "endpoint": 0.696,
+      "early_cut": 6.6,
+      "revision": 0.07,
+      "first_partial": 1.4295,
+      "premature_partial": 0.24,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 1.46,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 23.57,
+      "p50": 2.1925,
+      "p90": 2.6133,
+      "endpoint": 0.692,
+      "early_cut": 8.25,
+      "revision": 0.21,
+      "first_partial": 1.4328,
+      "premature_partial": 0.47,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 1.49,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 42.93,
+      "p50": 2.1463,
+      "p90": 2.6462,
+      "endpoint": 0.668,
+      "early_cut": 15.33,
+      "revision": 0.11,
+      "first_partial": 1.4444,
+      "premature_partial": 0.71,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 1.57,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 22.97,
+    "p90": 2.6136,
+    "p90_max": 2.6462
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "fleurs": {
+      "clean": 8.09,
+      "snr20": 10.67,
+      "snr10": 15.51,
+      "snr5": 20.19,
+      "snr0": 33.95
+    },
+    "zeroth": {
+      "clean": 9.82,
+      "snr20": 10.18,
+      "snr10": 14.55,
+      "snr5": 26.31,
+      "snr0": 50.22
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0072_snr5",
+      "condition": "snr5",
+      "cer": 256.5,
+      "ref": "유열씨는 일본 국적자로 분류되면서 군대를 가지 않았다",
+      "hyp": "Te recomienda... Yo voy a enseñar alemán. ...Tortura, bulleademeza, 군대를 gajeanata."
+    },
+    {
+      "id": "zeroth_0225_snr5",
+      "condition": "snr5",
+      "cer": 232.3,
+      "ref": "성빈센트병원 제공신경외과 전문의들은 흔히 혈관을 택배기사에 비유한다",
+      "hyp": "Sono Vincenzo Piamonte, sindacomigione, ciammonidrene, hennihuigone, tepegesaibihu"
+    },
+    {
+      "id": "zeroth_0041_snr0",
+      "condition": "snr0",
+      "cer": 225.7,
+      "ref": "랜덤 채팅앱이란 불특정 이용자와의 만남을 주선해주는 스마트폰 프로그램을 말한다",
+      "hyp": "लेंडम सक्ति नेजिरान सिख्षक्यो इन्होंजावाई मन्नम्यो दुसनिगुमे हुमास्कुम प्रोग्रेमो मलांदा।"
+    },
+    {
+      "id": "zeroth_0125_snr10",
+      "condition": "snr10",
+      "cer": 204.0,
+      "ref": "특히 중소형 빌딩은 개인투자자의 전폭적인 지지를 받고 있다",
+      "hyp": "Ok, je me souviens un petit game 2020, Jean-Paul Jardin, de l'Opéra."
+    },
+    {
+      "id": "zeroth_0217_snr0",
+      "condition": "snr0",
+      "cer": 203.2,
+      "ref": "그러나 서면이나 전화보고는 쌍방향 소통이 아닌 일방적 지시 성격이 강하다",
+      "hyp": "Hola, soy Anina, soy la profesora de Cambogna, que es un líder de la universidad."
+    },
+    {
+      "id": "zeroth_0221_snr0",
+      "condition": "snr0",
+      "cer": 197.0,
+      "ref": "이번 시음은 오스트리아 출신의 소믈리에 거장인 안드레아스 비크호프가 맡았다",
+      "hyp": "You guys can meet me both here at the National Gallery, Andrew, and the President."
+    },
+    {
+      "id": "zeroth_0080_snr5",
+      "condition": "snr5",
+      "cer": 190.5,
+      "ref": "이 말이 사실이라면 국정원이 아이디를 만들고 민간인이 이를 활용해 좌파를 공격하도록 했다는 뜻이다",
+      "hyp": "You already saw shipping on that. You don't want to be angry about it. I'm not going to be angry about it."
+    },
+    {
+      "id": "zeroth_0193_snr20",
+      "condition": "snr20",
+      "cer": 172.2,
+      "ref": "땅콩보트 운영업체와 모터보트 운전자는 운영허가와 운전면허는 갖춘 것으로 확인됐다",
+      "hyp": "Então, com o botonho e a motor botonho, o botonho, o botonho, o botonho, o botonho."
+    },
+    {
+      "id": "fleurs_0013_snr0",
+      "condition": "snr0",
+      "cer": 165.5,
+      "ref": "파리 사람들은 자기중심적이고, 무례하고, 오만하다는 평판이 있습니다.",
+      "hyp": "Javi Sanam runs Hovigan Hill Road, Korea, Oman, and Pakistan."
+    },
+    {
+      "id": "zeroth_0189_snr0",
+      "condition": "snr0",
+      "cer": 160.4,
+      "ref": "십 일 이십 사 일 홍콩행은 비행시간이 왕복 일곱 시간으로 여느 단거리보다 길어 승무원 사이에서 힘들다고 소문나 있다",
+      "hyp": "He's excited. Hong Kong is flying time 7시간으로, the distance is longer, the distance is harder, and tired."
+    },
+    {
+      "id": "zeroth_0217_snr5",
+      "condition": "snr5",
+      "cer": 154.8,
+      "ref": "그러나 서면이나 전화보고는 쌍방향 소통이 아닌 일방적 지시 성격이 강하다",
+      "hyp": "लेना सोनिया, निना चाना पोदोने, चंदोने, खुपनी, आनी, इलगमचक, खुशी,"
+    },
+    {
+      "id": "zeroth_0212_snr0",
+      "condition": "snr0",
+      "cer": 130.4,
+      "ref": "이들 회사는 텐센트의 거액 투자후 호실적을 기록중이다",
+      "hyp": "I like to definitely push the button."
+    },
+    {
+      "id": "zeroth_0081_snr20",
+      "condition": "snr20",
+      "cer": 126.9,
+      "ref": "즉 아무리 어린아이가 한 낙서일지라도 자연적 현상이 아니라 고의나 과실에 의한 행위이기 때문에 하자보수의 범위로 간주된다",
+      "hyp": "中華アボリオリナイガハンダクソウイチラドジャイアンジョハンサイアミラコイナファシレヤンヘイイキテムネハジャボスエバミノガンジュレンダ"
+    },
+    {
+      "id": "zeroth_0160_snr0",
+      "condition": "snr0",
+      "cer": 125.0,
+      "ref": "이세우 전체적으로 두 분이 병원에 지금 입원하셨었는데요",
+      "hyp": "Mr. Walton, teacher, what are you doing?"
+    },
+    {
+      "id": "zeroth_0220_snr5",
+      "condition": "snr5",
+      "cer": 113.2,
+      "ref": "사례 일 은 영어유치원에 다니는 아이의 생활이라는 인터넷에서 떠도는 글을 재구성한 것이다",
+      "hyp": "How to even more Uchiwanes are in the eye of the world."
+    },
+    {
+      "id": "zeroth_0180_snr5",
+      "condition": "snr5",
+      "cer": 112.5,
+      "ref": "매달 지원금이 들어와서 경제적인 부분도 부담이 덜 됩니다",
+      "hyp": "メダル違反動につながら、限界的な部分と不安に加えられます。"
+    },
+    {
+      "id": "zeroth_0180_snr0",
+      "condition": "snr0",
+      "cer": 112.5,
+      "ref": "매달 지원금이 들어와서 경제적인 부분도 부담이 덜 됩니다",
+      "hyp": "メダル日本語で参加金で鍋って準備を下ろにすると思います。"
+    },
+    {
+      "id": "zeroth_0146_snr0",
+      "condition": "snr0",
+      "cer": 111.9,
+      "ref": "그런데 어찌하여 그런 뜨거운 가슴을 지닌 사람이 개성공단 폐쇄나 사드 문제에 관해 그렇게 미온적인가",
+      "hyp": "なのであってあやくろんとどんかしむをじにんさらにいてほしいのか、さて問題かね、くるけみおんじゃるぞ。"
+    },
+    {
+      "id": "zeroth_0072_snr10",
+      "condition": "snr10",
+      "cer": 108.7,
+      "ref": "유열씨는 일본 국적자로 분류되면서 군대를 가지 않았다",
+      "hyp": "Se recomienda. Yuyoshinan, 일본 국적자로 불려대면서 군대를 가지 않았다."
+    },
+    {
+      "id": "fleurs_0124_snr0",
+      "condition": "snr0",
+      "cer": 105.6,
+      "ref": "사회화의 중요성을 보여주기 위해 사용되는 가장 일반적인 방법 중 하나는 성장하는 동안 방치, 불운, 또는 고의적인 학대 등의 이유로 어른들에 의한 사회화가 되지 않은 소수의 불행한 어린이들의 사례를 이용하는 것입니다.",
+      "hyp": "be a monologue this time. Sometimes it is just a monologue. Tell me why I introduced him to the project. He is having me."
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "V1",
+      "model": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "mode": "streaming",
+      "description": "Voxtral Mini 4B Realtime (Transformers, 480 ms transcription delay, 240 ms end padding), streaming, with S1's endpointer",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "VoxtralRealtime",
+        "params": {
+          "right_pad_ms": 240
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 700,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}

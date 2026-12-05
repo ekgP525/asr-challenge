@@ -912,6 +912,97 @@
       "rtfx": 14.81,
       "meets_latency_constraint": false,
       "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": null,
+      "system_id": "V1",
+      "model": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "mode": "streaming",
+      "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+      "noisy_cer": 22.97,
+      "noisy_p90": 2.6136,
+      "noisy_p90_max": 2.6462,
+      "clean_cer": 9.04,
+      "cond": {
+        "clean": {
+          "cer": 9.04,
+          "p50": 2.1776,
+          "p90": 2.4983,
+          "endpoint": 0.668,
+          "early_cut": 5.9,
+          "revision": 0.08,
+          "first_partial": 1.4328,
+          "premature_partial": 0.0,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 1.46,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 10.4,
+          "p50": 2.1951,
+          "p90": 2.5531,
+          "endpoint": 0.688,
+          "early_cut": 5.9,
+          "revision": 0.11,
+          "first_partial": 1.435,
+          "premature_partial": 0.0,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 1.46,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 14.98,
+          "p50": 2.2177,
+          "p90": 2.6419,
+          "endpoint": 0.696,
+          "early_cut": 6.6,
+          "revision": 0.07,
+          "first_partial": 1.4295,
+          "premature_partial": 0.24,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 1.46,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 23.57,
+          "p50": 2.1925,
+          "p90": 2.6133,
+          "endpoint": 0.692,
+          "early_cut": 8.25,
+          "revision": 0.21,
+          "first_partial": 1.4328,
+          "premature_partial": 0.47,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 1.49,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 42.93,
+          "p50": 2.1463,
+          "p90": 2.6462,
+          "endpoint": 0.668,
+          "early_cut": 15.33,
+          "revision": 0.11,
+          "first_partial": 1.4444,
+          "premature_partial": 0.71,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 1.57,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 1.49,
+      "meets_latency_constraint": false,
+      "hardware": "NVIDIA L4"
     }
   ]
 }

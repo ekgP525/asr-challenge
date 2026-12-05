@@ -17,3 +17,4 @@
 | - | B2 | Qwen/Qwen3-ASR-1.7B | streaming | default | 16.42 | 10.77 | 10.8/13.3/17.2/24.3 | 0.979 | 1.143 | 0.560 | 15.1 | 38.4 | 7.7 |
 | - | B3 | Qwen/Qwen3-ASR-0.6B | offline | default | 17.95 | 11.53 | 11.4/14.5/19.1/26.9 | 1.070 | 1.244 | 0.560 | 15.1 | - | 52.8 |
 | - | B4 | Qwen/Qwen3-ASR-0.6B | streaming | default | 18.92 | 12.01 | 12.0/15.0/20.4/28.4 | 0.887 | 1.084 | 0.560 | 15.1 | 34.1 | 14.8 |
+| - | V1 | mistralai/Voxtral-Mini-4B-Realtime-2602 | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 22.97 | 9.04 | 10.4/15.0/23.6/42.9 | 2.614 | 2.646 | 0.668 | 15.3 | 0.1 | 1.5 |
