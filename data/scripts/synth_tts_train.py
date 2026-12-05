@@ -15,8 +15,9 @@ sentences.
 refs   one utterance of 3-8 s per speaker (the clearest-level one with the given transcript)
        -> data/train/tts_refs/<speaker>.wav (16 kHz), data/train/tts_refs/refs.jsonl
 synth  sentence k is read by speaker k % n (seeded). Each take is transcribed back with Whisper large-v3-turbo
-       (not an evaluated system); a take whose CER > --max-cer is re-synthesized up to --attempts times and the
-       best take is kept, so misreadings do not enter the training targets.
+       (not an evaluated system); a take whose CER (percent) is above --retry-above (default 0) is re-synthesized
+       up to --attempts times and the best take is kept; `mix` drops sentences whose best CER is above --max-cer
+       (default 10%), so misreadings do not enter the training targets.
        -> data/train/tts_src/<id>.wav (16 kHz mono), data/train/tts_src/synth.jsonl (speaker, attempt, check CER)
 mix    same leading/trailing pads, SNR range and clean fraction as build_train_set.py (speech stage), with the
        training noise bank -> data/train/tts/audio/<id>.wav, data/train/train_tts.jsonl, train_tts_manifest.jsonl
@@ -213,14 +214,14 @@ def stage_synth(args):
                     p["best"] = {"id": sid, "text": text, "speaker": spk, "attempt": p["attempt"], "seed": seed,
                                  "duration": round(len(audio) / SR, 3), "check_cer": round(cer, 3), "check_text": heard}
                 p["attempt"] += 1
-                if cer <= args.max_cer or p["attempt"] >= args.attempts:
+                if cer <= args.retry_above or p["attempt"] >= args.attempts:
                     log[sid] = p["best"]
                     del pending[sid]
                     done += 1
             write_jsonl(log_path, [log[s["id"]] for s in sentences if s["id"] in log])
             print(f"  {done}/{len(todo)} ({spk}: {len(pending)} left)", flush=True)
     bad = [r for r in log.values() if r["check_cer"] > args.max_cer]
-    print(f"synth: {len(log)} sentences, {len(bad)} above CER {args.max_cer} (excluded by mix unless --keep-bad)")
+    print(f"synth: {len(log)} sentences, {len(bad)} above CER {args.max_cer}% (excluded by mix unless --keep-bad)")
     for r in bad[:20]:
         print(f"  {r['id']} {r['speaker']} cer {r['check_cer']}  ref {r['text']}  heard {r['check_text']}")
 
@@ -276,7 +277,8 @@ def main(argv=None):
     ap.add_argument("--batch-size", type=int, default=8, help="cuda backend: sentences per generate call")
     ap.add_argument("--limit", type=int, default=0, help="debug: only the first N sentences")
     ap.add_argument("--attempts", type=int, default=3)
-    ap.add_argument("--max-cer", type=float, default=0.1)
+    ap.add_argument("--retry-above", type=float, default=0.0, help="synth: re-synthesize while the check CER (percent) is above this")
+    ap.add_argument("--max-cer", type=float, default=10.0, help="mix: drop sentences whose best check CER (percent) is above this")
     # mix
     ap.add_argument("--keep-bad", action="store_true")
     ap.add_argument("--noise-dir", default=os.path.join(ROOT, "data", "noise_train"))
