@@ -149,3 +149,14 @@ def test_smart_turn_endpointer_ends_inside_the_fed_audio():
     assert rec.vad_start is not None and rec.vad_end is not None
     assert rec.vad_start < rec.vad_end <= len(audio) / sr
     assert rec.t_final >= rec.vad_end        # the model's CPU time is charged, never refunded
+
+
+def test_silero_version_guard(monkeypatch):
+    import pytest
+    from evaluation.stream_sim import check_silero_version, pinned_silero_version
+    assert pinned_silero_version() == "6.2.3"
+    check_silero_version(installed="6.2.3")                       # pinned version passes
+    with pytest.raises(RuntimeError, match="6.3"):
+        check_silero_version(installed="6.3")                     # 6.3 changed weights and VADIterator logic
+    monkeypatch.setenv("CAMPUSVOICE_ALLOW_VAD_VERSION", "1")
+    check_silero_version(installed="6.3")                         # explicit override

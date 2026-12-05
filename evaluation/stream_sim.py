@@ -150,6 +150,37 @@ class SileroEndpointer:
         return out
 
 
+def pinned_silero_version(requirements=None) -> Optional[str]:
+    """The silero-vad version pinned in requirements.txt (None if not pinned)."""
+    path = requirements or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "requirements.txt")
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.strip().startswith("silero-vad=="):
+                    return line.strip().split("==", 1)[1].split()[0]
+    except OSError:
+        pass
+    return None
+
+
+def check_silero_version(installed=None, pinned=None, allow_env="CAMPUSVOICE_ALLOW_VAD_VERSION"):
+    """Refuse to measure with a silero-vad other than the pinned one: 6.3 ships different weights and
+    VADIterator logic (early cuts 23% -> 41% at 0 dB), which silently changes every latency/CER number.
+    Set CAMPUSVOICE_ALLOW_VAD_VERSION=1 to override knowingly."""
+    pinned = pinned or pinned_silero_version()
+    if pinned is None:
+        return
+    if installed is None:
+        from importlib.metadata import PackageNotFoundError, version
+        try:
+            installed = version("silero-vad")
+        except PackageNotFoundError:
+            return
+    if installed != pinned and not os.environ.get(allow_env):
+        raise RuntimeError(f"silero-vad {installed} is installed but the evaluation pins {pinned} "
+                           f"(pip install silero-vad=={pinned}); set {allow_env}=1 to run anyway")
+
+
 def build_endpointer(cfg: dict, spec=None, system=None) -> Endpointer:
     """Endpointer from a system config's "endpointer" entry (None / "default" = shared Silero VAD).
 
@@ -159,6 +190,7 @@ def build_endpointer(cfg: dict, spec=None, system=None) -> Endpointer:
     `system` lets an endpointer look at the recognizer's state (e.g. partial transcripts); note that
     for a chunk, feed() runs before the system's push() for that chunk.
     """
+    check_silero_version()
     if spec is None or spec == "default":
         return SileroEndpointer(cfg)
     if not isinstance(spec, dict):
