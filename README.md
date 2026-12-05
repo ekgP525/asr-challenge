@@ -137,6 +137,7 @@ Track B는 `evaluation/stream_sim.py`의 `OfflineSystem` / `StreamingSystem` 인
 | W2 | Whisper large-v3-turbo (청크: 버퍼를 1 s마다 다시 인식) | S1과 동일 | 측정 대기 |
 | V1 / N1 | Voxtral Mini 4B Realtime / Nemotron 3.5 ASR Streaming 0.6B (스트리밍, `participants/asr_models.py`) | S1과 동일 | 측정 대기 |
 | S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 학습 대기 |
+| S4 | S1과 동일 | Smart Turn v3.2가 쉼 구간에서 종료 여부 판단 (`participants/smart_turn_endpointer.py`) | 측정 대기 |
 
 엔드포인터 설계는 GPU 없이 `evaluation/endpointer_eval.py`(엔드포인터만 실행)와 `evaluation/endpointer_whatif.py`(기록된 실행에 투영)로 골랐다.
 S1 자신의 부분결과를 재생하면 실제 S1의 종료 시각을 2,120개 중 2,086개에서 20 ms 이내로 재현한다. 과정은 `participants/S1_design.md`.

@@ -85,6 +85,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | L4 측정 대기 |
 | V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | L4 측정 대기 |
 | N1 | Nemotron 3.5 ASR Streaming 0.6B (Transformers, 스트리밍, ko-KR 프롬프트, 560 ms 청크) + S1 엔드포인터 | L4 측정 대기 |
+| S4 | S1 인식기 + Smart Turn 엔드포인터(Silero가 쉼을 찾고 Smart Turn v3.2가 종료 여부 판단, `onnxruntime` 필요). 추정 CER은 S1보다 나쁨 ([S4_notes.md](S4_notes.md)) | L4 측정 대기 |
 | S0 | 예시 설정(에너지 엔드포인터 템플릿) | 결과 아님 |
 
 ### Qwen3-ASR이 아닌 인식기 (W1, W2, V1, N1)
@@ -187,3 +188,18 @@ lead 패딩(`speech_start`)만큼 밀고, 범위를 벗어나거나 역행하는
 만든다: 시작은 발화 시작 직전(VAD 시작 흔들림 0~0.4 s), 길이는 0.5 s 청크의 정수배, 끝은 발화가 끝나기 전. 정답은 **끝이 cut −
 0.1 s 이전인 단어까지의 원문**(없으면 빈 문자열, 모두 들렸으면 전체 문장). 원본 23.7k행 + 잘린 쌍 23.7k행을 섞어 `train_v3.jsonl`.
 빈 정답 행은 "아직 알아들을 말이 없으면 쓰지 않는다"를 가르친다.
+
+### 4차 학습(v4) 재료: 학사 용어 TTS 학습 음성 (교수님 허용)
+
+평가 시나리오 세트(학사 질문 100문장, Qwen3-TTS 프리셋 음색)와 **문장도 음색도 겹치지 않게** 만든다.
+
+- 문장: `data/scripts/campus_train_sentences.py` → `data/campus_train_sentences.tsv`. 같은 10범주의 용어구 230여 개에 유형별
+  질문 틀(시기·장소·절차·자격·가능 여부·서류·학점·금액 등)을 조합해 2,000문장(범주당 200). 평가 100문장과 정규화 문자열이
+  같거나 문자 bigram Jaccard ≥ 0.5인 문장은 버린다. 숫자는 평가셋처럼 한글로 쓴다.
+- 음성: `data/scripts/synth_tts_train.py`. `refs`가 Zeroth **train** 화자별로 3~8 s 발화 하나를 골라 참조로 쓰고, `synth`가
+  Qwen3-TTS 1.7B **Base**(Apache-2.0)의 음성 복제로 문장을 읽힌다(화자는 문장마다 시드 기반 배정). 평가 세트의 프리셋 음색과는
+  다른 수십 명의 음색이 나오고, Zeroth(CC BY 4.0)·Qwen3-TTS 라이선스로 공개에 문제가 없다. 합성본은 Whisper large-v3-turbo로
+  역전사해 CER > 0.1이면 최대 3회 다시 합성하고 최선을 남긴다. Mac(mlx-audio, `--backend mlx`)과 CUDA(qwen-tts) 둘 다 지원.
+- 혼합·잘린 쌍: `synth_tts_train.py mix`가 학습셋과 같은 패딩·SNR·clean 비율로 잡음을 섞어 `train_tts.jsonl`을 만들고,
+  `build_prefix_set.py align/cut --manifest train_tts_manifest.jsonl`이 같은 방식으로 잘린 쌍을 만든다. `merge --merge train_v4`로
+  원본 + 잘린 쌍 + TTS + TTS 잘린 쌍을 합친다. 평가는 본 평가셋과 학사 시나리오 세트(`results/campus/`) 양쪽에서 본다.
