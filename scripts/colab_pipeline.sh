@@ -3,7 +3,7 @@
 #   install -> noise bank -> train set -> truncated pairs -> fine-tune -> dev CER (streaming + offline) -> HF backup
 # Every stage is skipped if its output already exists, so re-running after a disconnect continues where it stopped.
 set -euo pipefail
-cd "/bin/.."
+cd "$(dirname "$0")/.."
 export HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 echo "== $(date) GPU: $GPU"
