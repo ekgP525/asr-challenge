@@ -16,7 +16,9 @@ OUT="${OUT:-/content/ft/whisper-turbo-w4}"
 EPOCHS="${EPOCHS:-2}"; LR="${LR:-1e-5}"
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 echo "== $(date) GPU: $GPU"
-case "$GPU" in *A100*|*H100*) BS="${BS:-16}"; GA="${GA:-2}";; *) BS="${BS:-8}"; GA="${GA:-4}";; esac
+# 24 GB cards (L4): batch 8 only fits with gradient checkpointing (without it: CUDA out of memory at 22 GB)
+case "$GPU" in *A100*|*H100*) BS="${BS:-16}"; GA="${GA:-2}"; GC="${GC:-}";; *) BS="${BS:-8}"; GA="${GA:-4}"; GC="${GC---grad-checkpoint}";; esac
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 # qwen-asr: the forced aligner of the truncated-pair stage; faster-whisper: conversion check and dev CER
 python -c "import qwen_asr, silero_vad, datasets, faster_whisper" 2>/dev/null || \
@@ -30,9 +32,9 @@ echo "== $(date) train set ready: $(wc -l < "$TRAIN") rows, dev $(wc -l < "$DEV"
 
 if [ ! -f "$OUT/final/model.safetensors" ]; then
   RESUME=""; [ -d "$OUT/last" ] && RESUME="--resume"
-  echo "== $(date) fine-tune model=$MODEL out=$OUT bs=$BS ga=$GA lr=$LR epochs=$EPOCHS $RESUME"
+  echo "== $(date) fine-tune model=$MODEL out=$OUT bs=$BS ga=$GA lr=$LR epochs=$EPOCHS $GC $RESUME"
   python scripts/whisper_sft.py --model "$MODEL" --train "$TRAIN" --dev "$DEV" --out "$OUT" \
-      --bs "$BS" --ga "$GA" --lr "$LR" --epochs "$EPOCHS" $RESUME 2>&1 | tee -a sft.log | grep --line-buffered -E "^\{|SFT_DONE|ERROR" || true
+      --bs "$BS" --ga "$GA" --lr "$LR" --epochs "$EPOCHS" $GC $RESUME 2>&1 | tee -a sft.log | grep --line-buffered -E "^\{|SFT_DONE|ERROR" || true
 fi
 [ -f "$OUT/final/model.safetensors" ] || { echo "fine-tune did not finish"; tail -30 sft.log; exit 1; }
 echo "== $(date) fine-tune done"

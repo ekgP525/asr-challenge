@@ -194,6 +194,10 @@ def main():
     ap.add_argument("--max-steps", type=int, default=0, help="stop after N optimizer steps (smoke test)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--resume", action="store_true", help="continue from <out>/last")
+    ap.add_argument("--grad-checkpoint", action="store_true",
+                    help="recompute layer activations in the backward pass instead of storing them: slower, but "
+                         "large-v3-turbo at batch 8 then fits a 24 GB GPU (weights + gradients + AdamW state "
+                         "alone are about 13 GB)")
     args = ap.parse_args()
 
     import torch
@@ -219,6 +223,10 @@ def main():
     model.generation_config.forced_decoder_ids = None
     model.config.forced_decoder_ids = None
     start_id = model.config.decoder_start_token_id
+    if args.grad_checkpoint:
+        # non-reentrant: the default (reentrant) variant fails in backward on Whisper
+        # ("Trying to backward through the graph a second time")
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 
     train_rows = read_rows(args.train, args.limit)
     dev_rows = read_rows(args.dev, args.dev_rows) if args.dev else []
@@ -237,7 +245,7 @@ def main():
         step = st["step"]
     print(json.dumps({"event": "start", "model": args.model, "device": device, "train_rows": len(train_rows),
                       "dev_rows": len(dev_rows), "bs": args.bs, "ga": args.ga, "lr": args.lr, "epochs": args.epochs,
-                      "steps_per_epoch": per_epoch, "total_steps": total, "resumed_at": step}), flush=True)
+                      "steps_per_epoch": per_epoch, "total_steps": total, "resumed_at": step, "grad_checkpoint": args.grad_checkpoint}), flush=True)
 
     if dev_rows and not resumed:                                         # the base model on the same rows
         print(json.dumps({"event": "dev", "step": 0, **evaluate(model, processor, dev_rows, args, device, amp)},
@@ -269,6 +277,8 @@ def main():
                 print(json.dumps({"step": step, "of": total, "epoch": round(step / per_epoch, 2),
                                   "loss": round(loss_acc / seen, 4), "lr": opt.param_groups[0]["lr"],
                                   "min_left": round((time.time() - t0) / seen * args.ga * (total - step) / 60, 1)}), flush=True)
+                if device == "cuda" and step == args.log_steps:
+                    print(json.dumps({"event": "memory", "peak_gb": round(torch.cuda.max_memory_allocated() / 2**30, 1)}), flush=True)
                 loss_acc, seen, t0 = 0.0, 0, time.time()
             if step % args.save_steps == 0 and step < total:
                 save_last(args.out, model, opt, {"step": step})
