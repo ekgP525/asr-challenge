@@ -1,0 +1,30 @@
+{
+  "system_id": "S5",
+  "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
+  "mode": "streaming",
+  "description": "S3b endpointer (800 ms incomplete wait) + Qwen3-ASR-0.6B fine-tuned on the v4 set: v3 (Zeroth/FLEURS train + truncated pairs) plus 2,000 campus-terminology sentences read by 60 voice-cloned Zeroth train speakers (Qwen3-TTS Base) and their truncated pairs; model id = private HF checkpoint",
+  "backend": "vllm",
+  "gpu_memory_utilization": 0.8,
+  "max_new_tokens": 256,
+  "streaming": {
+    "chunk_sec": 0.5,
+    "unfixed_chunk_num": 2,
+    "unfixed_token_num": 5
+  },
+  "postprocess": {
+    "collapse_repeats": true
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 800,
+      "use_text": true
+    }
+  }
+}

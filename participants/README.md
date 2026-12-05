@@ -82,6 +82,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4: noisy CER 16.01, p90 최대 0.886 s — 현재 순위 1위 |
 | S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | L4: noisy CER **13.75**(S1b 16.01)이지만 0 dB p90 1.0003 s로 제한을 0.3 ms 초과 → 순위 밖 (5절) |
 | S3b | S3 + 미완결 대기 800 ms (`participants/S3b.json`) | L4: noisy CER **14.41**, p90 최대 0.941 s — 통과, **순위 1위** (재생 추정 14.19 / 0.938) |
+| S5 | S3b 엔드포인터 + v4 학습셋(v3 + 학사 용어 TTS 음성 복제 2,000문장 + 그 잘린 쌍)으로 파인튜닝한 0.6B (`TRAIN_SET=v4 bash scripts/colab_pipeline.sh`, 모델 `ekgP115/campusvoice-rt-s3-0.6b-v4`) | 학습 중 (2026-12-06) |
 | W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | 잡음 평균 CER 18.22, 제약 통과 (p90 최대 0.91 s) |
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | 잡음 평균 CER 14.97로 가장 낮지만 지연 초과 (p90 5 dB 1.002 s, 0 dB 1.034 s) |
 | W3 | W2에서 미완결 문장 대기 700 → 600 ms | 잡음 평균 CER 16.37, 제약 통과. 0 dB p90이 0.997 s라 여유는 3 ms뿐이고, 일찍 자르는 발화가 늘어 W2보다 CER이 1.4 높다 |
