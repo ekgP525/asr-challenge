@@ -15,6 +15,10 @@ Stage `cut`   (CPU): for each utterance, `--per-utt` cuts: audio = mixed file fr
     word whose aligned end <= cut - margin (possibly empty).
     -> data/train/audio_prefix/<id>_p<k>.wav, train_prefix.jsonl, train_prefix_manifest.jsonl
     -> data/train/train_v3.jsonl = train.jsonl + train_prefix.jsonl, shuffled (TRAIN= for colab_finetune.sh)
+TTS rows (synth_tts_train.py mix, manifest train_tts_manifest.jsonl with `src_audio`) use the same stages:
+    build_prefix_set.py align --manifest train_tts_manifest.jsonl
+    build_prefix_set.py cut   --manifest train_tts_manifest.jsonl --name train_tts_prefix --merge ''
+    build_prefix_set.py merge --merge train_v4 --merge-parts train.jsonl train_prefix.jsonl train_tts.jsonl train_tts_prefix.jsonl
 """
 from __future__ import annotations
 
@@ -104,7 +108,7 @@ def stage_align(args):
     import torch
     from qwen_asr import Qwen3ForcedAligner
 
-    manifest = {r["id"]: r for r in read_jsonl(os.path.join(args.out_dir, "train_manifest.jsonl"))}
+    manifest = {r["id"]: r for r in read_jsonl(os.path.join(args.out_dir, args.manifest))}
     done = set()
     if os.path.exists(args.align_file):
         done = {r["id"] for r in read_jsonl(args.align_file)}
@@ -145,15 +149,23 @@ def stage_align(args):
             f.write(json.dumps({"id": uid, "ok": ok, "words": words}, ensure_ascii=False) + "\n")
         f.flush(); batch.clear()
 
-    for t in sources():
-        if t["uid"] not in todo:
-            continue
-        audio, sr = sf.read(io.BytesIO(t["wav_bytes"]), dtype="float32")
-        batch.append((t["uid"], to_mono_float32(audio, sr), t["text"]))
+    def feed(uid, audio, sr, text):
+        batch.append((uid, to_mono_float32(audio, sr), text))
         if len(batch) >= args.batch_size:
             flush()
             if (n_ok + n_bad) % (args.batch_size * 50) == 0:
                 print(f"  aligned {n_ok + n_bad}/{len(todo)} (rejected {n_bad})", flush=True)
+
+    # rows that record their clean source file (TTS rows from synth_tts_train.py) are read from disk
+    with_src = [k for k in todo if manifest[k].get("src_audio")]
+    for uid in with_src:
+        audio, sr = sf.read(os.path.join(args.out_dir, manifest[uid]["src_audio"]), dtype="float32")
+        feed(uid, audio, sr, manifest[uid]["text"])
+    if len(with_src) < len(todo):
+        for t in sources():
+            if t["uid"] in todo and not manifest[t["uid"]].get("src_audio"):
+                audio, sr = sf.read(io.BytesIO(t["wav_bytes"]), dtype="float32")
+                feed(t["uid"], audio, sr, t["text"])
     flush(); f.close()
     print(f"align: {n_ok} ok, {n_bad} rejected -> {args.align_file}")
 
@@ -163,7 +175,7 @@ def stage_align(args):
 # --------------------------------------------------------------------------- #
 def stage_cut(args):
     out_dir = args.out_dir
-    manifest = list(read_jsonl(os.path.join(out_dir, "train_manifest.jsonl")))
+    manifest = list(read_jsonl(os.path.join(out_dir, args.manifest)))
     align = {r["id"]: r for r in read_jsonl(args.align_file) if r.get("ok")}
     os.makedirs(os.path.join(out_dir, "audio_prefix"), exist_ok=True)
     rows, n_empty, n_full, skipped = [], 0, 0, 0
@@ -194,22 +206,33 @@ def stage_cut(args):
             print(f"  {len(rows)} prefix rows", flush=True)
     rows.sort(key=lambda r: r["id"])
     sft = [{"audio": os.path.abspath(os.path.join(out_dir, r["audio"])), "text": SFT_PREFIX + r["text"]} for r in rows]
-    write_jsonl(os.path.join(out_dir, "train_prefix.jsonl"), sft)
-    write_jsonl(os.path.join(out_dir, "train_prefix_manifest.jsonl"), rows)
+    write_jsonl(os.path.join(out_dir, f"{args.name}.jsonl"), sft)
+    write_jsonl(os.path.join(out_dir, f"{args.name}_manifest.jsonl"), rows)
     hours = sum(r["duration"] for r in rows) / 3600
     print(f"prefix: {len(rows)} rows, {hours:.1f} h, empty text {n_empty}, full text {n_full}, "
           f"utterances without alignment {skipped}")
 
-    full = list(read_jsonl(os.path.join(out_dir, "train.jsonl")))
-    merged = full + sft
-    random.Random(args.seed).shuffle(merged)
-    write_jsonl(os.path.join(out_dir, "train_v3.jsonl"), merged)
-    print(f"train_v3.jsonl: {len(full)} full + {len(sft)} prefix = {len(merged)} rows")
+    if args.merge:
+        merge(out_dir, args.merge, args.merge_parts + [f"{args.name}.jsonl"], args.seed)
+
+
+def merge(out_dir, name, parts, seed):
+    rows, counts = [], []
+    for p in parts:
+        r = list(read_jsonl(os.path.join(out_dir, p)))
+        rows += r; counts.append(f"{p}:{len(r)}")
+    random.Random(seed).shuffle(rows)
+    write_jsonl(os.path.join(out_dir, f"{name}.jsonl"), rows)
+    print(f"{name}.jsonl: {len(rows)} rows = " + " + ".join(counts))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["align", "cut"])
+    ap.add_argument("stage", choices=["align", "cut", "merge"])
+    ap.add_argument("--manifest", default="train_manifest.jsonl", help="manifest inside --out-dir (train_tts_manifest.jsonl for TTS rows)")
+    ap.add_argument("--name", default="train_prefix", help="cut: output name (<name>.jsonl, <name>_manifest.jsonl)")
+    ap.add_argument("--merge", default="train_v3", help="cut/merge: write <merge>.jsonl from --merge-parts (+ the cut output); '' = skip")
+    ap.add_argument("--merge-parts", nargs="*", default=["train.jsonl"], help="jsonl files inside --out-dir to merge first")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "data", "train"))
     ap.add_argument("--align-file", default=None, help="default <out-dir>/train_align.jsonl")
     ap.add_argument("--aligner", default="Qwen/Qwen3-ForcedAligner-0.6B")
@@ -220,8 +243,11 @@ def main(argv=None):
     ap.add_argument("--margin", type=float, default=0.1, help="a word counts as audible if it ends this long before the cut")
     ap.add_argument("--seed", type=int, default=2026)
     args = ap.parse_args(argv)
-    args.align_file = args.align_file or os.path.join(args.out_dir, "train_align.jsonl")
-    (stage_align if args.stage == "align" else stage_cut)(args)
+    args.align_file = args.align_file or os.path.join(args.out_dir, args.manifest.replace("_manifest.jsonl", "_align.jsonl"))
+    if args.stage == "merge":
+        merge(args.out_dir, args.merge, args.merge_parts, args.seed)
+    else:
+        (stage_align if args.stage == "align" else stage_cut)(args)
 
 
 if __name__ == "__main__":
