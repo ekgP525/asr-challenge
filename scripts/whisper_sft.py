@@ -15,7 +15,9 @@ Training: all parameters, bf16 autocast on CUDA, AdamW, linear warm-up then line
 instead of Seq2SeqTrainer so the same file runs on Transformers 4.57 (the Qwen runtime, which the data
 stages need) and 5.x. `--out/last` is rewritten every `--save-steps` optimizer steps; `--resume` continues
 from it at the same position of the same shuffled epoch. After every epoch: dev loss and greedy dev CER on
-the first `--dev-rows` rows. The final model and processor go to `--out/final` (Transformers format;
+the first `--dev-rows` rows. With `--hf-ckpt REPO`, `last` is also uploaded to that (private) Hub repo every
+`--hf-ckpt-steps` steps and after every epoch, so a deleted VM can continue (scripts/colab_whisper_ft.sh
+downloads it back). The final model and processor go to `--out/final` (Transformers format;
 scripts/colab_whisper_ft.sh converts it to CTranslate2 for faster-whisper).
 """
 from __future__ import annotations
@@ -148,6 +150,18 @@ def save_last(out: str, model, opt, state: dict) -> None:
     os.rename(tmp, last)
 
 
+def backup_last(out: str, repo: str, step: int) -> None:
+    """Copy <out>/last to the Hub. A failed upload is logged and training goes on."""
+    try:
+        from huggingface_hub import HfApi
+        t = time.time()
+        HfApi().upload_folder(folder_path=os.path.join(out, "last"), repo_id=repo, path_in_repo="last",
+                              commit_message=f"step {step}")
+        print(json.dumps({"event": "backup", "step": step, "repo": repo, "sec": round(time.time() - t)}), flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(json.dumps({"event": "backup_failed", "step": step, "error": repr(e)[:300]}), flush=True)
+
+
 def evaluate(model, processor, rows, args, device, amp) -> dict:
     import torch
     from evaluation.metrics import cer
@@ -194,6 +208,8 @@ def main():
     ap.add_argument("--max-steps", type=int, default=0, help="stop after N optimizer steps (smoke test)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--resume", action="store_true", help="continue from <out>/last")
+    ap.add_argument("--hf-ckpt", default="", help="Hub repo that also receives <out>/last (survives a deleted VM)")
+    ap.add_argument("--hf-ckpt-steps", type=int, default=400, help="multiple of --save-steps")
     ap.add_argument("--grad-checkpoint", action="store_true",
                     help="recompute layer activations in the backward pass instead of storing them: slower, but "
                          "large-v3-turbo at batch 8 then fits a 24 GB GPU (weights + gradients + AdamW state "
@@ -282,6 +298,9 @@ def main():
                 loss_acc, seen, t0 = 0.0, 0, time.time()
             if step % args.save_steps == 0 and step < total:
                 save_last(args.out, model, opt, {"step": step})
+                if args.hf_ckpt and step % args.hf_ckpt_steps == 0:
+                    backup_last(args.out, args.hf_ckpt, step)
+                    t0, seen, loss_acc = time.time(), 0, 0.0          # keep the upload out of min_left
             if step >= total:
                 break
         if dev_rows:
@@ -289,6 +308,9 @@ def main():
                              ensure_ascii=False), flush=True)
             t0 = time.time()
         save_last(args.out, model, opt, {"step": step})
+        if args.hf_ckpt and step < total:
+            backup_last(args.out, args.hf_ckpt, step)
+            t0 = time.time()
 
     final = os.path.join(args.out, "final")
     shutil.rmtree(final, ignore_errors=True)
