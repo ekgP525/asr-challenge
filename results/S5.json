@@ -1,0 +1,300 @@
+{
+  "system_id": "S5",
+  "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 9.78,
+  "cond": {
+    "clean": {
+      "cer": 6.19,
+      "p50": 0.6366,
+      "p90": 0.8715,
+      "endpoint": 0.518,
+      "early_cut": 4.48,
+      "revision": 5.22,
+      "first_partial": 1.0097,
+      "premature_partial": 0.0,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 9.58,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 7.19,
+      "p50": 0.6449,
+      "p90": 0.8983,
+      "endpoint": 0.532,
+      "early_cut": 4.72,
+      "revision": 5.72,
+      "first_partial": 1.0097,
+      "premature_partial": 0.47,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 9.58,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 9.71,
+      "p50": 0.6568,
+      "p90": 0.9271,
+      "endpoint": 0.552,
+      "early_cut": 5.66,
+      "revision": 9.04,
+      "first_partial": 1.0098,
+      "premature_partial": 1.18,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 9.65,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 14.55,
+      "p50": 0.6537,
+      "p90": 0.9187,
+      "endpoint": 0.546,
+      "early_cut": 7.78,
+      "revision": 12.62,
+      "first_partial": 1.0098,
+      "premature_partial": 0.94,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 9.83,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 25.58,
+      "p50": 0.6474,
+      "p90": 0.9389,
+      "endpoint": 0.532,
+      "early_cut": 14.39,
+      "revision": 20.31,
+      "first_partial": 1.109,
+      "premature_partial": 0.94,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 10.31,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 14.26,
+    "p90": 0.9207,
+    "p90_max": 0.9389
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 8.13,
+      "snr20": 9.59,
+      "snr10": 12.11,
+      "snr5": 16.61,
+      "snr0": 24.5
+    },
+    "zeroth": {
+      "clean": 4.61,
+      "snr20": 5.24,
+      "snr10": 7.77,
+      "snr5": 12.88,
+      "snr0": 26.45
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0140_snr0",
+      "condition": "snr0",
+      "cer": 109.1,
+      "ref": "실제로 우두머리 수컷은 화가 나거나 흥분하면 코가 부풀어 오르면서 빨개집니다",
+      "hyp": "그리스는 실제로 오두막을 짓고 숲을 탈바다나 헬스장에 아파트를 짓는 것에 능숙할 것이라고 생각했다"
+    },
+    {
+      "id": "zeroth_0196_snr0",
+      "condition": "snr0",
+      "cer": 108.6,
+      "ref": "다시 한 번 카르타고의 운명은 로마의 운명과 뗄려야 뗄 수 없는 관계를 맺고 있었습니다",
+      "hyp": "두 번째 질문입니다. 두 번째로 간단히 설명해 주시면 될까요? 아빠는 왜 가끔씩 아빠가 떼려야 할 수 없는 짐을 � �고 있었습니다."
+    },
+    {
+      "id": "zeroth_0240_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "일각에서는 카드사가 현금서비스 카드론 등의 금리를 높이는 방법으로 줄어든 수수료수입을 벌충할 수 있다는 우려도 나온다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0181_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "그런데 지금 미국은 중국보고 하라고 했는데 하지 않으면 우리가 하겠다 이러고 있는데요",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0176_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0176_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0167_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0159_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "거미와 그 거미가 만들어 내는 강철만큼이나 튼튼한 거미줄은 우연의 산물입니까",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0147_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "도시의 사람들은 나무와 자원을 확보하기 위해 아프리카 밀림을 파괴해 나갔다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0082_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "소망교회 관계자는 교회 세습을 막기 위해 김 담임목사가 부임했는데 이를 반대하고 교회를 어렵게 하는 사람들로 인해 송사가 끊이지 않고 있다고 말했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0071_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "이번 신동욱 앵커의 클로징 멘트는 그런 면에서 더욱 상징적이다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0069_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "일각에서는 급격히 팽창한 신규 시장이 트렌드의 변화로 해당 시장과 관련시장을 위축 시킨다는 염려의 시각도 있다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0064_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0064_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0064_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0063_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "그러면서 이 연구사는 위가 네 개나 되는 소의 소화과정을 보다 자세하게 설명했다",
+      "hyp": ""
+    },
+    {
+      "id": "zeroth_0061_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "검거 당시 정씨 아들로 추정되는 이천 십 오 년생 아이도 있었다고 경찰은 전했다",
+      "hyp": ""
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "vllm": "0.14.0",
+    "qwen-asr": "0.0.6",
+    "silero-vad": "6.2.3",
+    "faster-whisper": null,
+    "ctranslate2": null,
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.8",
+    "config": {
+      "system_id": "S5",
+      "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
+      "mode": "streaming",
+      "description": "S3b endpointer (800 ms incomplete wait) + Qwen3-ASR-0.6B fine-tuned on the v4 set: v3 (Zeroth/FLEURS train + truncated pairs) plus 2,000 campus-terminology sentences read by 60 voice-cloned Zeroth train speakers (Qwen3-TTS Base) and their truncated pairs; model id = private HF checkpoint",
+      "backend": "vllm",
+      "gpu_memory_utilization": 0.8,
+      "max_new_tokens": 256,
+      "streaming": {
+        "chunk_sec": 0.5,
+        "unfixed_chunk_num": 2,
+        "unfixed_token_num": 5
+      },
+      "postprocess": {
+        "collapse_repeats": true
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 800,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}
