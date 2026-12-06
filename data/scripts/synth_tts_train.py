@@ -253,8 +253,10 @@ def stage_mix(args):
     cat = {f"campus_{s['id']}": s["category"] for s in sentences}
     for r in rows:
         r["category"] = cat[r["id"]]
+        # paths relative to train_dir, like train_manifest.jsonl, so build_prefix_set.py cut/align can read them
+        r["audio"] = os.path.relpath(os.path.join(out_dir, r["audio"]), args.train_dir)
         r["src_audio"] = os.path.relpath(os.path.join(src_dir, r["id"][len("campus_"):] + ".wav"), args.train_dir)
-    sft = [{"audio": os.path.abspath(os.path.join(out_dir, r["audio"])), "text": B.SFT_PREFIX + r["text"]} for r in rows]
+    sft = [{"audio": os.path.abspath(os.path.join(args.train_dir, r["audio"])), "text": B.SFT_PREFIX + r["text"]} for r in rows]
     write_jsonl(os.path.join(args.train_dir, "train_tts.jsonl"), sft)
     write_jsonl(os.path.join(args.train_dir, "train_tts_manifest.jsonl"), rows)
     hours = sum(r["duration"] for r in rows) / 3600
