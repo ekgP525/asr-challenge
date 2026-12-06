@@ -1,0 +1,290 @@
+{
+  "system_id": "N1",
+  "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 11.38,
+  "cond": {
+    "clean": {
+      "cer": 10.1,
+      "p50": 0.7426,
+      "p90": 0.9233,
+      "endpoint": 0.624,
+      "early_cut": 10.0,
+      "revision": 0.0,
+      "first_partial": 0.9092,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.49,
+      "n_latency": 100
+    },
+    "snr20": {
+      "cer": 9.5,
+      "p50": 0.7698,
+      "p90": 0.9352,
+      "endpoint": 0.638,
+      "early_cut": 8.0,
+      "revision": 0.0,
+      "first_partial": 0.9093,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.3,
+      "n_latency": 100
+    },
+    "snr10": {
+      "cer": 11.2,
+      "p50": 0.7922,
+      "p90": 0.9564,
+      "endpoint": 0.672,
+      "early_cut": 7.0,
+      "revision": 0.0,
+      "first_partial": 0.9092,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.24,
+      "n_latency": 100
+    },
+    "snr5": {
+      "cer": 15.38,
+      "p50": 0.7913,
+      "p90": 0.9674,
+      "endpoint": 0.692,
+      "early_cut": 8.0,
+      "revision": 0.0,
+      "first_partial": 0.9097,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.25,
+      "n_latency": 100
+    },
+    "snr0": {
+      "cer": 29.87,
+      "p50": 0.8382,
+      "p90": 1.0086,
+      "endpoint": 0.712,
+      "early_cut": 13.0,
+      "revision": 0.0,
+      "first_partial": 1.4085,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": 0.022,
+      "missed": 0.0,
+      "rtfx": 11.63,
+      "n_latency": 100
+    }
+  },
+  "noisy_avg": {
+    "cer": 16.49,
+    "p90": 0.9669,
+    "p90_max": 1.0086
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "campus": {
+      "clean": 10.1,
+      "snr20": 9.5,
+      "snr10": 11.2,
+      "snr5": 15.38,
+      "snr0": 29.87
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "campus2_0087_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "봉사활동 시간도 졸업요건에 들어가나요?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0082_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "다른 대학교랑 학점교류를 하고 싶습니다. 신청 방법이 궁금해요.",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0076_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "휴학증명서도 인터넷으로 발급받을 수 있나요?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0068_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "소식하고 믿게"
+    },
+    {
+      "id": "campus2_0051_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "등록금 분할납부도 신청할 수 있나요?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0050_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "등록금 납부 기간이 언제야?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0013_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0013_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0002_snr0",
+      "condition": "snr0",
+      "cer": 93.1,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "식공기간"
+    },
+    {
+      "id": "campus2_0077_snr0",
+      "condition": "snr0",
+      "cer": 86.7,
+      "ref": "학사 일정은 어디에서 확인할 수 있어?",
+      "hyp": "일종은"
+    },
+    {
+      "id": "campus2_0052_snr0",
+      "condition": "snr0",
+      "cer": 81.2,
+      "ref": "국가장학금 신청은 언제까지 해야 돼요?",
+      "hyp": "국가장"
+    },
+    {
+      "id": "campus2_0084_snr0",
+      "condition": "snr0",
+      "cer": 76.5,
+      "ref": "인턴십 학점 인정은 최대 몇 학점까지예요?",
+      "hyp": "문건 십팔점 이정은"
+    },
+    {
+      "id": "campus2_0075_snr0",
+      "condition": "snr0",
+      "cer": 70.6,
+      "ref": "증명서 자동발급기는 어느 건물에 있어요?",
+      "hyp": "즐겨서 자금이 언니 있어요"
+    },
+    {
+      "id": "campus2_0088_snr0",
+      "condition": "snr0",
+      "cer": 68.4,
+      "ref": "교직이수는 어떻게 신청하고, 몇 명이나 뽑아요?",
+      "hyp": "스로 앞에서 신청하고 연령이나"
+    },
+    {
+      "id": "campus2_0072_snr0",
+      "condition": "snr0",
+      "cer": 68.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "특성증을 이루어버렸는데"
+    },
+    {
+      "id": "campus2_0002_snr5",
+      "condition": "snr5",
+      "cer": 62.1,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강 종종 기간에 아무걸 바꾸고 싶은데"
+    },
+    {
+      "id": "campus2_0009_snr0",
+      "condition": "snr0",
+      "cer": 61.9,
+      "ref": "초과 학점 신청은 평점이 얼마 이상이어야 가능해요?",
+      "hyp": "후과 학교에서 저는 현금이 얼마 이상녀야 되나요?"
+    },
+    {
+      "id": "campus2_0066_snr5",
+      "condition": "snr5",
+      "cer": 57.9,
+      "ref": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?",
+      "hyp": "강의평가를 안하면"
+    },
+    {
+      "id": "campus2_0066_snr10",
+      "condition": "snr10",
+      "cer": 57.9,
+      "ref": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?",
+      "hyp": "강의평가를 안하면"
+    },
+    {
+      "id": "campus2_0066_snr0",
+      "condition": "snr0",
+      "cer": 57.9,
+      "ref": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?",
+      "hyp": "강의평가를 안하면"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "N1",
+      "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "mode": "streaming",
+      "description": "Nemotron 3.5 ASR Streaming 0.6B (Transformers, ko-KR prompt, 560 ms chunk), streaming, with S1's endpointer",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "NemotronStreaming",
+        "params": {
+          "language": "ko-KR",
+          "num_lookahead_tokens": 6
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 700,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 500
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "system_id": "W3",
+  "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 7.88,
+  "cond": {
+    "clean": {
+      "cer": 8.13,
+      "p50": 0.799,
+      "p90": 0.9101,
+      "endpoint": 0.586,
+      "early_cut": 12.0,
+      "revision": 34.0,
+      "first_partial": 0.9083,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 7.92,
+      "n_latency": 100
+    },
+    "snr20": {
+      "cer": 7.19,
+      "p50": 0.8177,
+      "p90": 0.9751,
+      "endpoint": 0.612,
+      "early_cut": 12.0,
+      "revision": 34.11,
+      "first_partial": 0.9083,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 7.92,
+      "n_latency": 100
+    },
+    "snr10": {
+      "cer": 8.18,
+      "p50": 0.8293,
+      "p90": 1.0113,
+      "endpoint": 0.616,
+      "early_cut": 14.0,
+      "revision": 39.92,
+      "first_partial": 0.9084,
+      "premature_partial": 1.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 7.81,
+      "n_latency": 100
+    },
+    "snr5": {
+      "cer": 12.14,
+      "p50": 0.8369,
+      "p90": 1.0448,
+      "endpoint": 0.618,
+      "early_cut": 16.0,
+      "revision": 45.49,
+      "first_partial": 0.9084,
+      "premature_partial": 4.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 7.96,
+      "n_latency": 100
+    },
+    "snr0": {
+      "cer": 18.4,
+      "p50": 0.84,
+      "p90": 1.0717,
+      "endpoint": 0.64,
+      "early_cut": 17.0,
+      "revision": 60.08,
+      "first_partial": 0.9084,
+      "premature_partial": 3.0,
+      "n": 100,
+      "start_err": 0.022,
+      "missed": 0.0,
+      "rtfx": 7.77,
+      "n_latency": 100
+    }
+  },
+  "noisy_avg": {
+    "cer": 11.48,
+    "p90": 1.0257,
+    "p90_max": 1.0717
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "campus": {
+      "clean": 8.13,
+      "snr20": 7.19,
+      "snr10": 8.18,
+      "snr5": 12.14,
+      "snr0": 18.4
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "campus2_0076_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "휴학증명서도 인터넷으로 발급받을 수 있나요?",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "campus2_0076_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "휴학증명서도 인터넷으로 발급받을 수 있나요?",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "campus2_0087_snr5",
+      "condition": "snr5",
+      "cer": 94.1,
+      "ref": "봉사활동 시간도 졸업요건에 들어가나요?",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "campus2_0084_snr0",
+      "condition": "snr0",
+      "cer": 94.1,
+      "ref": "인턴십 학점 인정은 최대 몇 학점까지예요?",
+      "hyp": "엄청 십독종이죠?"
+    },
+    {
+      "id": "campus2_0013_snr5",
+      "condition": "snr5",
+      "cer": 93.3,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "campus2_0013_snr0",
+      "condition": "snr0",
+      "cer": 93.3,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "campus2_0082_snr0",
+      "condition": "snr0",
+      "cer": 92.3,
+      "ref": "다른 대학교랑 학점교류를 하고 싶습니다. 신청 방법이 궁금해요.",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "campus2_0068_snr0",
+      "condition": "snr0",
+      "cer": 73.9,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 힘드셨습니다."
+    },
+    {
+      "id": "campus2_0077_snr0",
+      "condition": "snr0",
+      "cer": 73.3,
+      "ref": "학사 일정은 어디에서 확인할 수 있어?",
+      "hyp": "박사일정은?"
+    },
+    {
+      "id": "campus2_0052_snr0",
+      "condition": "snr0",
+      "cer": 68.8,
+      "ref": "국가장학금 신청은 언제까지 해야 돼요?",
+      "hyp": "국가자 같은 신청은"
+    },
+    {
+      "id": "campus2_0055_snr5",
+      "condition": "snr5",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    },
+    {
+      "id": "campus2_0055_snr20",
+      "condition": "snr20",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면.."
+    },
+    {
+      "id": "campus2_0055_snr10",
+      "condition": "snr10",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    },
+    {
+      "id": "campus2_0055_clean",
+      "condition": "clean",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    },
+    {
+      "id": "campus2_0082_clean",
+      "condition": "clean",
+      "cer": 65.4,
+      "ref": "다른 대학교랑 학점교류를 하고 싶습니다. 신청 방법이 궁금해요.",
+      "hyp": "다른 대학교랑 학교에 대해 얘기해 주시겠어요."
+    },
+    {
+      "id": "campus2_0002_snr0",
+      "condition": "snr0",
+      "cer": 62.1,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강이 점점 기간에 반응을 바꾸고 싶은데"
+    },
+    {
+      "id": "campus2_0090_snr5",
+      "condition": "snr5",
+      "cer": 60.0,
+      "ref": "중앙도서관은 시험 기간에 밤새 열어?",
+      "hyp": "중앙도서관은"
+    },
+    {
+      "id": "campus2_0090_snr0",
+      "condition": "snr0",
+      "cer": 60.0,
+      "ref": "중앙도서관은 시험 기간에 밤새 열어?",
+      "hyp": "중앙도서관은"
+    },
+    {
+      "id": "campus2_0090_clean",
+      "condition": "clean",
+      "cer": 60.0,
+      "ref": "중앙도서관은 시험 기간에 밤새 열어?",
+      "hyp": "중앙도서관은"
+    },
+    {
+      "id": "campus2_0066_snr5",
+      "condition": "snr5",
+      "cer": 57.9,
+      "ref": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?",
+      "hyp": "강의 평가를 안 하면"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W3",
+      "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
+      "mode": "streaming",
+      "description": "W2 with a shorter wait on incomplete-looking partials (700 -> 600 ms): W2 missed the 1.0 s limit by 0.03 s at 0 dB",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1,
+          "decode_every_sec": 1.0
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 600,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 500
+  }
+}

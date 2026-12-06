@@ -1,0 +1,288 @@
+{
+  "system_id": "W5",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "offline",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 38.67,
+  "cond": {
+    "clean": {
+      "cer": 11.42,
+      "p50": 0.747,
+      "p90": 0.8058,
+      "endpoint": 0.556,
+      "early_cut": 18.0,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 37.38,
+      "n_latency": 100
+    },
+    "snr20": {
+      "cer": 10.27,
+      "p50": 0.7656,
+      "p90": 0.8268,
+      "endpoint": 0.574,
+      "early_cut": 17.0,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 39.14,
+      "n_latency": 100
+    },
+    "snr10": {
+      "cer": 11.2,
+      "p50": 0.7801,
+      "p90": 0.8659,
+      "endpoint": 0.592,
+      "early_cut": 18.0,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 39.33,
+      "n_latency": 100
+    },
+    "snr5": {
+      "cer": 13.78,
+      "p50": 0.7901,
+      "p90": 0.8948,
+      "endpoint": 0.6,
+      "early_cut": 18.0,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 38.68,
+      "n_latency": 100
+    },
+    "snr0": {
+      "cer": 20.87,
+      "p50": 0.7948,
+      "p90": 0.9503,
+      "endpoint": 0.602,
+      "early_cut": 22.0,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 100,
+      "start_err": 0.022,
+      "missed": 0.0,
+      "rtfx": 38.9,
+      "n_latency": 100
+    }
+  },
+  "noisy_avg": {
+    "cer": 14.03,
+    "p90": 0.8844,
+    "p90_max": 0.9503
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "campus": {
+      "clean": 11.42,
+      "snr20": 10.27,
+      "snr10": 11.2,
+      "snr5": 13.78,
+      "snr0": 20.87
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "campus2_0087_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "봉사활동 시간도 졸업요건에 들어가나요?",
+      "hyp": "모든"
+    },
+    {
+      "id": "campus2_0082_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "다른 대학교랑 학점교류를 하고 싶습니다. 신청 방법이 궁금해요.",
+      "hyp": "때문"
+    },
+    {
+      "id": "campus2_0076_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "휴학증명서도 인터넷으로 발급받을 수 있나요?",
+      "hyp": "뭐야"
+    },
+    {
+      "id": "campus2_0076_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "휴학증명서도 인터넷으로 발급받을 수 있나요?",
+      "hyp": "높이"
+    },
+    {
+      "id": "campus2_0013_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": "특검"
+    },
+    {
+      "id": "campus2_0013_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": "특검"
+    },
+    {
+      "id": "campus2_0084_snr0",
+      "condition": "snr0",
+      "cer": 88.2,
+      "ref": "인턴십 학점 인정은 최대 몇 학점까지예요?",
+      "hyp": "뭐니튼 십 사 쩜 이 쩜"
+    },
+    {
+      "id": "campus2_0052_snr0",
+      "condition": "snr0",
+      "cer": 75.0,
+      "ref": "국가장학금 신청은 언제까지 해야 돼요?",
+      "hyp": "국가장의 분신처는"
+    },
+    {
+      "id": "campus2_0077_snr0",
+      "condition": "snr0",
+      "cer": 73.3,
+      "ref": "학사 일정은 어디에서 확인할 수 있어?",
+      "hyp": "국사 일정은"
+    },
+    {
+      "id": "campus2_0082_clean",
+      "condition": "clean",
+      "cer": 69.2,
+      "ref": "다른 대학교랑 학점교류를 하고 싶습니다. 신청 방법이 궁금해요.",
+      "hyp": "다른 대학교랑 학교에서"
+    },
+    {
+      "id": "campus2_0079_snr5",
+      "condition": "snr5",
+      "cer": 68.4,
+      "ref": "개명을 했는데, 학적부 이름은 어떻게 바꾸나요?",
+      "hyp": "개명을 했는데"
+    },
+    {
+      "id": "campus2_0079_snr20",
+      "condition": "snr20",
+      "cer": 68.4,
+      "ref": "개명을 했는데, 학적부 이름은 어떻게 바꾸나요?",
+      "hyp": "개명을 했는데"
+    },
+    {
+      "id": "campus2_0079_snr10",
+      "condition": "snr10",
+      "cer": 68.4,
+      "ref": "개명을 했는데, 학적부 이름은 어떻게 바꾸나요?",
+      "hyp": "개명을 했는데"
+    },
+    {
+      "id": "campus2_0079_snr0",
+      "condition": "snr0",
+      "cer": 68.4,
+      "ref": "개명을 했는데, 학적부 이름은 어떻게 바꾸나요?",
+      "hyp": "개명을 했는데"
+    },
+    {
+      "id": "campus2_0079_clean",
+      "condition": "clean",
+      "cer": 68.4,
+      "ref": "개명을 했는데, 학적부 이름은 어떻게 바꾸나요?",
+      "hyp": "개명을 했는데"
+    },
+    {
+      "id": "campus2_0055_snr5",
+      "condition": "snr5",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    },
+    {
+      "id": "campus2_0055_snr20",
+      "condition": "snr20",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    },
+    {
+      "id": "campus2_0055_snr10",
+      "condition": "snr10",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    },
+    {
+      "id": "campus2_0055_snr0",
+      "condition": "snr0",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    },
+    {
+      "id": "campus2_0055_clean",
+      "condition": "clean",
+      "cer": 66.7,
+      "ref": "장학금을 받으려면 직전 학기에 몇 학점 이상 들어야 하나요?",
+      "hyp": "장학금을 받으려면"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W5",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "offline",
+      "description": "W1 (offline, fixed 500 ms silence) with the fine-tuned Whisper large-v3-turbo of W4: the same weights where the latency margin is wider (W1 p90 max 0.91 s, W3 0.997 s)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "use_text": false
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 500
+  }
+}
