@@ -19,6 +19,7 @@
 | # | System | Model | Mode | Endpointer | Noisy CER (%) ↓ | Clean CER | CER 20/10/5/0 dB | Noisy p90 avg (s) ↓ | p90 max (s) | Endpoint err 0 dB (s) | Early cut 0 dB (%) | Revision 0 dB (%) | RTFx ↑ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | - | S3 | ekgP115/campusvoice-rt-s3-0.6b | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 13.75 | 5.48 | 6.7/9.1/14.5/24.6 | 0.960 | 1.000 | 0.548 | 12.7 | 20.9 | 9.6 |
+| - | W4b | ekgP115/campusvoice-rt-w4-turbo | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 14.08 | 8.75 | 8.4/10.6/14.1/23.3 | 0.977 | 1.004 | 0.468 | 18.2 | 44.6 | 7.0 |
 | - | W4 | ekgP115/campusvoice-rt-w4-turbo | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 14.71 | 8.50 | 8.3/11.2/14.9/24.4 | 0.963 | 1.002 | 0.490 | 19.3 | 44.4 | 7.0 |
 | - | W2 | deepdml/faster-whisper-large-v3-turbo-ct2 | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 14.97 | 8.13 | 8.4/10.6/14.6/26.2 | 0.984 | 1.034 | 0.488 | 18.9 | 64.8 | 6.7 |
 | - | B1 | Qwen/Qwen3-ASR-1.7B | offline | default | 15.32 | 10.31 | 9.9/12.5/16.0/22.9 | 1.490 | 1.593 | 0.560 | 15.1 | - | 22.4 |
