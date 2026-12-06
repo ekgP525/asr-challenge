@@ -13,7 +13,11 @@ FasterWhisper     offline or chunked. Whisper large-v3-turbo through CTranslate2
                   endpointer decides the end, the segment is transcribed in one call, and that call is the
                   tail of the latency. Chunked ("mode": "streaming"): an offline model made to stream by
                   transcribing everything heard so far again every `decode_every_sec`; the final text is one
-                  more pass over the whole segment.
+                  more pass over the whole segment. That last pass is the latency tail (W4 on the L4: median
+                  0.24 s, p90 0.40 s). `reuse_partial_ms` (W6) skips it when the latest partial pass already
+                  heard the whole utterance: the endpointer reports how much silence preceded the endpoint
+                  (`trailing_silence`), and if at least `reuse_partial_ms` of it was inside the audio of the
+                  latest partial pass, that partial is the final text.
 VoxtralRealtime   streaming. mistralai/Voxtral-Mini-4B-Realtime-2602 (Apache-2.0, 13 languages incl.
                   Korean, language detected by the model). Causal audio encoder + 3.4B LLM that emits one
                   token per 80 ms of audio, `transcription delay` (480 ms by default) behind the input.
@@ -58,6 +62,8 @@ def _guard(cfg: dict):
 
 
 class FasterWhisper:
+    reuse = None                    # samples of trailing silence the latest partial pass must have heard
+
     def __init__(self, cfg: dict):
         from faster_whisper import WhisperModel
 
@@ -67,6 +73,8 @@ class FasterWhisper:
                                   compute_type=p.get("compute_type", "float16" if dev == "cuda" else "int8"))
         self.beam = int(p.get("beam_size", 1))
         self.every = int(16000 * float(p.get("decode_every_sec", 1.0)))
+        if p.get("reuse_partial_ms") is not None:
+            self.reuse = int(16000 * float(p["reuse_partial_ms"]) / 1000)
         self.guard = _guard(cfg)
         self.reset()
 
@@ -86,6 +94,7 @@ class FasterWhisper:
         self._audio = np.zeros(0, dtype=np.float32)
         self._decoded = 0           # buffer length at the last partial decode
         self.text = ""              # latest partial transcript (read by text-aware endpointers)
+        self.trailing_silence = None  # samples of silence before the endpoint (set by the endpointer)
 
     def push(self, chunk, sample_rate: int) -> Optional[str]:
         import numpy as np
@@ -98,6 +107,11 @@ class FasterWhisper:
         return self.text or None
 
     def finalize(self) -> str:
+        if self.reuse is not None and self._decoded and self.trailing_silence is not None:
+            unheard = len(self._audio) - self._decoded          # audio after the latest partial pass
+            if self.trailing_silence - unheard >= self.reuse:   # all of it is silence: nothing new to hear
+                self.text = self.guard(self.text)
+                return self.text
         self.text = self.guard(self._decode(self._audio)) if len(self._audio) else ""
         return self.text
 

@@ -1,0 +1,28 @@
+{
+  "system_id": "W6",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "description": "Fine-tuned Whisper large-v3-turbo (W4 weights), chunked, without the final pass when it is not needed: partial passes every 0.5 s (W4: 1.0 s), and when the latest partial pass already heard at least 64 ms of the silence that ended the utterance, its text is the final text (asr_models.FasterWhisper reuse_partial_ms). W4/W4b missed the constraint by 2-4 ms because the final pass over the whole buffer costs p90 0.40 s after the endpoint; the time saved is spent on the incomplete-sentence wait (600 -> 800 ms)",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "FasterWhisper",
+    "params": {
+      "beam_size": 1,
+      "decode_every_sec": 0.5,
+      "reuse_partial_ms": 64
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 800,
+      "use_text": true
+    }
+  }
+}

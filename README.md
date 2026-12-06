@@ -139,6 +139,8 @@ Track B는 `evaluation/stream_sim.py`의 `OfflineSystem` / `StreamingSystem` 인
 | W3 | W2와 동일 | W2에서 미완결 문장 대기 700 → 600 ms | 잡음 평균 CER 16.37, 제약 통과(0 dB p90 0.997 s) |
 | W4 | W3 + Whisper large-v3-turbo 전체 파인튜닝 (S3와 같은 학습셋, `scripts/colab_whisper_ft.sh`) | W3과 동일 | 잡음 평균 CER 14.71(W3보다 1.66 낮음), 지연 초과(0 dB p90 1.002 s) |
 | W4b | W4와 동일 | W4에서 완결 대기 500 → 480 ms, 미완결 대기 600 → 620 ms | 잡음 평균 CER 14.08, 지연 초과(0 dB p90 1.004 s; 재생 추정은 14.35 / 0.98 s) |
+| W6 | W4 가중치, 부분 인식 0.5 s마다, 마지막 부분 인식이 종료 무음을 들었으면 최종 디코드 생략 | 완결 대기 500 ms, 미완결 대기 800 ms | 측정 대기 |
+| W6b | W6과 동일 | 미완결 대기 700 ms | 측정 대기 |
 | W5 | W4와 같은 파인튜닝 가중치 (오프라인) | W1과 동일 | 잡음 평균 CER 16.72(W1보다 1.50 낮음), 제약 통과(0 dB p90 0.896 s) |
 | V1 / N1 | Voxtral Mini 4B Realtime / Nemotron 3.5 ASR Streaming 0.6B (스트리밍, `participants/asr_models.py`) | S1과 동일 | 측정 대기 |
 | S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 학습 대기 |

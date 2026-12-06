@@ -124,6 +124,27 @@ def test_chunked_whisper_redecodes_the_buffer():
     assert w.finalize() == "n24000" and calls == [16000, 24000]
 
 
+def test_chunked_whisper_reuses_the_partial_that_heard_the_whole_utterance():
+    def run(silence, tail):
+        w = FasterWhisper.__new__(FasterWhisper)
+        w.every, w.guard, w.reuse = 8000, (lambda t: t), 1600         # 100 ms of silence must have been heard
+        calls = []
+        w._decode = lambda audio: calls.append(len(audio)) or f"n{len(audio)}"
+        w.reset()
+        w.push(np.zeros(8000, dtype=np.float32), 16000)               # partial pass at 8000
+        w.push(np.zeros(tail, dtype=np.float32), 16000)               # up to the endpoint: no new pass
+        w.trailing_silence = silence
+        return w.finalize(), calls
+    assert run(8000, 4000) == ("n8000", [8000])                       # 4000 of 8000 silent samples were heard
+    assert run(5000, 4000) == ("n12000", [8000, 12000])               # only 1000 heard: final pass
+    assert run(None, 4000) == ("n12000", [8000, 12000])               # endpointer gave no hint
+    w = FasterWhisper.__new__(FasterWhisper)                          # nothing decoded yet: final pass
+    w.every, w.guard, w.reuse = 16000, (lambda t: t), 0
+    w._decode = lambda audio: "x"
+    w.reset(); w.push(np.zeros(4000, dtype=np.float32), 16000); w.trailing_silence = 99999
+    assert w.finalize() == "x"
+
+
 def test_batch_to_stream_factor():
     res = lambda v: {"cond": {c: {"cer": x} for c, x in zip(["clean", "snr20", "snr10", "snr5", "snr0"], v)}}
     f = factor(res([11, 12, 14, 20, 30]), res([10, 10, 10, 20, 20]))

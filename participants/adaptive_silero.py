@@ -110,5 +110,9 @@ class AdaptiveSileroEndpointer:
                 elif self.pos - self.temp_end >= self._required_silence():
                     self.done = True
                     out["end_detect"] = self.pos
+                    # a recognizer that can skip its final pass needs to know how much of its buffer's
+                    # end is silence (asr_models.FasterWhisper `reuse_partial_ms`)
+                    if hasattr(self.system, "trailing_silence"):
+                        self.system.trailing_silence = self.pos - self.temp_end + self.window
         self._buf = self._buf[i:]
         return out
