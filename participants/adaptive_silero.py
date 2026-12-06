@@ -32,10 +32,10 @@ FINAL_ENDINGS = ("다", "요", "까", "죠", "네", "군", "라", "자", "오", 
 _TRAIL = re.compile(r"[\s\.\?\!,。…\"'\)\]]+$")
 
 
-def looks_complete(text: str) -> bool:
+def looks_complete(text: str, endings: tuple = FINAL_ENDINGS) -> bool:
     """True when a (partial) transcript ends with a Korean sentence-final ending."""
     t = _TRAIL.sub("", text or "")
-    return bool(t) and t.endswith(FINAL_ENDINGS)
+    return bool(t) and t.endswith(endings)
 
 
 class AdaptiveSileroEndpointer:
@@ -52,6 +52,8 @@ class AdaptiveSileroEndpointer:
         self.min_silence = self.sr * float(p.get("min_silence_ms", v["min_silence_duration_ms"])) / 1000
         self.min_silence_inc = self.sr * float(p.get("min_silence_incomplete_ms", 800)) / 1000
         self.use_text = bool(p.get("use_text", True))
+        # extra_endings: colloquial endings (e.g. "야", "어", "줘") treated as sentence-final on top of FINAL_ENDINGS
+        self.endings = FINAL_ENDINGS + tuple(p.get("extra_endings", ()))
         self.pad = self.sr * float(p.get("speech_pad_ms", v["speech_pad_ms"])) / 1000
         self.model = load_silero_vad()
         self.system = system
@@ -72,7 +74,7 @@ class AdaptiveSileroEndpointer:
         text = getattr(self.system, "text", None)
         if text is None:
             return self.min_silence
-        return self.min_silence if looks_complete(text) else self.min_silence_inc
+        return self.min_silence if looks_complete(text, self.endings) else self.min_silence_inc
 
     def feed(self, chunk) -> dict:
         import numpy as np

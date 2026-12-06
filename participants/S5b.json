@@ -1,0 +1,37 @@
+{
+  "system_id": "S5b",
+  "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
+  "mode": "streaming",
+  "description": "S5 with five colloquial sentence endings (야 어 해 줘 돼) added to the endpointer's sentence-final list, so campus-style questions ('~해?', '~거야?', '~줘') take the 500 ms wait instead of the 800 ms incomplete-sentence wait. Chosen by replaying S5's partials: main set est. noisy CER 14.30 (S5 14.24 in the same replay), p90 unchanged (0.928); campus set p90 max 1.066 -> 1.003 s, CER unchanged. Weights and everything else identical to S5.",
+  "backend": "vllm",
+  "gpu_memory_utilization": 0.8,
+  "max_new_tokens": 256,
+  "streaming": {
+    "chunk_sec": 0.5,
+    "unfixed_chunk_num": 2,
+    "unfixed_token_num": 5
+  },
+  "postprocess": {
+    "collapse_repeats": true
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 800,
+      "use_text": true,
+      "extra_endings": [
+        "야",
+        "어",
+        "해",
+        "줘",
+        "돼"
+      ]
+    }
+  }
+}
