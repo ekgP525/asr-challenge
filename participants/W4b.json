@@ -1,0 +1,27 @@
+{
+  "system_id": "W4b",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "description": "W4 (fine-tuned Whisper large-v3-turbo, chunked) with the silence waits re-balanced: complete-sentence wait 500 -> 480 ms, incomplete-sentence wait 600 -> 620 ms. W4's 0 dB p90 was 1.0019 s (1.9 ms over). Lowering the incomplete wait alone does not help (replay of W4's partials: 500 ms gives p90 0.985 s but noisy CER 16.76), because the final decode of the whole buffer takes p90 0.40 s; shortening the common complete-sentence wait buys the margin instead (replay estimate: noisy CER 14.35, p90 max 0.979 s)",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "FasterWhisper",
+    "params": {
+      "beam_size": 1,
+      "decode_every_sec": 1.0
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.adaptive_silero",
+    "class": "AdaptiveSileroEndpointer",
+    "params": {
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 480,
+      "min_silence_incomplete_ms": 620,
+      "use_text": true
+    }
+  }
+}
