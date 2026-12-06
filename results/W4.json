@@ -1,0 +1,297 @@
+{
+  "system_id": "W4",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 7.05,
+  "cond": {
+    "clean": {
+      "cer": 8.5,
+      "p50": 0.7354,
+      "p90": 0.8906,
+      "endpoint": 0.488,
+      "early_cut": 8.49,
+      "revision": 25.34,
+      "first_partial": 1.0082,
+      "premature_partial": 0.47,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 6.92,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 8.3,
+      "p50": 0.7615,
+      "p90": 0.9187,
+      "endpoint": 0.506,
+      "early_cut": 7.78,
+      "revision": 25.46,
+      "first_partial": 1.0083,
+      "premature_partial": 2.36,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 6.85,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 11.19,
+      "p50": 0.7703,
+      "p90": 0.9598,
+      "endpoint": 0.516,
+      "early_cut": 9.91,
+      "revision": 27.0,
+      "first_partial": 1.0083,
+      "premature_partial": 5.42,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 6.97,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 14.95,
+      "p50": 0.7641,
+      "p90": 0.9716,
+      "endpoint": 0.508,
+      "early_cut": 12.74,
+      "revision": 32.17,
+      "first_partial": 1.0084,
+      "premature_partial": 5.42,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 7.11,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 24.38,
+      "p50": 0.741,
+      "p90": 1.0019,
+      "endpoint": 0.49,
+      "early_cut": 19.34,
+      "revision": 44.43,
+      "first_partial": 1.0589,
+      "premature_partial": 5.66,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 7.45,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 14.71,
+    "p90": 0.963,
+    "p90_max": 1.0019
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "fleurs": {
+      "clean": 11.11,
+      "snr20": 13.19,
+      "snr10": 15.89,
+      "snr5": 19.0,
+      "snr0": 25.85
+    },
+    "zeroth": {
+      "clean": 6.38,
+      "snr20": 4.33,
+      "snr10": 7.38,
+      "snr5": 11.66,
+      "snr0": 23.18
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0240_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "일각에서는 카드사가 현금서비스 카드론 등의 금리를 높이는 방법으로 줄어든 수수료수입을 벌충할 수 있다는 우려도 나온다",
+      "hyp": "그런데"
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "오"
+    },
+    {
+      "id": "zeroth_0218_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "브리"
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "오"
+    },
+    {
+      "id": "zeroth_0193_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "땅콩보트 운영업체와 모터보트 운전자는 운영허가와 운전면허는 갖춘 것으로 확인됐다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0176_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0167_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0167_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0167_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0167_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0147_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "도시의 사람들은 나무와 자원을 확보하기 위해 아프리카 밀림을 파괴해 나갔다",
+      "hyp": "브라"
+    },
+    {
+      "id": "zeroth_0140_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "실제로 우두머리 수컷은 화가 나거나 흥분하면 코가 부풀어 오르면서 빨개집니다",
+      "hyp": "때문에"
+    },
+    {
+      "id": "zeroth_0140_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "실제로 우두머리 수컷은 화가 나거나 흥분하면 코가 부풀어 오르면서 빨개집니다",
+      "hyp": "뭐야"
+    },
+    {
+      "id": "zeroth_0098_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "오히려 그는 사람들이 이 문제에 대해 서로 다른 결정을 내릴 수 있다는 사실을 인정하였습니다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0071_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "이번 신동욱 앵커의 클로징 멘트는 그런 면에서 더욱 상징적이다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0069_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "일각에서는 급격히 팽창한 신규 시장이 트렌드의 변화로 해당 시장과 관련시장을 위축 시킨다는 염려의 시각도 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0064_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0064_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": "지난해"
+    },
+    {
+      "id": "zeroth_0064_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0064_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": "자"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W4",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "description": "W3 with Whisper large-v3-turbo fully fine-tuned on Zeroth/FLEURS train with disjoint FSD50K noise plus truncated-audio pairs (scripts/whisper_sft.py, scripts/colab_whisper_ft.sh); model id = private HF repo with the CTranslate2 files",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1,
+          "decode_every_sec": 1.0
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 600,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}
