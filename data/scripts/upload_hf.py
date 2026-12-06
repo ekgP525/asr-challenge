@@ -31,6 +31,9 @@ Built by https://github.com/ekgP525/asr-challenge (`data/scripts/`), seed 2026.
 `manifest_campus.jsonl` is a separate, unranked scenario set: 100 questions about
 academic affairs (`campus_sentences.tsv`) read by Qwen3-TTS preset voices and mixed
 with the same noise at the same SNRs (`audio/<condition>/campus_XXXX.wav`). Synthetic speech.
+`manifest_campus2.jsonl` is the same set with 2.5 s of noise after the utterance instead of 1.0 s
+(`audio/<condition>/campus2_XXXX.wav`; identical samples up to the end of the shorter file), so that the
+endpointer has as much room to find the end of speech as in the main set (median 2.4 s).
 
 Files: `audio.tar.gz` (all audio in one archive; download this), `audio/<condition>/<id>.wav`
 (same files, browsable), `manifest.jsonl`, `noise_list.csv`, `LICENSES/`.
@@ -58,7 +61,7 @@ def main():
     api.upload_file(path_or_fileobj=CARD.encode(), path_in_repo="README.md", repo_id=args.repo, repo_type="dataset")
     api.upload_file(path_or_fileobj=os.path.join(args.eval_dir, "manifest.jsonl"), path_in_repo="manifest.jsonl",
                     repo_id=args.repo, repo_type="dataset")
-    for name in ("manifest_campus.jsonl", "campus_sentences.tsv"):
+    for name in ("manifest_campus.jsonl", "manifest_campus2.jsonl", "campus_sentences.tsv"):
         if os.path.exists(os.path.join(args.eval_dir, name)):
             api.upload_file(path_or_fileobj=os.path.join(args.eval_dir, name), path_in_repo=name,
                             repo_id=args.repo, repo_type="dataset")

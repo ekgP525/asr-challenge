@@ -51,7 +51,7 @@ python evaluation/evaluate.py --config runs/${SID}off.json --manifest $MAN --pre
 if [ "$TRAIN_SET" = v4 ]; then
   # campus scenario set (TTS, unranked): the new model vs S3b (v3 weights), streaming, same GPU
   if [ ! -f data/eval/manifest_campus.jsonl ] || [ ! -d data/eval/audio/clean ]; then
-    huggingface-cli download ekgP115/campusvoice-rt-eval --repo-type dataset --include manifest.jsonl manifest_campus.jsonl audio.tar.gz --local-dir data/eval --quiet
+    huggingface-cli download ekgP115/campusvoice-rt-eval --repo-type dataset --include manifest.jsonl manifest_campus.jsonl manifest_campus2.jsonl audio.tar.gz --local-dir data/eval --quiet
     tar xzf data/eval/audio.tar.gz -C data/eval && rm data/eval/audio.tar.gz
   fi
   for sid in $SID S3b; do

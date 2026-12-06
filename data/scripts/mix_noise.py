@@ -83,6 +83,9 @@ def main(argv=None):
     ap.add_argument("--noise-dir", default=os.path.join(ROOT, "data", "noise"))
     ap.add_argument("--noise-list", default=os.path.join(ROOT, "data", "noise_list.csv"))
     ap.add_argument("--pad", type=float, default=1.0, help="seconds of noise/silence before and after")
+    ap.add_argument("--pad-after", type=float, default=None, help="seconds after the utterance (default: --pad)")
+    ap.add_argument("--id-prefix", default=None,
+                    help="replace the source prefix of output ids/files (campus_0001 -> <prefix>_0001); noise choice stays tied to the source id")
     ap.add_argument("--target-level", type=float, default=-26.0, help="P.56 active speech level after normalization (dBov)")
     ap.add_argument("--clean-floor", type=float, default=-60.0, help="clean-condition noise floor (dBov RMS)")
     ap.add_argument("--seed", type=int, default=2026)
@@ -111,6 +114,7 @@ def main(argv=None):
     print(f"{len(src_rows)} source utterances")
 
     pad = int(round(args.pad * SR))
+    pad_after = pad if args.pad_after is None else int(round(args.pad_after * SR))
     xfade = int(XFADE_S * SR)
     out_rows = []
     clipped = 0
@@ -124,7 +128,8 @@ def main(argv=None):
             s_gain = PEAK / peak
         speech = (speech * s_gain).astype(np.float32)
         s_level, _ = active_speech_level(speech, SR)
-        n = len(speech) + 2 * pad
+        n = len(speech) + pad + pad_after
+        oid = u["id"] if args.id_prefix is None else f"{args.id_prefix}_{u['id'].rsplit('_', 1)[1]}"
         padded = np.zeros(n, dtype=np.float32)
         padded[pad: pad + len(speech)] = speech
         base = {k2: u[k2] for k2 in ("source", "source_id", "speaker", "text")}
@@ -136,9 +141,9 @@ def main(argv=None):
         floor_seed = random.Random(f"{args.seed}:{u['id']}:floor").getrandbits(32)  # deterministic (no PYTHONHASHSEED)
         floor = np.random.default_rng(floor_seed).standard_normal(n)
         floor = (floor * 10 ** (args.clean_floor / 20)).astype(np.float32)
-        rel = f"audio/clean/{u['id']}.wav"
+        rel = f"audio/clean/{oid}.wav"
         write_wav(os.path.join(args.eval_dir, rel), padded + floor)
-        out_rows.append({"id": f"{u['id']}_clean", "audio": rel, "condition": "clean",
+        out_rows.append({"id": f"{oid}_clean", "audio": rel, "condition": "clean",
                          "noise": {"type": "floor", "file": None, "snr_db": round(s_level - args.clean_floor, 1),
                                    "floor_dbov": args.clean_floor}, "gain": 1.0, **base})
 
@@ -147,7 +152,8 @@ def main(argv=None):
         noise = noise_audio(clip["file"])
         offset = rng.randrange(len(noise))
         seg = tile(noise, n, offset, xfade)
-        n_level = rms_db(seg)
+        # level over the symmetric-pad window, so a longer trailing pad leaves the mixture of the common part unchanged
+        n_level = rms_db(seg[: len(speech) + 2 * pad])
         for snr in snrs:
             g = 10 ** ((s_level - n_level - snr) / 20)
             mix = padded + g * seg
@@ -158,10 +164,10 @@ def main(argv=None):
                 mix = mix * gain
                 clipped += 1
             cond = f"snr{snr}"
-            rel = f"audio/{cond}/{u['id']}.wav"
+            rel = f"audio/{cond}/{oid}.wav"
             write_wav(os.path.join(args.eval_dir, rel), mix)
             out_rows.append({
-                "id": f"{u['id']}_{cond}", "audio": rel, "condition": cond,
+                "id": f"{oid}_{cond}", "audio": rel, "condition": cond,
                 "noise": {"type": cat, "file": f"fsd50k/{clip['freesound_id']}.wav", "freesound_id": clip["freesound_id"],
                           "offset": round(offset / SR, 3), "snr_db": snr, "noise_gain": round(float(g), 5)},
                 "gain": round(gain, 4), **base,

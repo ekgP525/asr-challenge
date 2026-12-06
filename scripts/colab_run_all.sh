@@ -3,6 +3,7 @@
 #   SYSTEMS="B2 B3 B4" nohup bash scripts/colab_run_all.sh > overnight.log 2>&1 &
 #   SYSTEMS="S1 S2"    nohup bash scripts/colab_run_all.sh > s1.log 2>&1 &      # participants/S1.json, S2.json
 #   SET=campus SYSTEMS="B4 S1" nohup bash scripts/colab_run_all.sh > campus.log 2>&1 &   # TTS scenario set -> results/campus/
+#   SET=campus2 ...                                                                  # same set, 2.5 s trailing pad -> results/campus2/
 # Re-running after a crash continues from Drive: finished systems are skipped,
 # an interrupted system resumes from its partial predictions/latency files.
 set -u
