@@ -6,11 +6,12 @@
 | 2 | S3b | ekgP115/campusvoice-rt-s3-0.6b | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 14.41 | 6.39 | 7.4/9.7/14.7/25.9 | 0.927 | 0.941 | 0.534 | 14.6 | 20.8 | 9.6 |
 | 3 | S1b | Qwen/Qwen3-ASR-0.6B | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 16.01 | 7.42 | 8.8/11.7/17.1/26.5 | 0.794 | 0.886 | 0.504 | 13.9 | 35.1 | 9.6 |
 | 4 | W3 | deepdml/faster-whisper-large-v3-turbo-ct2 | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 16.37 | 9.40 | 9.1/12.2/16.5/27.7 | 0.943 | 0.997 | 0.484 | 21.0 | 64.5 | 6.9 |
-| 5 | S1 | Qwen/Qwen3-ASR-0.6B | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 17.20 | 9.44 | 10.1/12.7/17.8/28.3 | 0.761 | 0.830 | 0.504 | 17.0 | 35.2 | 9.7 |
-| 6 | W1 | deepdml/faster-whisper-large-v3-turbo-ct2 | offline | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 18.22 | 11.69 | 11.1/14.2/18.6/28.9 | 0.854 | 0.911 | 0.476 | 22.9 | - | 53.3 |
-| 7 | S2 | Qwen/Qwen3-ASR-1.7B | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 18.46 | 8.44 | 9.1/11.7/14.8/38.2 | 0.881 | 0.955 | 0.492 | 17.7 | 39.5 | 5.0 |
-| 8 | N1 | nvidia/nemotron-3.5-asr-streaming-0.6b | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 20.25 | 10.31 | 10.7/14.4/20.8/35.1 | 0.872 | 0.926 | 0.540 | 16.3 | 0.0 | 10.9 |
-| 9 | N0 | nvidia/nemotron-3.5-asr-streaming-0.6b | offline | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 23.68 | 13.76 | 13.6/18.1/24.8/38.2 | 0.898 | 0.931 | 0.476 | 22.9 | - | 51.9 |
+| 5 | W5 | ekgP115/campusvoice-rt-w4-turbo | offline | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 16.72 | 10.95 | 10.3/13.3/17.2/26.1 | 0.850 | 0.896 | 0.476 | 22.9 | - | 54.5 |
+| 6 | S1 | Qwen/Qwen3-ASR-0.6B | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 17.20 | 9.44 | 10.1/12.7/17.8/28.3 | 0.761 | 0.830 | 0.504 | 17.0 | 35.2 | 9.7 |
+| 7 | W1 | deepdml/faster-whisper-large-v3-turbo-ct2 | offline | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 18.22 | 11.69 | 11.1/14.2/18.6/28.9 | 0.854 | 0.911 | 0.476 | 22.9 | - | 53.3 |
+| 8 | S2 | Qwen/Qwen3-ASR-1.7B | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 18.46 | 8.44 | 9.1/11.7/14.8/38.2 | 0.881 | 0.955 | 0.492 | 17.7 | 39.5 | 5.0 |
+| 9 | N1 | nvidia/nemotron-3.5-asr-streaming-0.6b | streaming | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 20.25 | 10.31 | 10.7/14.4/20.8/35.1 | 0.872 | 0.926 | 0.540 | 16.3 | 0.0 | 10.9 |
+| 10 | N0 | nvidia/nemotron-3.5-asr-streaming-0.6b | offline | custom:participants.adaptive_silero.AdaptiveSileroEndpointer | 23.68 | 13.76 | 13.6/18.1/24.8/38.2 | 0.898 | 0.931 | 0.476 | 22.9 | - | 51.9 |
 
 ## Outside the latency constraint / no Track B measurement
 

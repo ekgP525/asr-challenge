@@ -1,0 +1,295 @@
+{
+  "system_id": "W5",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "offline",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 54.5,
+  "cond": {
+    "clean": {
+      "cer": 10.95,
+      "p50": 0.7081,
+      "p90": 0.7705,
+      "endpoint": 0.476,
+      "early_cut": 11.79,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 54.57,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 10.33,
+      "p50": 0.7229,
+      "p90": 0.7936,
+      "endpoint": 0.5,
+      "early_cut": 10.38,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 54.62,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 13.33,
+      "p50": 0.7324,
+      "p90": 0.8411,
+      "endpoint": 0.504,
+      "early_cut": 12.74,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 53.72,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 17.16,
+      "p50": 0.7202,
+      "p90": 0.8686,
+      "endpoint": 0.5,
+      "early_cut": 15.33,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 54.52,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 26.07,
+      "p50": 0.7026,
+      "p90": 0.8958,
+      "endpoint": 0.476,
+      "early_cut": 22.88,
+      "revision": null,
+      "first_partial": null,
+      "premature_partial": null,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 55.08,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 16.72,
+    "p90": 0.8498,
+    "p90_max": 0.8958
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 14.9,
+      "snr20": 15.89,
+      "snr10": 18.92,
+      "snr5": 22.0,
+      "snr0": 27.87
+    },
+    "zeroth": {
+      "clean": 7.74,
+      "snr20": 5.81,
+      "snr10": 8.8,
+      "snr5": 13.22,
+      "snr0": 24.61
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0235_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": "오호"
+    },
+    {
+      "id": "zeroth_0235_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": "오호"
+    },
+    {
+      "id": "zeroth_0235_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "어떤 상황에서는 부모나 그 밖의 사랑하는 사람이 그리스도인의 신앙을 맹렬히 반대할지 모릅니다",
+      "hyp": "올림픽"
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "홍"
+    },
+    {
+      "id": "zeroth_0218_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "오"
+    },
+    {
+      "id": "zeroth_0210_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0210_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0210_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0210_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "아마 문제가 없을 것이고 또 제가 만약 그런 문제를 일으키는 회원이 있다면 저희 박사모에서 강퇴시켜버릴 겁니다",
+      "hyp": "특검"
+    },
+    {
+      "id": "zeroth_0193_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "땅콩보트 운영업체와 모터보트 운전자는 운영허가와 운전면허는 갖춘 것으로 확인됐다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0181_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "그런데 지금 미국은 중국보고 하라고 했는데 하지 않으면 우리가 하겠다 이러고 있는데요",
+      "hyp": "괜찮"
+    },
+    {
+      "id": "zeroth_0176_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "그녀가 사실을 이야기 할 수 있도록 설득하는 것이 중요하다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0168_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "전통시장은 이보다 비싼 구천 삼백 원선에 제품을 팔았다",
+      "hyp": "뭐야"
+    },
+    {
+      "id": "zeroth_0167_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "몇"
+    },
+    {
+      "id": "zeroth_0167_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0167_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0167_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "따라서 남편이 아내를 신체적으로 자주 학대한다면 피해자는 별거할 수 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0165_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "조사해봤지만 트럼프의 주장을 뒷받침할 만한 정보를 찾지 못했다는 것이다",
+      "hyp": "특검"
+    },
+    {
+      "id": "zeroth_0153_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "한 중견법조인은 성추행을 한 대학교수를 구속하면 그게 반 대학정서를 확산시키는 것이냐 고 반문하면서 사안을 있는 그대로 보면 된다",
+      "hyp": "몇"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W5",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "offline",
+      "description": "W1 (offline, fixed 500 ms silence) with the fine-tuned Whisper large-v3-turbo of W4: the same weights where the latency margin is wider (W1 p90 max 0.91 s, W3 0.997 s)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "use_text": false
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}
