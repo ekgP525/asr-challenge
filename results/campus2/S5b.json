@@ -1,0 +1,300 @@
+{
+  "system_id": "S5b",
+  "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 11.07,
+  "cond": {
+    "clean": {
+      "cer": 4.78,
+      "p50": 0.6567,
+      "p90": 0.8464,
+      "endpoint": 0.57,
+      "early_cut": 6.0,
+      "revision": 4.86,
+      "first_partial": 0.9101,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.16,
+      "n_latency": 100
+    },
+    "snr20": {
+      "cer": 4.34,
+      "p50": 0.6811,
+      "p90": 0.8732,
+      "endpoint": 0.6,
+      "early_cut": 5.0,
+      "revision": 6.33,
+      "first_partial": 0.9101,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.02,
+      "n_latency": 100
+    },
+    "snr10": {
+      "cer": 5.88,
+      "p50": 0.701,
+      "p90": 0.8926,
+      "endpoint": 0.616,
+      "early_cut": 6.0,
+      "revision": 6.81,
+      "first_partial": 0.9101,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 10.98,
+      "n_latency": 100
+    },
+    "snr5": {
+      "cer": 10.21,
+      "p50": 0.7159,
+      "p90": 0.9377,
+      "endpoint": 0.624,
+      "early_cut": 9.0,
+      "revision": 10.51,
+      "first_partial": 0.9101,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.05,
+      "n_latency": 100
+    },
+    "snr0": {
+      "cer": 13.18,
+      "p50": 0.7356,
+      "p90": 1.0085,
+      "endpoint": 0.648,
+      "early_cut": 9.0,
+      "revision": 14.37,
+      "first_partial": 0.9103,
+      "premature_partial": 0.0,
+      "n": 100,
+      "start_err": 0.022,
+      "missed": 0.0,
+      "rtfx": 11.14,
+      "n_latency": 100
+    }
+  },
+  "noisy_avg": {
+    "cer": 8.4,
+    "p90": 0.928,
+    "p90_max": 1.0085
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "campus": {
+      "clean": 4.78,
+      "snr20": 4.34,
+      "snr10": 5.88,
+      "snr5": 10.21,
+      "snr0": 13.18
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "campus2_0087_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "봉사활동 시간도 졸업요건에 들어가나요?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0076_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "휴학증명서도 인터넷으로 발급받을 수 있나요?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0013_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0013_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0002_snr0",
+      "condition": "snr0",
+      "cer": 65.5,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수감 종종 기간에 가모를 바꾸고 싶은데"
+    },
+    {
+      "id": "campus2_0066_snr5",
+      "condition": "snr5",
+      "cer": 57.9,
+      "ref": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?",
+      "hyp": "강의 평가를 안 하면"
+    },
+    {
+      "id": "campus2_0066_snr0",
+      "condition": "snr0",
+      "cer": 57.9,
+      "ref": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?",
+      "hyp": "강의 평가를 안 하면"
+    },
+    {
+      "id": "campus2_0026_snr5",
+      "condition": "snr5",
+      "cer": 55.0,
+      "ref": "창업휴학이라는 제도가 있다던데, 조건이 뭐예요?",
+      "hyp": "키워하기라는 제도가 있다던데"
+    },
+    {
+      "id": "campus2_0068_clean",
+      "condition": "clean",
+      "cer": 52.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데"
+    },
+    {
+      "id": "campus2_0032_snr5",
+      "condition": "snr5",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 백 삼십 학점인데"
+    },
+    {
+      "id": "campus2_0032_snr20",
+      "condition": "snr20",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 백 삼십 학점인데"
+    },
+    {
+      "id": "campus2_0032_snr10",
+      "condition": "snr10",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 백 삼십 학점인데"
+    },
+    {
+      "id": "campus2_0032_clean",
+      "condition": "clean",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 백 삼십 학점인데"
+    },
+    {
+      "id": "campus2_0002_snr5",
+      "condition": "snr5",
+      "cer": 51.7,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강 종종 기간에 과목을 바꾸고 싶은데"
+    },
+    {
+      "id": "campus2_0033_snr0",
+      "condition": "snr0",
+      "cer": 50.0,
+      "ref": "조기졸업 신청 자격이 어떻게 돼요?",
+      "hyp": "교육이 고려된 총 자격이 어떻게 돼요?"
+    },
+    {
+      "id": "campus2_0002_snr10",
+      "condition": "snr10",
+      "cer": 48.3,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강 정정기관에 과목을 바꾸고 싶은데"
+    },
+    {
+      "id": "campus2_0002_clean",
+      "condition": "clean",
+      "cer": 48.3,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강정정기관에 과목을 바꾸고 싶은데"
+    },
+    {
+      "id": "campus2_0068_snr0",
+      "condition": "snr0",
+      "cer": 47.8,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데요?"
+    },
+    {
+      "id": "campus2_0072_snr5",
+      "condition": "snr5",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데."
+    },
+    {
+      "id": "campus2_0072_snr20",
+      "condition": "snr20",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "vllm": "0.14.0",
+    "qwen-asr": "0.0.6",
+    "silero-vad": "6.2.3",
+    "faster-whisper": null,
+    "ctranslate2": null,
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.8",
+    "config": {
+      "system_id": "S5b",
+      "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
+      "mode": "streaming",
+      "description": "S5 with five colloquial sentence endings (야 어 해 줘 돼) added to the endpointer's sentence-final list, so campus-style questions ('~해?', '~거야?', '~줘') take the 500 ms wait instead of the 800 ms incomplete-sentence wait. Chosen by replaying S5's partials: main set est. noisy CER 14.30 (S5 14.24 in the same replay), p90 unchanged (0.928); campus set p90 max 1.066 -> 1.003 s, CER unchanged. Weights and everything else identical to S5.",
+      "backend": "vllm",
+      "gpu_memory_utilization": 0.8,
+      "max_new_tokens": 256,
+      "streaming": {
+        "chunk_sec": 0.5,
+        "unfixed_chunk_num": 2,
+        "unfixed_token_num": 5
+      },
+      "postprocess": {
+        "collapse_repeats": true
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 800,
+          "use_text": true,
+          "extra_endings": [
+            "야",
+            "어",
+            "해",
+            "줘",
+            "돼"
+          ]
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 500
+  }
+}

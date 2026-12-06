@@ -94,6 +94,97 @@
     },
     {
       "rank": 2,
+      "system_id": "S5b",
+      "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
+      "mode": "streaming",
+      "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+      "noisy_cer": 14.32,
+      "noisy_p90": 0.9179,
+      "noisy_p90_max": 0.9412,
+      "clean_cer": 6.19,
+      "cond": {
+        "clean": {
+          "cer": 6.19,
+          "p50": 0.6335,
+          "p90": 0.8713,
+          "endpoint": 0.516,
+          "early_cut": 4.48,
+          "revision": 5.24,
+          "first_partial": 1.01,
+          "premature_partial": 0.0,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 9.46,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 7.19,
+          "p50": 0.6459,
+          "p90": 0.8901,
+          "endpoint": 0.528,
+          "early_cut": 4.72,
+          "revision": 5.72,
+          "first_partial": 1.0101,
+          "premature_partial": 0.47,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 9.46,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 9.85,
+          "p50": 0.6557,
+          "p90": 0.9192,
+          "endpoint": 0.544,
+          "early_cut": 5.9,
+          "revision": 8.95,
+          "first_partial": 1.0101,
+          "premature_partial": 1.18,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 9.54,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 14.65,
+          "p50": 0.6534,
+          "p90": 0.9212,
+          "endpoint": 0.542,
+          "early_cut": 8.02,
+          "revision": 12.61,
+          "first_partial": 1.0104,
+          "premature_partial": 0.94,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 9.72,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 25.58,
+          "p50": 0.6492,
+          "p90": 0.9412,
+          "endpoint": 0.532,
+          "early_cut": 14.39,
+          "revision": 20.31,
+          "first_partial": 1.1092,
+          "premature_partial": 0.94,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 10.17,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 9.66,
+      "meets_latency_constraint": true,
+      "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": 3,
       "system_id": "S3b",
       "model": "ekgP115/campusvoice-rt-s3-0.6b",
       "mode": "streaming",
@@ -184,7 +275,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "system_id": "S1b",
       "model": "Qwen/Qwen3-ASR-0.6B",
       "mode": "streaming",
@@ -275,7 +366,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "system_id": "W3",
       "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
       "mode": "streaming",
@@ -366,7 +457,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "system_id": "W5",
       "model": "ekgP115/campusvoice-rt-w4-turbo",
       "mode": "offline",
@@ -457,7 +548,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "system_id": "S1",
       "model": "Qwen/Qwen3-ASR-0.6B",
       "mode": "streaming",
@@ -548,7 +639,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "system_id": "W1",
       "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
       "mode": "offline",
@@ -639,7 +730,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "system_id": "S2",
       "model": "Qwen/Qwen3-ASR-1.7B",
       "mode": "streaming",
@@ -730,7 +821,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "system_id": "N1",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "streaming",
@@ -821,7 +912,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 10,
+      "rank": 11,
       "system_id": "N0",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "offline",
