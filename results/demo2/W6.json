@@ -1,0 +1,291 @@
+{
+  "system_id": "W6",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 5.38,
+  "cond": {
+    "clean": {
+      "cer": 24.47,
+      "p50": 0.5462,
+      "p90": 0.9793,
+      "endpoint": 0.546,
+      "early_cut": 40.0,
+      "revision": 35.56,
+      "first_partial": 0.408,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 6.26,
+      "n_latency": 10
+    },
+    "snr20": {
+      "cer": 17.55,
+      "p50": 0.5768,
+      "p90": 0.9795,
+      "endpoint": 0.56,
+      "early_cut": 30.0,
+      "revision": 32.65,
+      "first_partial": 0.4081,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.012,
+      "missed": 0.0,
+      "rtfx": 5.8,
+      "n_latency": 10
+    },
+    "snr10": {
+      "cer": 9.57,
+      "p50": 0.7262,
+      "p90": 1.3135,
+      "endpoint": 0.668,
+      "early_cut": 20.0,
+      "revision": 28.85,
+      "first_partial": 0.4081,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.026,
+      "missed": 0.0,
+      "rtfx": 5.1,
+      "n_latency": 10
+    },
+    "snr5": {
+      "cer": 9.57,
+      "p50": 0.8081,
+      "p90": 1.3151,
+      "endpoint": 0.716,
+      "early_cut": 20.0,
+      "revision": 24.53,
+      "first_partial": 0.4081,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.042,
+      "missed": 0.0,
+      "rtfx": 4.92,
+      "n_latency": 10
+    },
+    "snr0": {
+      "cer": 18.09,
+      "p50": 0.7257,
+      "p90": 1.8128,
+      "endpoint": 0.804,
+      "early_cut": 30.0,
+      "revision": 28.85,
+      "first_partial": 0.408,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.026,
+      "missed": 0.0,
+      "rtfx": 5.03,
+      "n_latency": 10
+    }
+  },
+  "noisy_avg": {
+    "cer": 13.7,
+    "p90": 1.3552,
+    "p90_max": 1.8128
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "campus": {
+      "clean": 24.47,
+      "snr20": 17.55,
+      "snr10": 9.57,
+      "snr5": 9.57,
+      "snr0": 18.09
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "demo2_0068_snr0",
+      "condition": "snr0",
+      "cer": 65.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 크기 어렵네요"
+    },
+    {
+      "id": "demo2_0068_clean",
+      "condition": "clean",
+      "cer": 52.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데"
+    },
+    {
+      "id": "demo2_0032_snr20",
+      "condition": "snr20",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 백 삼십 학점인데"
+    },
+    {
+      "id": "demo2_0032_clean",
+      "condition": "clean",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 백 삼십 학점인데"
+    },
+    {
+      "id": "demo2_0072_snr5",
+      "condition": "snr5",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "demo2_0072_snr20",
+      "condition": "snr20",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "demo2_0072_snr10",
+      "condition": "snr10",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "demo2_0072_snr0",
+      "condition": "snr0",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어 버렸는데"
+    },
+    {
+      "id": "demo2_0072_clean",
+      "condition": "clean",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "demo2_0054_snr5",
+      "condition": "snr5",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로장 학생에 지원하고 싶습니다"
+    },
+    {
+      "id": "demo2_0054_snr20",
+      "condition": "snr20",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로장 학생에 지원하고 싶습니다."
+    },
+    {
+      "id": "demo2_0054_snr10",
+      "condition": "snr10",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로장 학생에 지원하고 싶습니다."
+    },
+    {
+      "id": "demo2_0054_snr0",
+      "condition": "snr0",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로장 학생에 지원하고 싶습니다"
+    },
+    {
+      "id": "demo2_0054_clean",
+      "condition": "clean",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로장 학생에 지원하고 싶습니다"
+    },
+    {
+      "id": "demo2_0049_snr5",
+      "condition": "snr5",
+      "cer": 9.1,
+      "ref": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?",
+      "hyp": "발안 학기에 참여하면 몇 학점까지 인정받을 수 있어요"
+    },
+    {
+      "id": "demo2_0049_snr20",
+      "condition": "snr20",
+      "cer": 9.1,
+      "ref": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?",
+      "hyp": "발한 학기에 참여하면 몇 학점까지 인정받을 수 있어요?"
+    },
+    {
+      "id": "demo2_0049_snr10",
+      "condition": "snr10",
+      "cer": 9.1,
+      "ref": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?",
+      "hyp": "발안 학기에 참여하면 몇 학점까지 인정받을 수 있어요?"
+    },
+    {
+      "id": "demo2_0049_snr0",
+      "condition": "snr0",
+      "cer": 9.1,
+      "ref": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?",
+      "hyp": "발안 학기에 참여하면 몇 학점까지 인정받을 수 있어요"
+    },
+    {
+      "id": "demo2_0049_clean",
+      "condition": "clean",
+      "cer": 9.1,
+      "ref": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?",
+      "hyp": "발안 학기에 참여하면 몇 학점까지 인정받을 수 있어요?"
+    },
+    {
+      "id": "demo2_0000_snr0",
+      "condition": "snr0",
+      "cer": 9.1,
+      "ref": "수강신청 언제부터 시작해?",
+      "hyp": "수동 신청 언제부터 시작해"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W6",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "description": "Fine-tuned Whisper large-v3-turbo (W4 weights), chunked, without the final pass when it is not needed: partial passes every 0.5 s (W4: 1.0 s), and when the latest partial pass already heard at least 64 ms of the silence that ended the utterance, its text is the final text (asr_models.FasterWhisper reuse_partial_ms). W4/W4b missed the constraint by 2-4 ms because the final pass over the whole buffer costs p90 0.40 s after the endpoint; the time saved is spent on the incomplete-sentence wait (600 -> 800 ms)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1,
+          "decode_every_sec": 0.5,
+          "reuse_partial_ms": 64
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 800,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 50
+  }
+}
