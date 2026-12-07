@@ -365,7 +365,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
   </div>
   <div class="tablewrap">
     <table>
-      <thead><tr><th>시도</th><th>측정일</th><th>ID</th><th>기준</th><th>기준에서 바꾼 것</th><th class="r">CER<br>잡음 평균 ↓</th><th class="r">p90 지연<br>0 dB</th><th>결과</th></tr></thead>
+      <thead><tr><th>시도</th><th>ID</th><th>기준</th><th>기준에서 바꾼 것</th><th class="r">CER<br>잡음 평균 ↓</th><th class="r">p90 지연<br>0 dB</th><th>결과</th></tr></thead>
       <tbody id="attempt-rows"></tbody>
     </table>
   </div>
@@ -523,25 +523,22 @@ const BASELINES = [
 
 const ATTEMPTS = [
   // 측정한 순서. 수치와 결과는 RESULTS에서 읽고, 아직 RESULTS에 없는 시도는 status를 표시
-  { id:"S1",  date:"2026-11-13", base:"B4", change:"엔드포인터 교체: 종료 임계값을 0.8/0.65로 올리고, 부분결과가 종결 어미(다·요·까·죠 등)로 끝나면 500 ms, 아니면 700 ms의 무음을 요구. 디코드 청크 1.0 → 0.5초" },
-  { id:"S2",  date:"2026-11-13", base:"S1", change:"인식기를 Qwen3-ASR-1.7B로 교체" },
-  { id:"S1b", date:"2026-12-06", base:"S1", change:"미완결 문장 대기 700 → 900 ms, 반복 가드 추가" },
-  { id:"S2b", base:"S2", change:"반복 가드 추가 (0 dB 반복 루프 대응)", status:"측정 대기" },
-  { id:"S3",  date:"2026-12-05", base:"S1b", change:"인식기(Qwen3-ASR-0.6B)를 잡음 합성 학습셋(Zeroth·FLEURS train 23.7k발화)과 잘린 오디오 쌍(강제 정렬로 만든 부분 오디오 + 그때까지의 텍스트 23.7k쌍)으로 전체 파인튜닝. 완결 문장만으로 학습한 앞선 두 번은 스트리밍이 붕괴(dev CER 57.8%, 92.3%)해 올리지 않음" },
-  { id:"S3b", date:"2026-12-06", base:"S3", change:"미완결 문장 대기 900 → 800 ms. 파인튜닝한 인식기는 들린 만큼만 쓰는 보수적 부분결과를 내서 미완결 대기가 발화의 12~17%에 걸렸고(S1b 3~9%) S3의 0 dB p90이 1.0003초로 제약을 0.3 ms 넘어섬. S3의 부분결과를 재생해 고른 값(추정 CER 14.19, p90 0.938초)" },
-  { id:"S5",  date:"2026-12-06", base:"S3b", change:"v3 학습셋에 학사 용어 2,000문장(평가 100문장과 겹치지 않게 생성)을 Zeroth train 60화자 음색으로 복제 합성한 음성과 그 잘린 쌍을 더해 다시 파인튜닝. 캠퍼스 시나리오 세트에서 S3b가 S1b보다 나빴던 점(9.8 vs 8.8) 대응. 학습 후 dev(엔드포인터 없는 모델 비교)는 v3와 같고(6.83 vs 6.91) 캠퍼스 세트는 5.45 → 4.34" },
-  { id:"S5b", date:"2026-12-07", base:"S5", change:"종결어미 목록에 구어 어미 5개(야·어·해·줘·돼) 추가. 캠퍼스 세트 문장의 1/3이 이런 어미로 끝나 800 ms 대기가 걸리던 점 대응. S5 기록 재생 추정: 본 평가셋 CER 14.30(S5 14.24), p90 동일; 캠퍼스 세트 p90 최대 1.066 → 1.003초. 캠퍼스 세트는 뒤 여백을 2.5초로 늘려 다시 합성한 세트로 S5·S3b·S1b와 함께 측정" },
-  { id:"W1",  date:"2026-12-05", base:"S1", change:"인식기를 Whisper large-v3-turbo(오프라인)로 교체. 부분결과가 없어 종료 무음은 500 ms 고정", status:"측정 대기" },
-  { id:"W2",  date:"2026-12-05", base:"W1", change:"Whisper를 청크 방식으로 실행(버퍼를 1 s마다 다시 인식). 부분결과가 생겨 S1의 엔드포인터를 그대로 사용", status:"측정 대기" },
-  { id:"W3",  date:"2026-12-06", base:"W2", change:"미완결 문장 대기 700 → 600 ms (W2가 0 dB에서 지연 제약을 0.03초 넘어서)", status:"측정 대기" },
-  { id:"W4",  date:"2026-12-06", base:"W3", change:"Whisper large-v3-turbo를 S3와 같은 학습셋(Zeroth·FLEURS train 잡음 합성 + 잘린 오디오 쌍, 1 epoch)으로 전체 파인튜닝. 모든 조건에서 CER이 W3보다 낮아졌지만(잡음 평균 16.37 → 14.71) 0 dB p90이 1.0019초로 제약을 1.9 ms 넘어섬", status:"측정 대기" },
-  { id:"W4b", date:"2026-12-07", base:"W4", change:"완결 문장 대기 500 → 480 ms, 미완결 문장 대기 600 → 620 ms. W4의 0 dB p90이 1.0019초라 지연을 줄여야 하는데, 미완결 대기만 줄이면 500 ms까지 내려도 p90 0.985초에 CER이 16.76으로 오름(버퍼 전체를 다시 인식하는 최종 디코드가 p90 0.40초를 차지). 대부분의 발화에 걸리는 완결 대기를 줄이는 쪽이 유리. W4 기록 재생 추정은 잡음 CER 14.35, p90 최대 0.979초였으나 실측은 CER 14.08, 0 dB p90 1.0044초로 제약을 4.4 ms 넘어섬(재생이 지연을 25 ms 낮게 추정)", status:"측정 대기" },
-  { id:"W6",  date:"2026-12-07", base:"W4", change:"최종 디코드 생략: 부분 인식 주기를 1초 → 0.5초로 줄이고, 마지막 부분 인식이 종료 직전 무음을 64 ms 이상 들었으면 그 결과를 최종 결과로 사용. W4·W4b가 2~4 ms 차이로 제약을 넘은 원인이 종료 후 버퍼 전체를 다시 인식하는 최종 디코드(p90 0.40초)여서. 줄어든 지연만큼 미완결 문장 대기를 600 → 800 ms로 늘림. 0 dB p90이 1.002 → 0.842초로 줄고 CER은 모든 조건에서 W4보다 낮아짐(잡음 평균 14.71 → 12.27)", status:"측정 대기" },
-  { id:"W6b", base:"W6", change:"미완결 문장 대기 800 → 700 ms (지연 여유를 더 둔 쪽)", status:"측정 대기" },
-  { id:"W5",  date:"2026-12-07", base:"W1", change:"W4와 같은 파인튜닝 가중치를 오프라인(W1 설정)으로 실행. W3의 지연 여유가 3 ms뿐이라 여유가 있는 쪽도 측정. 모든 조건에서 CER이 W1보다 낮고(잡음 평균 18.22 → 16.72) 지연은 그대로라 제약 통과", status:"측정 대기" },
-  { id:"V1",  date:"2026-12-06", base:"S1", change:"인식기를 Voxtral Mini 4B Realtime(스트리밍, 전사 지연 480 ms)으로 교체(네이티브 스트리밍). 엔드포인터는 S1과 동일", status:"측정 대기" },
-  { id:"N1",  date:"2026-12-05", base:"S1", change:"인식기를 Nemotron 3.5 ASR Streaming 0.6B(스트리밍, 560 ms 청크)로 교체. 엔드포인터는 S1과 동일", status:"측정 대기" },
-  { id:"S4",  base:"S1", change:"엔드포인터 교체: Silero가 쉼을 찾으면 Smart Turn v3.2가 말이 끝났는지 음성으로 판단(완료 확률 0.9 이상이면 400 ms, 아니면 600 ms에서 종료)", status:"측정 대기" }
+  { id:"S1",  base:"B4", change:"엔드포인터 교체: 종료 임계값을 0.8/0.65로 올리고, 부분결과가 종결 어미(다·요·까·죠 등)로 끝나면 500 ms, 아니면 700 ms의 무음을 요구. 디코드 청크 1.0 → 0.5초" },
+  { id:"S2",  base:"S1", change:"인식기를 Qwen3-ASR-1.7B로 교체" },
+  { id:"S1b", base:"S1", change:"미완결 문장 대기 700 → 900 ms, 반복 가드 추가" },
+  { id:"S3",  base:"S1b", change:"인식기(Qwen3-ASR-0.6B)를 잡음 합성 학습셋(Zeroth·FLEURS train 23.7k발화)과 잘린 오디오 쌍(강제 정렬로 만든 부분 오디오 + 그때까지의 텍스트 23.7k쌍)으로 전체 파인튜닝. 완결 문장만으로 학습한 앞선 두 번은 스트리밍이 붕괴(dev CER 57.8%, 92.3%)해 올리지 않음" },
+  { id:"S3b", base:"S3", change:"미완결 문장 대기 900 → 800 ms. 파인튜닝한 인식기는 들린 만큼만 쓰는 보수적 부분결과를 내서 미완결 대기가 발화의 12~17%에 걸렸고(S1b 3~9%) S3의 0 dB p90이 1.0003초로 제약을 0.3 ms 넘어섬. S3의 부분결과를 재생해 고른 값(추정 CER 14.19, p90 0.938초)" },
+  { id:"S5",  base:"S3b", change:"v3 학습셋에 학사 용어 2,000문장(평가 100문장과 겹치지 않게 생성)을 Zeroth train 60화자 음색으로 복제 합성한 음성과 그 잘린 쌍을 더해 다시 파인튜닝. 캠퍼스 시나리오 세트에서 S3b가 S1b보다 나빴던 점(9.8 vs 8.8) 대응. 학습 후 dev(엔드포인터 없는 모델 비교)는 v3와 같고(6.83 vs 6.91) 캠퍼스 세트는 5.45 → 4.34" },
+  { id:"S5b", base:"S5", change:"종결어미 목록에 구어 어미 5개(야·어·해·줘·돼) 추가. 캠퍼스 세트 문장의 1/3이 이런 어미로 끝나 800 ms 대기가 걸리던 점 대응. S5 기록 재생 추정: 본 평가셋 CER 14.30(S5 14.24), p90 동일; 캠퍼스 세트 p90 최대 1.066 → 1.003초. 캠퍼스 세트는 뒤 여백을 2.5초로 늘려 다시 합성한 세트로 S5·S3b·S1b와 함께 측정" },
+  { id:"W1",  base:"S1", change:"인식기를 Whisper large-v3-turbo(오프라인)로 교체. 부분결과가 없어 종료 무음은 500 ms 고정" },
+  { id:"W2",  base:"W1", change:"Whisper를 청크 방식으로 실행(버퍼를 1 s마다 다시 인식). 부분결과가 생겨 S1의 엔드포인터를 그대로 사용" },
+  { id:"W3",  base:"W2", change:"미완결 문장 대기 700 → 600 ms (W2가 0 dB에서 지연 제약을 0.03초 넘어서)" },
+  { id:"W4",  base:"W3", change:"Whisper large-v3-turbo를 S3와 같은 학습셋(Zeroth·FLEURS train 잡음 합성 + 잘린 오디오 쌍, 1 epoch)으로 전체 파인튜닝. 모든 조건에서 CER이 W3보다 낮아졌지만(잡음 평균 16.37 → 14.71) 0 dB p90이 1.0019초로 제약을 1.9 ms 넘어섬" },
+  { id:"W4b", base:"W4", change:"완결 문장 대기 500 → 480 ms, 미완결 문장 대기 600 → 620 ms. W4의 0 dB p90이 1.0019초라 지연을 줄여야 하는데, 미완결 대기만 줄이면 500 ms까지 내려도 p90 0.985초에 CER이 16.76으로 오름(버퍼 전체를 다시 인식하는 최종 디코드가 p90 0.40초를 차지). 대부분의 발화에 걸리는 완결 대기를 줄이는 쪽이 유리. W4 기록 재생 추정은 잡음 CER 14.35, p90 최대 0.979초였으나 실측은 CER 14.08, 0 dB p90 1.0044초로 제약을 4.4 ms 넘어섬(재생이 지연을 25 ms 낮게 추정)" },
+  { id:"W6",  base:"W4", change:"최종 디코드 생략: 부분 인식 주기를 1초 → 0.5초로 줄이고, 마지막 부분 인식이 종료 직전 무음을 64 ms 이상 들었으면 그 결과를 최종 결과로 사용. W4·W4b가 2~4 ms 차이로 제약을 넘은 원인이 종료 후 버퍼 전체를 다시 인식하는 최종 디코드(p90 0.40초)여서. 줄어든 지연만큼 미완결 문장 대기를 600 → 800 ms로 늘림. 0 dB p90이 1.002 → 0.842초로 줄고 CER은 모든 조건에서 W4보다 낮아짐(잡음 평균 14.71 → 12.27)" },
+  { id:"W5",  base:"W1", change:"W4와 같은 파인튜닝 가중치를 오프라인(W1 설정)으로 실행. W3의 지연 여유가 3 ms뿐이라 여유가 있는 쪽도 측정. 모든 조건에서 CER이 W1보다 낮고(잡음 평균 18.22 → 16.72) 지연은 그대로라 제약 통과" },
+  { id:"V1",  base:"S1", change:"인식기를 Voxtral Mini 4B Realtime(스트리밍, 전사 지연 480 ms)으로 교체(네이티브 스트리밍). 엔드포인터는 S1과 동일" },
+  { id:"N1",  base:"S1", change:"인식기를 Nemotron 3.5 ASR Streaming 0.6B(스트리밍, 560 ms 청크)로 교체. 엔드포인터는 S1과 동일" },
 ];
 
 const C = () => ({ cer:null, p50:null, p90:null, start_err:null, endpoint:null, missed:null, early_cut:null, revision:null, first_partial:null, premature_partial:null });
@@ -650,7 +647,7 @@ $('#attempt-rows').innerHTML = ATTEMPTS.map((a, i) => {
   const rank = r ? ranked.indexOf(r) + 1 : 0;
   const result = !r ? `<span class="tag">${esc(a.status || '측정 전')}</span>`
                : rank ? `제약 통과, ${rank}위` : '<span class="tag amber">지연 초과</span>';
-  return `<tr><td class="num">${i+1}</td><td class="num" style="white-space:nowrap">${r ? esc(a.date) : DASH}</td><td><b>${a.id}</b></td><td>${esc(a.base)}</td>
+  return `<tr><td class="num">${i+1}</td><td><b>${a.id}</b></td><td>${esc(a.base)}</td>
   <td class="small">${esc(a.change)}</td>
   <td class="r num" style="white-space:nowrap">${r ? `<b>${val(r.cerNoisy)}</b>` + (isNum(diff) ? ` (${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(1)})` : '') : DASH}</td>
   <td class="r num">${r ? val(r.cond.snr0.p90, 2) : DASH}</td><td style="white-space:nowrap">${result}</td></tr>`;
