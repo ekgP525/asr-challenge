@@ -964,7 +964,7 @@ const keyCell = (r, max) => `<td class="key num"><b>${val(r.cerNoisy)}</b>${isNu
 const GMAX = 1.6, gp = v => (Math.min(v, GMAX) / GMAX * 100).toFixed(1);
 const latCell = r => { const a = r.cond.clean.p90, b = r.cond.snr0.p90; if (!isNum(a) || !isNum(b)) return `<td class="lat">${DASH}</td>`;
   const lo = Math.min(a, b), hi = Math.max(...ALL.map(k => r.cond[k].p90)), over = NOISY.some(k => r.cond[k].p90 > CONFIG.latencyLimit);
-  return `<td class="lat"><span class="gauge${over ? ' over' : ''}"><i class="rng" style="left:${gp(lo)}%;width:${(gp(hi) - gp(lo)).toFixed(1)}%"></i><i class="end" style="left:${gp(b)}%"></i><i class="lim" style="left:${gp(CONFIG.latencyLimit)}%"></i></span><span class="gtxt">${val(a,2)} → ${val(b,2)}${hi > GMAX ? ' (눈금 밖)' : ''}</span></td>`; };
+  return `<td class="lat"><span class="gauge${over ? ' over' : ''}"><i class="rng" style="left:${gp(lo)}%;width:${(gp(hi) - gp(lo)).toFixed(1)}%"></i><i class="end" style="left:${gp(b)}%"></i><i class="lim" style="left:${gp(CONFIG.latencyLimit)}%"></i></span><span class="gtxt">${val(a,3)} → ${val(b,3)}${hi > GMAX ? ' (눈금 밖)' : ''}</span></td>`; };
 const cerMax = Math.max(...RESULTS.filter(r => r.measured).map(r => r.cerNoisy));
 const row = (r, rank, cls='') => `<tr class="${cls}">
   <td class="rank num"><b>${typeof rank === 'number' ? medal(rank) : rank}</b></td>
@@ -972,7 +972,7 @@ const row = (r, rank, cls='') => `<tr class="${cls}">
   <td class="small" style="white-space:nowrap">${esc(epName(r).replace(' VAD', ''))}</td>
   <td class="r num key"><b>${val(r.cerNoisy)}</b></td>
   ${ALL.map(k => `<td class="r num">${val(r.cond[k].cer)}</td>`).join('')}
-  <td class="r num" style="white-space:nowrap">${val(r.cond.clean.p90,2)} → ${val(r.cond.snr0.p90,2)}</td>
+  <td class="r num" style="white-space:nowrap">${val(r.cond.clean.p90,3)} → ${val(r.cond.snr0.p90,3)}</td>
   <td class="r num">${val(r.cond.snr0.revision)}</td>
   <td class="r num">${val(r.rtfx,0)}</td></tr>`;
 const noteBoxes = id => [...document.querySelectorAll('#interp .box[data-sys]')].filter(b => b.dataset.sys.split(' ').includes(id));
@@ -1046,7 +1046,7 @@ $('#attempt-rows').innerHTML = ATTEMPTS.map((a, i) => {
   return `<tr><td class="num">${i+1}</td><td><b>${a.id}</b></td><td>${esc(a.base)}</td>
   <td class="small">${esc(a.change)}</td>
   <td class="r num" style="white-space:nowrap">${r ? `<b>${val(r.cerNoisy)}</b>` + (isNum(diff) ? ` (${diff > 0 ? '+' : '−'}${Math.abs(diff).toFixed(1)})` : '') : DASH}</td>
-  <td class="r num">${r ? val(r.cond.snr0.p90, 2) : DASH}</td><td style="white-space:nowrap">${result}</td></tr>`;
+  <td class="r num">${r ? val(r.cond.snr0.p90, 3) : DASH}</td><td style="white-space:nowrap">${result}</td></tr>`;
 }).join('');
 
 /* hero waveform (illustrative, deterministic) */
