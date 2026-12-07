@@ -524,7 +524,7 @@ ol.refs li{margin:4px 0}
       <tbody id="attempt-rows"></tbody>
     </table>
   </div>
-  <p class="small">시도 하나는 인식기와 엔드포인터 한 쌍을 평가셋 전체에 한 번 측정한 것이다. CER 옆 괄호는 기준 시스템과의 차이이고, 측정이 끝나면 리더보드와 함께 채워진다.</p>
+  <p class="small">시도 하나는 인식기와 엔드포인터 한 쌍을 평가셋 전체에 한 번 측정한 것이다. CER 옆 괄호는 기준 시스템과의 차이다.</p>
   <div class="col"><div class="box"><div class="box-title">엔드포인터를 고른 방법</div><div class="box-body">
   <ul class="plain small">
     <li>엔드포인터는 GPU 없이 골랐다. 엔드포인터만 전체 평가셋에 돌리는 도구(<code>evaluation/endpointer_eval.py</code>, CPU 1분)와 기록된 실행에 투영해 최종 지연·CER을 추정하는 도구(<code>evaluation/endpointer_whatif.py</code>)로 후보 10여 개를 비교했다. S1의 부분결과를 재생하면 실제 S1의 종료 시각을 2,120개 중 2,086개에서 20 ms 이내로 재현한다.</li>
