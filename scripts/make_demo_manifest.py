@@ -26,10 +26,11 @@ PICKS = {
     "G04": "speech missed at 5/0 dB",
 }
 
-rows = [json.loads(line) for line in SRC.open(encoding="utf-8")]
-keep = [r for r in rows if r["source_id"] in PICKS]
-assert len(keep) == len(PICKS) * 5, len(keep)
-with OUT.open("w", encoding="utf-8") as f:
-    for r in keep:
-        f.write(json.dumps(r, ensure_ascii=False) + "\n")
-print(f"{OUT.relative_to(ROOT)}: {len(keep)} files, {len(PICKS)} utterances")
+if __name__ == "__main__":
+    rows = [json.loads(line) for line in SRC.open(encoding="utf-8")]
+    keep = [r for r in rows if r["source_id"] in PICKS]
+    assert len(keep) == len(PICKS) * 5, len(keep)
+    with OUT.open("w", encoding="utf-8") as f:
+        for r in keep:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"{OUT.relative_to(ROOT)}: {len(keep)} files, {len(PICKS)} utterances")
