@@ -1,0 +1,298 @@
+{
+  "system_id": "W6",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 3.98,
+  "cond": {
+    "clean": {
+      "cer": 6.18,
+      "p50": 0.5298,
+      "p90": 0.7153,
+      "endpoint": 0.484,
+      "early_cut": 6.13,
+      "revision": 25.77,
+      "first_partial": 0.5086,
+      "premature_partial": 4.72,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 3.91,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 6.54,
+      "p50": 0.5472,
+      "p90": 0.7331,
+      "endpoint": 0.504,
+      "early_cut": 5.9,
+      "revision": 25.34,
+      "first_partial": 0.5086,
+      "premature_partial": 5.66,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 3.91,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 8.94,
+      "p50": 0.556,
+      "p90": 0.7702,
+      "endpoint": 0.512,
+      "early_cut": 7.08,
+      "revision": 27.12,
+      "first_partial": 0.5086,
+      "premature_partial": 8.25,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 3.94,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 12.31,
+      "p50": 0.5509,
+      "p90": 0.8127,
+      "endpoint": 0.504,
+      "early_cut": 9.2,
+      "revision": 31.5,
+      "first_partial": 0.5087,
+      "premature_partial": 8.96,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 3.99,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 21.29,
+      "p50": 0.5446,
+      "p90": 0.8421,
+      "endpoint": 0.488,
+      "early_cut": 15.33,
+      "revision": 42.23,
+      "first_partial": 0.608,
+      "premature_partial": 8.49,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 4.17,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 12.27,
+    "p90": 0.7895,
+    "p90_max": 0.8421
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 8.89,
+      "snr20": 10.35,
+      "snr10": 12.93,
+      "snr5": 15.65,
+      "snr0": 21.29
+    },
+    "zeroth": {
+      "clean": 3.98,
+      "snr20": 3.45,
+      "snr10": 5.7,
+      "snr5": 9.59,
+      "snr0": 21.29
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0240_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "일각에서는 카드사가 현금서비스 카드론 등의 금리를 높이는 방법으로 줄어든 수수료수입을 벌충할 수 있다는 우려도 나온다",
+      "hyp": "그런데"
+    },
+    {
+      "id": "zeroth_0218_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "흐흐흐흐"
+    },
+    {
+      "id": "zeroth_0218_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "분만"
+    },
+    {
+      "id": "zeroth_0218_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "탄핵안 기각 소식에 실망한 촛불 시민 일부가 극단적 행동을 행할 가능성도 배제할 수 없다",
+      "hyp": "오"
+    },
+    {
+      "id": "zeroth_0181_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "그런데 지금 미국은 중국보고 하라고 했는데 하지 않으면 우리가 하겠다 이러고 있는데요",
+      "hyp": "괜찮"
+    },
+    {
+      "id": "zeroth_0147_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "도시의 사람들은 나무와 자원을 확보하기 위해 아프리카 밀림을 파괴해 나갔다",
+      "hyp": "뭐야"
+    },
+    {
+      "id": "zeroth_0071_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "이번 신동욱 앵커의 클로징 멘트는 그런 면에서 더욱 상징적이다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0069_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "일각에서는 급격히 팽창한 신규 시장이 트렌드의 변화로 해당 시장과 관련시장을 위축 시킨다는 염려의 시각도 있다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0064_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": "브로마뱀"
+    },
+    {
+      "id": "zeroth_0064_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이제 목표한 오백 만원을 채워 은행에 가져가려는데 천장 안에 넣은 손을 아무리 휘저어도 닿는 것이 없었다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0063_clean",
+      "condition": "clean",
+      "cer": 100.0,
+      "ref": "그러면서 이 연구사는 위가 네 개나 되는 소의 소화과정을 보다 자세하게 설명했다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0061_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "검거 당시 정씨 아들로 추정되는 이천 십 오 년생 아이도 있었다고 경찰은 전했다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0061_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "검거 당시 정씨 아들로 추정되는 이천 십 오 년생 아이도 있었다고 경찰은 전했다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0061_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "검거 당시 정씨 아들로 추정되는 이천 십 오 년생 아이도 있었다고 경찰은 전했다",
+      "hyp": "따라서"
+    },
+    {
+      "id": "zeroth_0061_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "검거 당시 정씨 아들로 추정되는 이천 십 오 년생 아이도 있었다고 경찰은 전했다",
+      "hyp": "때문"
+    },
+    {
+      "id": "zeroth_0048_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "처음 하느님을 믿게 되었을 때 나는 대학교에서 삼 년째 과학 연구를 하던 중이었지요",
+      "hyp": "포마센트"
+    },
+    {
+      "id": "zeroth_0016_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "이 기사에 언급된 모든 원칙은 하느님의 말씀인 성경에 나오는 것입니다",
+      "hyp": "응"
+    },
+    {
+      "id": "zeroth_0016_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "이 기사에 언급된 모든 원칙은 하느님의 말씀인 성경에 나오는 것입니다",
+      "hyp": "응"
+    },
+    {
+      "id": "zeroth_0016_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "이 기사에 언급된 모든 원칙은 하느님의 말씀인 성경에 나오는 것입니다",
+      "hyp": "응"
+    },
+    {
+      "id": "zeroth_0004_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "더 선은 이름이 밝혀지지 않은 이 노인이 이 년 전 피부암을 진단받은 뒤 자신의 양심과 씨름해왔다고 전했다",
+      "hyp": "몇"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W6",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "description": "Fine-tuned Whisper large-v3-turbo (W4 weights), chunked, without the final pass when it is not needed: partial passes every 0.5 s (W4: 1.0 s), and when the latest partial pass already heard at least 64 ms of the silence that ended the utterance, its text is the final text (asr_models.FasterWhisper reuse_partial_ms). W4/W4b missed the constraint by 2-4 ms because the final pass over the whole buffer costs p90 0.40 s after the endpoint; the time saved is spent on the incomplete-sentence wait (600 -> 800 ms)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1,
+          "decode_every_sec": 0.5,
+          "reuse_partial_ms": 64
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 800,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 2120
+  }
+}
