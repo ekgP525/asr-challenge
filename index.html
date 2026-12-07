@@ -714,6 +714,7 @@ section.band + section{padding-top:64px}
     <div class="demo-head"><span class="demo-n">3</span><div><b>잡음 파인튜닝</b><span>같은 음성, 원본 모델과 잡음 합성 음성으로 파인튜닝한 모델</span></div><span class="tag amber">사람들 말소리 · SNR 0 dB</span><span class="tag">S1b · S3b</span></div>
     <video controls preload="metadata" playsinline data-demo="demo_2_noise_ft.mp4"></video>
     <p class="demo-note">원본 모델은 들은 부분을 "수업 시간표가 변경."으로 바꿔 쓰고, 파인튜닝한 모델은 "수업 시간표가 바뀌었는데"로 맞게 쓴다. 두 시스템 모두 쉼에서 말이 끝났다고 판단해 뒷부분은 놓친다.</p>
+    <p class="small muted">잡음 음원: Freesound 84718 "annoucement-1-Liceu.wav" (xserra), CC BY 3.0. 나머지 영상의 잡음은 CC0 클립이다.</p>
   </div>
   <div class="box demo" id="demo-4">
     <div class="demo-head"><span class="demo-n">4</span><div><b>캠퍼스 용어 학습</b><span>같은 음성, 낭독 음성만 학습한 모델과 학사 용어 문장까지 학습한 모델</span></div><span class="tag amber">사람들 말소리 · SNR 20 dB</span><span class="tag">S3b · S5</span></div>
@@ -725,7 +726,7 @@ section.band + section{padding-top:64px}
     <video controls preload="metadata" playsinline data-demo="demo_4_models.mp4"></video>
     <p class="demo-note">Qwen 원본(S1b)과 Whisper 계열(W3, W6)은 글자가 맞다. 파인튜닝한 Qwen(S5), Nemotron(N1), Voxtral(V1)은 "개절학기"로 틀리고, Voxtral은 말 끝 1.82초 뒤에야 확정한다.</p>
   </div>
-  <div class="box" id="demo-5">
+  <div class="box" id="demo-summary">
     <div class="box-title">정리: 본 평가셋 잡음 평균 CER</div>
     <div class="box-body">
       <div class="tablewrap">
