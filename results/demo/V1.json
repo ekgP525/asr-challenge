@@ -1,0 +1,289 @@
+{
+  "system_id": "V1",
+  "model": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 1.83,
+  "cond": {
+    "clean": {
+      "cer": 21.81,
+      "p50": 1.8332,
+      "p90": 1.9867,
+      "endpoint": 0.752,
+      "early_cut": 30.0,
+      "revision": 2.33,
+      "first_partial": 1.4376,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 1.87,
+      "n_latency": 10
+    },
+    "snr20": {
+      "cer": 20.74,
+      "p50": 1.8638,
+      "p90": 2.0344,
+      "endpoint": 0.762,
+      "early_cut": 30.0,
+      "revision": 2.27,
+      "first_partial": 1.4727,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.028,
+      "missed": 0.0,
+      "rtfx": 1.85,
+      "n_latency": 10
+    },
+    "snr10": {
+      "cer": 22.34,
+      "p50": 1.8784,
+      "p90": 2.1619,
+      "endpoint": 0.786,
+      "early_cut": 30.0,
+      "revision": 2.5,
+      "first_partial": 1.4735,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 1.82,
+      "n_latency": 10
+    },
+    "snr5": {
+      "cer": 25.0,
+      "p50": 1.9483,
+      "p90": 3.2605,
+      "endpoint": 0.802,
+      "early_cut": 30.0,
+      "revision": 4.88,
+      "first_partial": 1.5247,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": 0.002,
+      "missed": 0.0,
+      "rtfx": 1.72,
+      "n_latency": 10
+    },
+    "snr0": {
+      "cer": 61.7,
+      "p50": 1.9181,
+      "p90": 2.3359,
+      "endpoint": 0.818,
+      "early_cut": 40.0,
+      "revision": 2.63,
+      "first_partial": 1.5116,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": 0.02,
+      "missed": 0.0,
+      "rtfx": 1.9,
+      "n_latency": 10
+    }
+  },
+  "noisy_avg": {
+    "cer": 32.45,
+    "p90": 2.4482,
+    "p90_max": 3.2605
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "campus": {
+      "clean": 21.81,
+      "snr20": 20.74,
+      "snr10": 22.34,
+      "snr5": 25.0,
+      "snr0": 61.7
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "campus2_0049_snr0",
+      "condition": "snr0",
+      "cer": 186.4,
+      "ref": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?",
+      "hyp": "I don't know if you can hear me, but the test can still"
+    },
+    {
+      "id": "campus2_0013_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0013_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": ""
+    },
+    {
+      "id": "campus2_0068_snr0",
+      "condition": "snr0",
+      "cer": 82.6,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업시간 후반대"
+    },
+    {
+      "id": "campus2_0072_snr0",
+      "condition": "snr0",
+      "cer": 63.2,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "백성증은 잃어버렸는데"
+    },
+    {
+      "id": "campus2_0068_snr20",
+      "condition": "snr20",
+      "cer": 52.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데"
+    },
+    {
+      "id": "campus2_0068_snr10",
+      "condition": "snr10",
+      "cer": 52.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데"
+    },
+    {
+      "id": "campus2_0068_clean",
+      "condition": "clean",
+      "cer": 52.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데"
+    },
+    {
+      "id": "campus2_0032_snr5",
+      "condition": "snr5",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 130학점인데"
+    },
+    {
+      "id": "campus2_0032_snr20",
+      "condition": "snr20",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 130학점인데"
+    },
+    {
+      "id": "campus2_0032_snr10",
+      "condition": "snr10",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 130학점인데"
+    },
+    {
+      "id": "campus2_0032_snr0",
+      "condition": "snr0",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 130학점인데"
+    },
+    {
+      "id": "campus2_0032_clean",
+      "condition": "clean",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 130학점인데"
+    },
+    {
+      "id": "campus2_0072_snr5",
+      "condition": "snr5",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "campus2_0072_snr20",
+      "condition": "snr20",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "campus2_0072_snr10",
+      "condition": "snr10",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "campus2_0072_clean",
+      "condition": "clean",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데"
+    },
+    {
+      "id": "campus2_0024_snr0",
+      "condition": "snr0",
+      "cer": 40.0,
+      "ref": "휴학 중에도 계절학기를 들을 수 있어?",
+      "hyp": "추억 중에도 계절학부리 드릴 수 있어?"
+    },
+    {
+      "id": "campus2_0000_snr0",
+      "condition": "snr0",
+      "cer": 36.4,
+      "ref": "수강신청 언제부터 시작해?",
+      "hyp": "시커머신촌 언제부터 시작해?"
+    },
+    {
+      "id": "campus2_0049_snr5",
+      "condition": "snr5",
+      "cer": 22.7,
+      "ref": "파란학기에 참여하면 몇 학점까지 인정받을 수 있어요?",
+      "hyp": "바라나기에 참여하면 100점까지 인정받을 수 있어요?"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "V1",
+      "model": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "mode": "streaming",
+      "description": "Voxtral Mini 4B Realtime (Transformers, 480 ms transcription delay, 240 ms end padding), streaming, with S1's endpointer",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "VoxtralRealtime",
+        "params": {
+          "right_pad_ms": 240
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 700,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 50
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "system_id": "B4",
+  "model": "Qwen/Qwen3-ASR-0.6B",
+  "mode": "streaming",
+  "endpointer": "default",
+  "hardware": "NVIDIA L4",
+  "rtfx": 19.12,
+  "cond": {
+    "clean": {
+      "cer": 26.06,
+      "p50": 0.6111,
+      "p90": 0.6947,
+      "endpoint": 0.546,
+      "early_cut": 40.0,
+      "revision": 4.76,
+      "first_partial": 0.9094,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 20.3,
+      "n_latency": 10
+    },
+    "snr20": {
+      "cer": 25.53,
+      "p50": 0.6526,
+      "p90": 0.7666,
+      "endpoint": 0.592,
+      "early_cut": 40.0,
+      "revision": 19.05,
+      "first_partial": 0.9095,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.028,
+      "missed": 0.0,
+      "rtfx": 20.31,
+      "n_latency": 10
+    },
+    "snr10": {
+      "cer": 19.68,
+      "p50": 0.7161,
+      "p90": 1.4378,
+      "endpoint": 0.648,
+      "early_cut": 30.0,
+      "revision": 17.39,
+      "first_partial": 0.9094,
+      "premature_partial": 0.0,
+      "n": 10,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 18.15,
+      "n_latency": 10
+    },
+    "snr5": {
+      "cer": 29.26,
+      "p50": 0.6732,
+      "p90": 2.6394,
+      "endpoint": 0.642,
+      "early_cut": 40.0,
+      "revision": 19.05,
+      "first_partial": 0.9095,
+      "premature_partial": 10.0,
+      "n": 10,
+      "start_err": 0.002,
+      "missed": 0.0,
+      "rtfx": 17.86,
+      "n_latency": 10
+    },
+    "snr0": {
+      "cer": 40.43,
+      "p50": -1.0113,
+      "p90": 1.6047,
+      "endpoint": -0.206,
+      "early_cut": 50.0,
+      "revision": 21.05,
+      "first_partial": 0.9099,
+      "premature_partial": 10.0,
+      "n": 10,
+      "start_err": 0.02,
+      "missed": 0.0,
+      "rtfx": 19.27,
+      "n_latency": 10
+    }
+  },
+  "noisy_avg": {
+    "cer": 28.73,
+    "p90": 1.6121,
+    "p90_max": 2.6394
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "campus": {
+      "clean": 26.06,
+      "snr20": 25.53,
+      "snr10": 19.68,
+      "snr5": 29.26,
+      "snr0": 40.43
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "campus2_0013_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": "예."
+    },
+    {
+      "id": "campus2_0013_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": "예."
+    },
+    {
+      "id": "campus2_0068_snr0",
+      "condition": "snr0",
+      "cer": 73.9,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 분견."
+    },
+    {
+      "id": "campus2_0068_snr20",
+      "condition": "snr20",
+      "cer": 52.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데."
+    },
+    {
+      "id": "campus2_0068_clean",
+      "condition": "clean",
+      "cer": 52.2,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데."
+    },
+    {
+      "id": "campus2_0032_snr5",
+      "condition": "snr5",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수 학점이 130학점인데."
+    },
+    {
+      "id": "campus2_0032_snr20",
+      "condition": "snr20",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수 학점이 130학점인데."
+    },
+    {
+      "id": "campus2_0032_snr10",
+      "condition": "snr10",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수 학점이 130학점인데."
+    },
+    {
+      "id": "campus2_0032_snr0",
+      "condition": "snr0",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 130학점인데."
+    },
+    {
+      "id": "campus2_0032_clean",
+      "condition": "clean",
+      "cer": 51.7,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "졸업 이수학점이 백삼십 학점인데."
+    },
+    {
+      "id": "campus2_0072_snr5",
+      "condition": "snr5",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데."
+    },
+    {
+      "id": "campus2_0072_snr20",
+      "condition": "snr20",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데."
+    },
+    {
+      "id": "campus2_0072_snr10",
+      "condition": "snr10",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데."
+    },
+    {
+      "id": "campus2_0072_snr0",
+      "condition": "snr0",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데."
+    },
+    {
+      "id": "campus2_0072_clean",
+      "condition": "clean",
+      "cer": 47.4,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데."
+    },
+    {
+      "id": "campus2_0054_snr5",
+      "condition": "snr5",
+      "cer": 38.1,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로자 학생에 지원하고 싶습니다."
+    },
+    {
+      "id": "campus2_0054_snr0",
+      "condition": "snr0",
+      "cer": 38.1,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로자 학생에 지원하고 싶습니다."
+    },
+    {
+      "id": "campus2_0054_snr20",
+      "condition": "snr20",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로 장학생에 지원하고 싶습니다."
+    },
+    {
+      "id": "campus2_0054_snr10",
+      "condition": "snr10",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로장학생에 지원하고 싶습니다."
+    },
+    {
+      "id": "campus2_0054_clean",
+      "condition": "clean",
+      "cer": 33.3,
+      "ref": "근로장학생에 지원하고 싶습니다. 어떻게 하면 되죠?",
+      "hyp": "근로장학생에 지원하고 싶습니다."
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "vllm": "0.14.0",
+    "qwen-asr": "0.0.6",
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.8",
+    "config": {
+      "system_id": "B4",
+      "model": "Qwen/Qwen3-ASR-0.6B",
+      "mode": "streaming",
+      "description": "0.6B streaming: latency lower bound",
+      "backend": "vllm",
+      "gpu_memory_utilization": 0.8,
+      "max_new_tokens": 256,
+      "streaming": {
+        "chunk_sec": 1.0,
+        "unfixed_chunk_num": 2,
+        "unfixed_token_num": 5
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "default",
+    "n_utterances": 50
+  }
+}
