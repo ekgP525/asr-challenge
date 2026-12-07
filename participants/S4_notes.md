@@ -2,7 +2,7 @@
 
 | ID | 구성 | 상태 |
 |---|---|---|
-| S4 | S1 인식기 + `smart_turn_endpointer.SmartTurnEndpointer` (Silero가 쉼을 찾고 Smart Turn v3.2가 종료 여부 판단) | L4 측정 대기. B4 기록에 투영한 추정 22.78로 B4(18.92)보다 나쁨 (아래) |
+| S4 | S1 인식기 + `smart_turn_endpointer.SmartTurnEndpointer` (Silero가 쉼을 찾고 Smart Turn v3.2가 종료 여부 판단) | L4에서 측정하지 않음. B4 기록에 투영한 추정 22.78로 B4(18.92)보다 나쁨 (아래) |
 
 ### S4: 종료 여부를 모델에게 묻는 엔드포인터 (부정적 결과)
 

@@ -78,7 +78,6 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 |---|---|---|
 | S1 | Qwen3-ASR-0.6B 스트리밍(디코드 청크 0.5 s) + `adaptive_silero.AdaptiveSileroEndpointer` | 측정 완료: 잡음 CER 17.20, 제약 통과 (당시 메인 순위 1위, 현재 7위) |
 | S2 | 위와 같은 엔드포인터 + Qwen3-ASR-1.7B | 측정 완료: 18.46, 0 dB 반복 루프 1건 |
-| S2b | S2 + 반복 가드 (인식기·엔드포인터 동일) | L4 측정 대기 (S2 기록에 가드만 적용한 추정 15.30, 0 dB 38.2 → 25.5) |
 | S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4: noisy CER 16.01, p90 최대 0.886 s — 순위 4위 (S5, S5b, S3b 다음) |
 | S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | L4: noisy CER **13.75**(S1b 16.01)이지만 0 dB p90 1.0003 s로 제한을 0.3 ms 초과 → 순위 밖 (5절) |
 | S3b | S3 + 미완결 대기 800 ms (`participants/S3b.json`) | L4: noisy CER **14.41**, p90 최대 0.941 s — 통과, 순위 3위 (S5, S5b 다음; 재생 추정 14.19 / 0.938) |
@@ -90,11 +89,9 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | W4 | W3 + S3와 같은 학습셋(`train_v3.jsonl`)으로 전체 파인튜닝한 Whisper large-v3-turbo (`scripts/whisper_sft.py`, `scripts/colab_whisper_ft.sh`, `notebooks/finetune_whisper_colab.ipynb`). 학습 뒤 CTranslate2로 변환해 비공개 HF 레포에 올린다 | 잡음 평균 CER 14.71로 모든 조건에서 W3보다 낮다(0 dB 27.72 → 24.38). 0 dB p90이 1.0019 s라 제약을 1.9 ms 넘는다. dev(엔드포인터 없는 비교)에서는 차이가 없었다(4.05 → 4.12) |
 | W4b | W4에서 완결 문장 대기 500 → 480 ms, 미완결 문장 대기 600 → 620 ms. W4의 부분결과를 재생한 추정(`endpointer_eval.py --replay runs/W4/latency.jsonl`, `endpointer_whatif.py`; 600 ms 재생은 실측 p90 1.002 s, CER 14.69를 재현): 미완결 대기만 줄이면 560 ms에서 CER 15.38 / p90 0.996 s, 500 ms에서 16.76 / 0.985 s로 지연은 거의 안 줄고 CER만 오른다. 종료 후 최종 디코드(버퍼 전체 재인식)가 p90 0.40 s라서다. 완결 대기를 480 ms로 줄이면 600 ms에서 15.07 / 0.979 s, 620 ms에서 14.35 / 0.979 s, 650 ms에서 14.22 / 0.984 s, 680 ms 이상은 제약 초과(1.006 s) | 실측: 잡음 평균 CER 14.08(W4 14.71), 0 dB p90 1.0044 s로 제약을 4.4 ms 넘는다. 재생 추정(0.979 s)보다 25 ms 길었다. 10 dB·5 dB p90도 W4보다 0.02~0.03 s 늘어, 이 여유 폭에서는 재생 추정으로 대기값을 고를 수 없다 |
 | W6 | W4 가중치로 최종 디코드를 생략하는 청크 방식(`asr_models.FasterWhisper`의 `reuse_partial_ms`). 부분 인식을 0.5 s마다 하고, 엔드포인터가 종료 직전 무음 길이(`trailing_silence`)를 알려 주면 마지막 부분 인식이 그 무음을 64 ms 이상 들은 경우 그 텍스트를 최종 결과로 쓴다. W4의 종료 후 꼬리(최종 디코드 중앙값 0.24 s, p90 0.40 s)를 없애고 그만큼 미완결 문장 대기를 800 ms로 늘린다 | 잡음 평균 CER 12.27, 제약 통과(p90 최대 0.842 s). W4 대비 p90은 조건마다 0.16~0.19 s 줄었고(p50 0.74~0.77 → 0.53~0.56 s), CER은 모든 조건에서 낮다(clean 8.50 → 6.18, 0 dB 24.38 → 21.29). 0 dB 조기 종료는 19.3 → 15.3%. 디코드가 두 배라 RTFx는 7.0 → 4.0 |
-| W6b | W6에서 미완결 문장 대기 700 ms | 측정 대기 |
 | W5 | W4와 같은 가중치를 오프라인(W1 설정)으로 실행. 지연 여유가 있는 쪽(W1 p90 최대 0.91 s) | 잡음 평균 CER 16.72, 제약 통과(p90 최대 0.896 s). 모든 조건에서 W1보다 낮다(0 dB 28.91 → 26.07). 엔드포인터가 같아 조기 종료 비율과 지연은 W1과 같다 |
-| V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | L4 측정 대기 |
+| V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | 잡음 평균 CER 22.97, 지연 초과 (p90 최대 2.65 s). L4에서 실시간을 따라가지 못함(RTFx 1.5) |
 | N1 | Nemotron 3.5 ASR Streaming 0.6B (Transformers, 스트리밍, ko-KR 프롬프트, 560 ms 청크) + S1 엔드포인터 | 잡음 평균 CER 20.25, 제약 통과 (p90 최대 0.93 s). 0 dB CER 35.1로 잡음에 약함 |
-| S4 | S1 인식기 + Smart Turn 엔드포인터(Silero가 쉼을 찾고 Smart Turn v3.2가 종료 여부 판단, `onnxruntime` 필요). 추정 CER은 S1보다 나쁨 ([S4_notes.md](S4_notes.md)) | L4 측정 대기 |
 | S0 | 예시 설정(에너지 엔드포인터 템플릿) | 결과 아님 |
 
 ### Qwen3-ASR이 아닌 인식기 (W1, W2, V1, N1)

@@ -132,19 +132,16 @@ Track B는 `evaluation/stream_sim.py`의 `OfflineSystem` / `StreamingSystem` 인
 |---|---|---|---|
 | S1 | Qwen3-ASR-0.6B 스트리밍, 디코드 청크 0.5 s | `participants/adaptive_silero.py`: 시작 0.5(기본과 동일), 종료 0.8/0.65, 부분결과가 종결 어미로 끝나면 500 ms, 아니면 700 ms | 측정 완료 |
 | S2 | Qwen3-ASR-1.7B, 나머지 동일 | 동일 | 측정 완료 (비교용) |
-| S2b | S2 + 반복 가드 | 동일 | 측정 대기 (S2 기록에 가드만 적용한 추정: 잡음 CER 15.30) |
-| S1b | S1 + 미완결 대기 900 ms + 반복 가드 | 동일 | 측정 대기 (S1 부분결과 재생 추정: 잡음 CER 15.95, 0 dB p90 0.94 s) |
+| S1b | S1 + 미완결 대기 900 ms + 반복 가드 | 동일 | 잡음 평균 CER 16.01, 제약 통과(0 dB p90 0.886 s) |
 | W1 | Whisper large-v3-turbo (오프라인, `participants/asr_models.py`) | S1 종료 임계값, 무음 500 ms | 잡음 평균 CER 18.22, 제약 통과 |
 | W2 | Whisper large-v3-turbo (청크: 버퍼를 1 s마다 다시 인식) | S1과 동일 | 잡음 평균 CER 14.97, 지연 초과(0 dB p90 1.03 s) |
 | W3 | W2와 동일 | W2에서 미완결 문장 대기 700 → 600 ms | 잡음 평균 CER 16.37, 제약 통과(0 dB p90 0.997 s) |
 | W4 | W3 + Whisper large-v3-turbo 전체 파인튜닝 (S3와 같은 학습셋, `scripts/colab_whisper_ft.sh`) | W3과 동일 | 잡음 평균 CER 14.71(W3보다 1.66 낮음), 지연 초과(0 dB p90 1.002 s) |
 | W4b | W4와 동일 | W4에서 완결 대기 500 → 480 ms, 미완결 대기 600 → 620 ms | 잡음 평균 CER 14.08, 지연 초과(0 dB p90 1.004 s; 재생 추정은 14.35 / 0.98 s) |
 | W6 | W4 가중치, 부분 인식 0.5 s마다, 마지막 부분 인식이 종료 무음을 들었으면 최종 디코드 생략 | 완결 대기 500 ms, 미완결 대기 800 ms | 잡음 평균 CER 12.27, 제약 통과(0 dB p90 0.842 s) |
-| W6b | W6과 동일 | 미완결 대기 700 ms | 측정 대기 |
 | W5 | W4와 같은 파인튜닝 가중치 (오프라인) | W1과 동일 | 잡음 평균 CER 16.72(W1보다 1.50 낮음), 제약 통과(0 dB p90 0.896 s) |
-| V1 / N1 | Voxtral Mini 4B Realtime / Nemotron 3.5 ASR Streaming 0.6B (스트리밍, `participants/asr_models.py`) | S1과 동일 | 측정 대기 |
-| S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 학습 대기 |
-| S4 | S1과 동일 | Smart Turn v3.2가 쉼 구간에서 종료 여부 판단 (`participants/smart_turn_endpointer.py`) | 측정 대기 |
+| V1 / N1 | Voxtral Mini 4B Realtime / Nemotron 3.5 ASR Streaming 0.6B (스트리밍, `participants/asr_models.py`) | S1과 동일 | V1: 잡음 평균 CER 22.97, 지연 초과(0 dB p90 2.65 s). N1: 20.25, 제약 통과(0 dB p90 0.926 s) |
+| S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 잡음 평균 CER 13.75, 지연 초과(0 dB p90 1.0003 s). 이후 시도(S3b, S5, S5b)는 `participants/README.md` |
 
 엔드포인터 설계는 GPU 없이 `evaluation/endpointer_eval.py`(엔드포인터만 실행)와 `evaluation/endpointer_whatif.py`(기록된 실행에 투영)로 골랐다.
 S1 자신의 부분결과를 재생하면 실제 S1의 종료 시각을 2,120개 중 2,086개에서 20 ms 이내로 재현한다. 과정은 `participants/S1_design.md`.
