@@ -153,6 +153,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
     <li><a href="#baseline">베이스라인</a></li>
     <li><a href="#participant">참가 시스템</a></li>
     <li><a href="#leaderboard">리더보드</a></li>
+    <li><a href="#campus-leaderboard">캠퍼스 리더보드</a></li>
     <li><a href="#examples">사례</a></li>
     <li><a href="#resources">코드와 자료</a></li>
   </ol>
@@ -430,6 +431,31 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 
 </section>
 
+<!-- 캠퍼스 리더보드 -->
+<section id="campus-leaderboard">
+  <div class="col">
+    <h2>캠퍼스 시나리오 리더보드</h2>
+    <p>본 순위와 별도로, 학사 질문 100문장을 TTS로 합성해 같은 잡음 5조건으로 만든 캠퍼스 시나리오 세트(500개 파일, 말 끝 뒤 여백 2.5초)로 측정한 결과입니다. 이 세트로 실제 측정한 시스템만 올렸고, 측정 환경은 같습니다(같은 시뮬레이터, NVIDIA L4). 공식 순위가 아니며 순위 규칙도 다릅니다. 여기서는 잡음 평균 CER만으로 순서를 매기고, 지연 제약(잡음 4개 조건 모두 p90 1.0초 이하) 통과 여부는 열로 따로 표시합니다. 본 순위의 규칙을 그대로 적용하면 통과하는 시스템은 W5 하나입니다.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>순위</th><th>시스템</th><th>엔드포인터</th>
+          <th class="r">CER<br>잡음 평균 ↓</th>
+          <th class="r">CER<br>Clean</th>
+          <th class="r">CER<br>20 dB</th><th class="r">CER<br>10 dB</th><th class="r">CER<br>5 dB</th><th class="r">CER<br>0 dB</th>
+          <th class="r">p90 지연<br>Clean → 0 dB</th>
+          <th>지연 제약</th>
+          <th class="r">본 평가셋<br>CER / 순위</th>
+        </tr>
+      </thead>
+      <tbody id="campus-rows"></tbody>
+    </table>
+  </div>
+  <p class="small muted">문장이 조건당 100개라 한두 발화 차이로 CER이 0.2 pt 안팎 움직입니다. '본 평가셋' 열은 같은 시스템의 위 리더보드 수치입니다.</p>
+</section>
+
 <!-- 사례 -->
 <section id="examples">
   <div class="col">
@@ -566,6 +592,17 @@ const RESULTS = [
   { id:"W6", name:"campusvoice-rt-w4-turbo 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:3.98, cond:{"clean": {"cer": 6.18, "p50": 0.5298, "p90": 0.7153, "start_err": -0.018, "endpoint": 0.484, "missed": 0.0, "early_cut": 6.13, "revision": 25.77, "first_partial": 0.5086, "premature_partial": 4.72}, "snr20": {"cer": 6.54, "p50": 0.5472, "p90": 0.7331, "start_err": -0.018, "endpoint": 0.504, "missed": 0.0, "early_cut": 5.9, "revision": 25.34, "first_partial": 0.5086, "premature_partial": 5.66}, "snr10": {"cer": 8.94, "p50": 0.556, "p90": 0.7702, "start_err": -0.01, "endpoint": 0.512, "missed": 0.0, "early_cut": 7.08, "revision": 27.12, "first_partial": 0.5086, "premature_partial": 8.25}, "snr5": {"cer": 12.31, "p50": 0.5509, "p90": 0.8127, "start_err": -0.002, "endpoint": 0.504, "missed": 0.0, "early_cut": 9.2, "revision": 31.5, "first_partial": 0.5087, "premature_partial": 8.96}, "snr0": {"cer": 21.29, "p50": 0.5446, "p90": 0.8421, "start_err": 0.01, "endpoint": 0.488, "missed": 0.0, "early_cut": 15.33, "revision": 42.23, "first_partial": 0.608, "premature_partial": 8.49}} }
 ];
 
+const CAMPUS = [
+  { id:"N1", name:"nemotron-3.5-asr-streaming-0.6b 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:11.38, cond:{"clean": {"cer": 10.1, "p50": 0.7426, "p90": 0.9233, "start_err": -0.01, "endpoint": 0.624, "missed": 0.0, "early_cut": 10.0, "revision": 0.0, "first_partial": 0.9092, "premature_partial": 0.0}, "snr20": {"cer": 9.5, "p50": 0.7698, "p90": 0.9352, "start_err": -0.01, "endpoint": 0.638, "missed": 0.0, "early_cut": 8.0, "revision": 0.0, "first_partial": 0.9093, "premature_partial": 0.0}, "snr10": {"cer": 11.2, "p50": 0.7922, "p90": 0.9564, "start_err": -0.01, "endpoint": 0.672, "missed": 0.0, "early_cut": 7.0, "revision": 0.0, "first_partial": 0.9092, "premature_partial": 0.0}, "snr5": {"cer": 15.38, "p50": 0.7913, "p90": 0.9674, "start_err": -0.01, "endpoint": 0.692, "missed": 0.0, "early_cut": 8.0, "revision": 0.0, "first_partial": 0.9097, "premature_partial": 0.0}, "snr0": {"cer": 29.87, "p50": 0.8382, "p90": 1.0086, "start_err": 0.022, "endpoint": 0.712, "missed": 0.0, "early_cut": 13.0, "revision": 0.0, "first_partial": 1.4085, "premature_partial": 0.0}} },
+  { id:"S1b", name:"Qwen3-ASR-0.6B 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:10.22, cond:{"clean": {"cer": 3.46, "p50": 0.684, "p90": 1.0829, "start_err": -0.01, "endpoint": 0.586, "missed": 0.0, "early_cut": 2.0, "revision": 20.2, "first_partial": 0.4088, "premature_partial": 0.0}, "snr20": {"cer": 3.4, "p50": 0.7213, "p90": 1.0991, "start_err": -0.01, "endpoint": 0.618, "missed": 0.0, "early_cut": 2.0, "revision": 21.98, "first_partial": 0.4087, "premature_partial": 1.0}, "snr10": {"cer": 4.78, "p50": 0.736, "p90": 1.1629, "start_err": -0.01, "endpoint": 0.644, "missed": 0.0, "early_cut": 3.0, "revision": 25.04, "first_partial": 0.4088, "premature_partial": 3.0}, "snr5": {"cer": 10.49, "p50": 0.7373, "p90": 1.1681, "start_err": -0.01, "endpoint": 0.652, "missed": 0.0, "early_cut": 6.0, "revision": 30.16, "first_partial": 0.4088, "premature_partial": 5.0}, "snr0": {"cer": 17.3, "p50": 0.74, "p90": 1.1956, "start_err": 0.022, "endpoint": 0.658, "missed": 0.0, "early_cut": 8.0, "revision": 39.5, "first_partial": 0.4088, "premature_partial": 6.0}} },
+  { id:"S3b", name:"campusvoice-rt-s3-0.6b 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:10.88, cond:{"clean": {"cer": 5.55, "p50": 0.6882, "p90": 0.9702, "start_err": -0.01, "endpoint": 0.608, "missed": 0.0, "early_cut": 6.0, "revision": 7.24, "first_partial": 0.9102, "premature_partial": 0.0}, "snr20": {"cer": 5.11, "p50": 0.7449, "p90": 0.9803, "start_err": -0.01, "endpoint": 0.632, "missed": 0.0, "early_cut": 5.0, "revision": 8.27, "first_partial": 0.9102, "premature_partial": 0.0}, "snr10": {"cer": 6.81, "p50": 0.7507, "p90": 1.0316, "start_err": -0.01, "endpoint": 0.656, "missed": 0.0, "early_cut": 6.0, "revision": 9.98, "first_partial": 0.9102, "premature_partial": 0.0}, "snr5": {"cer": 11.7, "p50": 0.7852, "p90": 1.0337, "start_err": -0.01, "endpoint": 0.664, "missed": 0.0, "early_cut": 9.0, "revision": 13.41, "first_partial": 0.9104, "premature_partial": 0.0}, "snr0": {"cer": 14.77, "p50": 0.808, "p90": 1.0657, "start_err": 0.022, "endpoint": 0.704, "missed": 0.0, "early_cut": 10.0, "revision": 20.04, "first_partial": 0.9106, "premature_partial": 0.0}} },
+  { id:"S5", name:"campusvoice-rt-s3-0.6b-v4 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:10.78, cond:{"clean": {"cer": 4.78, "p50": 0.6919, "p90": 0.9666, "start_err": -0.01, "endpoint": 0.602, "missed": 0.0, "early_cut": 6.0, "revision": 4.86, "first_partial": 0.9103, "premature_partial": 0.0}, "snr20": {"cer": 4.34, "p50": 0.7434, "p90": 0.9835, "start_err": -0.01, "endpoint": 0.632, "missed": 0.0, "early_cut": 5.0, "revision": 6.33, "first_partial": 0.9103, "premature_partial": 0.0}, "snr10": {"cer": 5.88, "p50": 0.751, "p90": 1.0362, "start_err": -0.01, "endpoint": 0.652, "missed": 0.0, "early_cut": 6.0, "revision": 6.81, "first_partial": 0.9103, "premature_partial": 0.0}, "snr5": {"cer": 10.27, "p50": 0.7688, "p90": 1.039, "start_err": -0.01, "endpoint": 0.664, "missed": 0.0, "early_cut": 9.0, "revision": 10.33, "first_partial": 0.9103, "premature_partial": 0.0}, "snr0": {"cer": 13.12, "p50": 0.7882, "p90": 1.0676, "start_err": 0.022, "endpoint": 0.686, "missed": 0.0, "early_cut": 9.0, "revision": 14.37, "first_partial": 0.9104, "premature_partial": 0.0}} },
+  { id:"S5b", name:"campusvoice-rt-s3-0.6b-v4 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:11.07, cond:{"clean": {"cer": 4.78, "p50": 0.6567, "p90": 0.8464, "start_err": -0.01, "endpoint": 0.57, "missed": 0.0, "early_cut": 6.0, "revision": 4.86, "first_partial": 0.9101, "premature_partial": 0.0}, "snr20": {"cer": 4.34, "p50": 0.6811, "p90": 0.8732, "start_err": -0.01, "endpoint": 0.6, "missed": 0.0, "early_cut": 5.0, "revision": 6.33, "first_partial": 0.9101, "premature_partial": 0.0}, "snr10": {"cer": 5.88, "p50": 0.701, "p90": 0.8926, "start_err": -0.01, "endpoint": 0.616, "missed": 0.0, "early_cut": 6.0, "revision": 6.81, "first_partial": 0.9101, "premature_partial": 0.0}, "snr5": {"cer": 10.21, "p50": 0.7159, "p90": 0.9377, "start_err": -0.01, "endpoint": 0.624, "missed": 0.0, "early_cut": 9.0, "revision": 10.51, "first_partial": 0.9101, "premature_partial": 0.0}, "snr0": {"cer": 13.18, "p50": 0.7356, "p90": 1.0085, "start_err": 0.022, "endpoint": 0.648, "missed": 0.0, "early_cut": 9.0, "revision": 14.37, "first_partial": 0.9103, "premature_partial": 0.0}} },
+  { id:"W3", name:"faster-whisper-large-v3-turbo-ct2 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:7.88, cond:{"clean": {"cer": 8.13, "p50": 0.799, "p90": 0.9101, "start_err": -0.01, "endpoint": 0.586, "missed": 0.0, "early_cut": 12.0, "revision": 34.0, "first_partial": 0.9083, "premature_partial": 0.0}, "snr20": {"cer": 7.19, "p50": 0.8177, "p90": 0.9751, "start_err": -0.01, "endpoint": 0.612, "missed": 0.0, "early_cut": 12.0, "revision": 34.11, "first_partial": 0.9083, "premature_partial": 0.0}, "snr10": {"cer": 8.18, "p50": 0.8293, "p90": 1.0113, "start_err": -0.01, "endpoint": 0.616, "missed": 0.0, "early_cut": 14.0, "revision": 39.92, "first_partial": 0.9084, "premature_partial": 1.0}, "snr5": {"cer": 12.14, "p50": 0.8369, "p90": 1.0448, "start_err": -0.01, "endpoint": 0.618, "missed": 0.0, "early_cut": 16.0, "revision": 45.49, "first_partial": 0.9084, "premature_partial": 4.0}, "snr0": {"cer": 18.4, "p50": 0.84, "p90": 1.0717, "start_err": 0.022, "endpoint": 0.64, "missed": 0.0, "early_cut": 17.0, "revision": 60.08, "first_partial": 0.9084, "premature_partial": 3.0}} },
+  { id:"W4", name:"campusvoice-rt-w4-turbo 스트리밍", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:8.06, cond:{"clean": {"cer": 8.68, "p50": 0.8057, "p90": 0.9067, "start_err": -0.01, "endpoint": 0.608, "missed": 0.0, "early_cut": 12.0, "revision": 21.89, "first_partial": 0.9084, "premature_partial": 0.0}, "snr20": {"cer": 7.96, "p50": 0.8163, "p90": 0.9409, "start_err": -0.01, "endpoint": 0.616, "missed": 0.0, "early_cut": 12.0, "revision": 30.22, "first_partial": 0.9084, "premature_partial": 0.0}, "snr10": {"cer": 8.84, "p50": 0.8402, "p90": 1.0279, "start_err": -0.01, "endpoint": 0.632, "missed": 0.0, "early_cut": 14.0, "revision": 26.32, "first_partial": 0.9084, "premature_partial": 1.0}, "snr5": {"cer": 11.75, "p50": 0.85, "p90": 1.0634, "start_err": -0.01, "endpoint": 0.644, "missed": 0.0, "early_cut": 15.0, "revision": 31.44, "first_partial": 0.9084, "premature_partial": 3.0}, "snr0": {"cer": 18.34, "p50": 0.8632, "p90": 1.0732, "start_err": 0.022, "endpoint": 0.652, "missed": 0.0, "early_cut": 17.0, "revision": 38.22, "first_partial": 0.9085, "premature_partial": 3.0}} },
+  { id:"W5", name:"campusvoice-rt-w4-turbo 오프라인", ep:"custom:participants.adaptive_silero.AdaptiveSileroEndpointer", rtfx:38.67, cond:{"clean": {"cer": 11.42, "p50": 0.747, "p90": 0.8058, "start_err": -0.01, "endpoint": 0.556, "missed": 0.0, "early_cut": 18.0, "revision": null, "first_partial": null, "premature_partial": null}, "snr20": {"cer": 10.27, "p50": 0.7656, "p90": 0.8268, "start_err": -0.01, "endpoint": 0.574, "missed": 0.0, "early_cut": 17.0, "revision": null, "first_partial": null, "premature_partial": null}, "snr10": {"cer": 11.2, "p50": 0.7801, "p90": 0.8659, "start_err": -0.01, "endpoint": 0.592, "missed": 0.0, "early_cut": 18.0, "revision": null, "first_partial": null, "premature_partial": null}, "snr5": {"cer": 13.78, "p50": 0.7901, "p90": 0.8948, "start_err": -0.01, "endpoint": 0.6, "missed": 0.0, "early_cut": 18.0, "revision": null, "first_partial": null, "premature_partial": null}, "snr0": {"cer": 20.87, "p50": 0.7948, "p90": 0.9503, "start_err": 0.022, "endpoint": 0.602, "missed": 0.0, "early_cut": 22.0, "revision": null, "first_partial": null, "premature_partial": null}} }
+];
+
 const EXAMPLES = [
   {"condition": "SNR 0 dB", "ref": "일각에서는 카드사가 현금서비스 카드론 등의 금리를 높이는 방법으로 줄어든 수수료수입을 벌충할 수 있다는 우려도 나온다", "hyp": "네.", "system": "B1", "note": "발화 CER 100.0%, 조건 종료 검출 오차 중앙값 0.56s"},
   {"condition": "SNR 0 dB", "ref": "일각에서는 카드사가 현금서비스 카드론 등의 금리를 높이는 방법으로 줄어든 수수료수입을 벌충할 수 있다는 우려도 나온다", "hyp": "네.", "system": "B2", "note": "발화 CER 100.0%, 조건 종료 검출 오차 중앙값 0.56s"},
@@ -639,6 +676,25 @@ $('#lb-rows').innerHTML =
   ranked.map((r,i) => row(r, i+1)).join('') +
   over.map(r => row(r, '<span class="tag amber">지연 초과</span>', 'out')).join('') +
   waiting.map(r => row(r, '<span class="tag">측정 전</span>', 'out')).join('');
+
+/* campus scenario board: ranked by noisy CER only, latency shown as a column */
+CAMPUS.forEach(r => {
+  r.cerNoisy = mean(NOISY.map(k => r.cond[k].cer));
+  r.p90Noisy = mean(NOISY.map(k => r.cond[k].p90));
+  r.nOver = NOISY.filter(k => r.cond[k].p90 > CONFIG.latencyLimit).length;
+});
+$('#campus-rows').innerHTML = [...CAMPUS].sort((a,b) => a.cerNoisy - b.cerNoisy || a.p90Noisy - b.p90Noisy).map((r, i) => {
+  const m = RESULTS.find(x => x.id === r.id && x.measured), mr = m ? ranked.indexOf(m) + 1 : 0;
+  return `<tr>
+  <td class="rank num">${i+1}</td>
+  <td style="white-space:nowrap"><b>${r.id}</b> ${esc(r.name)}</td>
+  <td class="small">${esc(r.ep === 'default' || !r.ep ? '기본' : r.ep.replace(/^custom:.*\./, '').replace(/Endpointer$/, ''))}</td>
+  <td class="r num"><b>${val(r.cerNoisy)}</b></td>
+  ${ALL.map(k => `<td class="r num">${val(r.cond[k].cer)}</td>`).join('')}
+  <td class="r num" style="white-space:nowrap">${val(r.cond.clean.p90,2)} → ${val(r.cond.snr0.p90,2)}</td>
+  <td style="white-space:nowrap">${r.nOver ? `<span class="tag amber">초과 (${r.nOver}개 조건)</span>` : '통과'}</td>
+  <td class="r num" style="white-space:nowrap">${m ? val(m.cerNoisy) + ' / ' + (mr ? mr + '위' : '지연 초과') : DASH}</td></tr>`;
+}).join('');
 
 /* attempts: numbers come from RESULTS so the table follows the leaderboard */
 $('#attempt-rows').innerHTML = ATTEMPTS.map((a, i) => {
