@@ -1,0 +1,303 @@
+{
+  "system_id": "H2",
+  "model": "FunAudioLLM/SenseVoiceSmall",
+  "mode": "streaming",
+  "endpointer": "custom:participants.hellcat_endpointer.HellcatEndpointer",
+  "hardware": "NVIDIA GeForce RTX 5090 (participant run; organizer L4 re-measurement requested)",
+  "rtfx": 13.63,
+  "cond": {
+    "clean": {
+      "cer": 5.2,
+      "p50": 0.7309,
+      "p90": 0.8006,
+      "endpoint": 0.676,
+      "early_cut": 2.59,
+      "revision": 43.9,
+      "first_partial": 0.549,
+      "premature_partial": 3.07,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 13.25,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 5.86,
+      "p50": 0.6947,
+      "p90": 0.7901,
+      "endpoint": 0.632,
+      "early_cut": 3.3,
+      "revision": 43.24,
+      "first_partial": 0.5486,
+      "premature_partial": 3.54,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 13.39,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 8.33,
+      "p50": 0.5672,
+      "p90": 0.7327,
+      "endpoint": 0.51,
+      "early_cut": 4.95,
+      "revision": 48.81,
+      "first_partial": 0.5493,
+      "premature_partial": 6.84,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 13.69,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 11.67,
+      "p50": 0.5075,
+      "p90": 0.7532,
+      "endpoint": 0.454,
+      "early_cut": 7.31,
+      "revision": 55.04,
+      "first_partial": 0.5509,
+      "premature_partial": 6.84,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 13.83,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 18.54,
+      "p50": 0.4841,
+      "p90": 0.8475,
+      "endpoint": 0.424,
+      "early_cut": 10.85,
+      "revision": 61.0,
+      "first_partial": 0.6492,
+      "premature_partial": 6.84,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 14.02,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 11.1,
+    "p90": 0.7809,
+    "p90_max": 0.8475
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 8.5,
+      "snr20": 9.19,
+      "snr10": 12.85,
+      "snr5": 16.48,
+      "snr0": 19.91
+    },
+    "zeroth": {
+      "clean": 2.52,
+      "snr20": 3.15,
+      "snr10": 4.67,
+      "snr5": 7.77,
+      "snr0": 17.43
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0008_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "성과상여금 부당수령자의 수령액을 환수 조치하고 다음해 성과상여금을 지급하지 않는 한편 징계 조치하기로 했다",
+      "hyp": "이제아"
+    },
+    {
+      "id": "fleurs_0145_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "하세요"
+    },
+    {
+      "id": "fleurs_0145_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "하세요"
+    },
+    {
+      "id": "fleurs_0145_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "하세요"
+    },
+    {
+      "id": "fleurs_0068_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "사람들은 고대부터 금, 은, 구리와 같은 기본적인 화학 원소를 알고 있었는데, 이것들은 모두 자연에서 천연 그대로의 형태로 발견이 가능하고 원시적인 도구로 채굴하는 것이 비교적 간단하기 때문이다",
+      "hyp": ""
+    },
+    {
+      "id": "fleurs_0068_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "사람들은 고대부터 금, 은, 구리와 같은 기본적인 화학 원소를 알고 있었는데, 이것들은 모두 자연에서 천연 그대로의 형태로 발견이 가능하고 원시적인 도구로 채굴하는 것이 비교적 간단하기 때문이다",
+      "hyp": "한"
+    },
+    {
+      "id": "fleurs_0052_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "안하세요"
+    },
+    {
+      "id": "fleurs_0052_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "예"
+    },
+    {
+      "id": "fleurs_0052_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "안하세요"
+    },
+    {
+      "id": "zeroth_0001_snr20",
+      "condition": "snr20",
+      "cer": 98.0,
+      "ref": "현재 백화점과 영화관 등은 오픈해 영업하고 있고 테마파크 및 아파트 등의 공사는 이천 십 팔 년 완공을 목표로 진행돼 왔다",
+      "hyp": "드라이버요"
+    },
+    {
+      "id": "zeroth_0082_snr0",
+      "condition": "snr0",
+      "cer": 96.8,
+      "ref": "소망교회 관계자는 교회 세습을 막기 위해 김 담임목사가 부임했는데 이를 반대하고 교회를 어렵게 하는 사람들로 인해 송사가 끊이지 않고 있다고 말했다",
+      "hyp": "고맙하세요"
+    },
+    {
+      "id": "zeroth_0136_snr0",
+      "condition": "snr0",
+      "cer": 85.1,
+      "ref": "교육부가 여태껏 편입을 방치한 만큼 서울 주요 대학을 중심으로 특별감사에 나서야 한다는 지적에 힘이 실리고 있다",
+      "hyp": "교육프가 역 대껏 편의도 방지하는요"
+    },
+    {
+      "id": "zeroth_0080_snr0",
+      "condition": "snr0",
+      "cer": 81.0,
+      "ref": "이 말이 사실이라면 국정원이 아이디를 만들고 민간인이 이를 활용해 좌파를 공격하도록 했다는 뜻이다",
+      "hyp": "이말은 사실식을 하면 걱정 안 안 남 오월에는 좌파를 계산지 못"
+    },
+    {
+      "id": "zeroth_0129_snr5",
+      "condition": "snr5",
+      "cer": 79.4,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 해공당 성공일대의 노동마카제닉 주인 인간했다"
+    },
+    {
+      "id": "zeroth_0129_snr0",
+      "condition": "snr0",
+      "cer": 79.4,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 해공당 성공일대 노동마카존이 부인이되지 인간도"
+    },
+    {
+      "id": "zeroth_0140_snr0",
+      "condition": "snr0",
+      "cer": 78.8,
+      "ref": "실제로 우두머리 수컷은 화가 나거나 흥분하면 코가 부풀어 오르면서 빨개집니다",
+      "hyp": "실제로제로 오두마를 파 나거나 나면박"
+    },
+    {
+      "id": "fleurs_0148_clean",
+      "condition": "clean",
+      "cer": 74.7,
+      "ref": "바르셀로나의 공용어는 카탈루냐어와 스페인어다. 절반 정도는 카탈로니아어를 사용하는 것을 선호하고, 대다수가 그 언어를 이해하고 있으며, 또한 거의 모든 사람들이 스페인어를 안다.",
+      "hyp": "바르셀루나의 공용어는 카탈루냐와 스페인어다"
+    },
+    {
+      "id": "fleurs_0148_snr20",
+      "condition": "snr20",
+      "cer": 73.3,
+      "ref": "바르셀로나의 공용어는 카탈루냐어와 스페인어다. 절반 정도는 카탈로니아어를 사용하는 것을 선호하고, 대다수가 그 언어를 이해하고 있으며, 또한 거의 모든 사람들이 스페인어를 안다.",
+      "hyp": "바르셀로나의 공용어는 카탈루냐와 스페인어다"
+    },
+    {
+      "id": "zeroth_0129_snr10",
+      "condition": "snr10",
+      "cer": 73.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 하등강 성공일대의 노동아카데미 주 인간관계했다"
+    },
+    {
+      "id": "fleurs_0135_clean",
+      "condition": "clean",
+      "cer": 72.3,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이곳 살아남은 사람이 많이 있습니다"
+    }
+  ],
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": null,
+    "ctranslate2": null,
+    "mistral-common": null,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "H2",
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "mode": "streaming",
+      "description": "Hellcat. SenseVoiceSmall (non-autoregressive CTC, no fine-tuning) re-transcribing the whole buffer at every 0.5 s chunk end (one pass, shared by endpointer and recognizer); Hellcat endpointer: S1/W6 VAD rule with the sentence-final wait moved between 400 ms (estimated SNR <= 5 dB) and 700 ms (>= 25 dB) by an SNR estimate from pre-speech noise power, incomplete-sentence wait 2.5 s",
+      "asr": {
+        "module": "participants.hellcat_sensevoice",
+        "class": "SenseVoiceStream",
+        "params": {
+          "decode_every_sec": 0.5,
+          "language": "ko"
+        }
+      },
+      "postprocess": {
+        "collapse_repeats": true
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.hellcat_endpointer",
+        "class": "HellcatEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms_lo": 400,
+          "min_silence_ms_hi": 700,
+          "snr_lo": 5.0,
+          "snr_hi": 25.0,
+          "min_silence_incomplete_ms": 2500,
+          "ctc_complete_sec": null
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.hellcat_endpointer.HellcatEndpointer",
+    "n_utterances": 2120
+  }
+}
