@@ -2,7 +2,7 @@
   "system_id": "W7b",
   "model": "ekgP115/campusvoice-rt-w4-turbo",
   "mode": "streaming",
-  "description": "W7 with stricter end / looser hold thresholds: p>=0.98 ends after 300 ms, p<=0.3 holds. Replay estimate: noisy CER 9.09, p90 max 0.931 s",
+  "description": "W4 recognizer (fine-tuned Whisper large-v3-turbo, chunked, final pass kept) + learned end-of-turn endpointer (participants/eot_endpointer.py, classifier eot_v1: Whisper-tiny encoder fine-tuned on Zeroth/FLEURS train + training noise). After 250 ms of silence the classifier scores the last 3 s of audio and is asked again every 192 ms: p>=0.98 ends after 300 ms, p<=0.3 holds up to 2.5 s, otherwise the S1 text rule (500/800 ms). Replay estimate on W4's partials: noisy CER 9.09, p90 max 0.931 s",
   "asr": {
     "module": "participants.asr_models",
     "class": "FasterWhisper",
