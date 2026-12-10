@@ -3,6 +3,188 @@
   "main": [
     {
       "rank": 1,
+      "system_id": "W7b",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+      "noisy_cer": 9.03,
+      "noisy_p90": 0.8771,
+      "noisy_p90_max": 0.9707,
+      "clean_cer": 4.52,
+      "cond": {
+        "clean": {
+          "cer": 4.52,
+          "p50": 0.5819,
+          "p90": 0.7558,
+          "endpoint": 0.304,
+          "early_cut": 4.25,
+          "revision": 25.51,
+          "first_partial": 1.0089,
+          "premature_partial": 0.47,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 6.51,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 5.36,
+          "p50": 0.6023,
+          "p90": 0.7802,
+          "endpoint": 0.324,
+          "early_cut": 4.48,
+          "revision": 25.6,
+          "first_partial": 1.0089,
+          "premature_partial": 1.89,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 6.52,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 6.76,
+          "p50": 0.6265,
+          "p90": 0.8515,
+          "endpoint": 0.342,
+          "early_cut": 5.9,
+          "revision": 27.59,
+          "first_partial": 1.009,
+          "premature_partial": 4.48,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 6.43,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 8.6,
+          "p50": 0.6287,
+          "p90": 0.9061,
+          "endpoint": 0.34,
+          "early_cut": 6.13,
+          "revision": 33.58,
+          "first_partial": 1.009,
+          "premature_partial": 4.95,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 6.39,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 15.39,
+          "p50": 0.6442,
+          "p90": 0.9707,
+          "endpoint": 0.35,
+          "early_cut": 8.73,
+          "revision": 45.81,
+          "first_partial": 1.1083,
+          "premature_partial": 4.72,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 6.35,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 6.44,
+      "meets_latency_constraint": true,
+      "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": 2,
+      "system_id": "W8",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+      "noisy_cer": 9.17,
+      "noisy_p90": 0.7531,
+      "noisy_p90_max": 0.8323,
+      "clean_cer": 4.66,
+      "cond": {
+        "clean": {
+          "cer": 4.66,
+          "p50": 0.5138,
+          "p90": 0.6289,
+          "endpoint": 0.304,
+          "early_cut": 4.48,
+          "revision": 25.93,
+          "first_partial": 0.5093,
+          "premature_partial": 4.72,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 3.73,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 5.49,
+          "p50": 0.5405,
+          "p90": 0.6691,
+          "endpoint": 0.322,
+          "early_cut": 4.72,
+          "revision": 25.49,
+          "first_partial": 0.5094,
+          "premature_partial": 5.9,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 3.74,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 6.76,
+          "p50": 0.5539,
+          "p90": 0.7203,
+          "endpoint": 0.342,
+          "early_cut": 5.9,
+          "revision": 27.77,
+          "first_partial": 0.5093,
+          "premature_partial": 8.49,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 3.7,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 8.77,
+          "p50": 0.5629,
+          "p90": 0.7909,
+          "endpoint": 0.338,
+          "early_cut": 6.6,
+          "revision": 32.42,
+          "first_partial": 0.5094,
+          "premature_partial": 9.2,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 3.69,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 15.66,
+          "p50": 0.5502,
+          "p90": 0.8323,
+          "endpoint": 0.344,
+          "early_cut": 8.73,
+          "revision": 43.47,
+          "first_partial": 0.6087,
+          "premature_partial": 8.73,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 3.7,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 3.71,
+      "meets_latency_constraint": true,
+      "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": 3,
       "system_id": "W6",
       "model": "ekgP115/campusvoice-rt-w4-turbo",
       "mode": "streaming",
@@ -93,7 +275,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 2,
+      "rank": 4,
       "system_id": "S5",
       "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
       "mode": "streaming",
@@ -184,7 +366,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 3,
+      "rank": 5,
       "system_id": "S5b",
       "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
       "mode": "streaming",
@@ -275,7 +457,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 4,
+      "rank": 6,
       "system_id": "S3b",
       "model": "ekgP115/campusvoice-rt-s3-0.6b",
       "mode": "streaming",
@@ -366,7 +548,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 5,
+      "rank": 7,
       "system_id": "S1b",
       "model": "Qwen/Qwen3-ASR-0.6B",
       "mode": "streaming",
@@ -457,7 +639,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 6,
+      "rank": 8,
       "system_id": "W3",
       "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
       "mode": "streaming",
@@ -548,7 +730,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 7,
+      "rank": 9,
       "system_id": "W5",
       "model": "ekgP115/campusvoice-rt-w4-turbo",
       "mode": "offline",
@@ -639,7 +821,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 8,
+      "rank": 10,
       "system_id": "S1",
       "model": "Qwen/Qwen3-ASR-0.6B",
       "mode": "streaming",
@@ -730,7 +912,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 9,
+      "rank": 11,
       "system_id": "W1",
       "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
       "mode": "offline",
@@ -821,7 +1003,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 10,
+      "rank": 12,
       "system_id": "S2",
       "model": "Qwen/Qwen3-ASR-1.7B",
       "mode": "streaming",
@@ -912,7 +1094,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 11,
+      "rank": 13,
       "system_id": "N1",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "streaming",
@@ -1003,7 +1185,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 12,
+      "rank": 14,
       "system_id": "N0",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "offline",

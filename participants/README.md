@@ -76,19 +76,21 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 
 | ID | 구성 | 상태 |
 |---|---|---|
-| S1 | Qwen3-ASR-0.6B 스트리밍(디코드 청크 0.5 s) + `adaptive_silero.AdaptiveSileroEndpointer` | 측정 완료: 잡음 CER 17.20, 제약 통과 (당시 메인 순위 1위, 현재 8위) |
+| S1 | Qwen3-ASR-0.6B 스트리밍(디코드 청크 0.5 s) + `adaptive_silero.AdaptiveSileroEndpointer` | 측정 완료: 잡음 CER 17.20, 제약 통과 (당시 메인 순위 1위) |
 | S2 | 위와 같은 엔드포인터 + Qwen3-ASR-1.7B | 측정 완료: 18.46, 0 dB 반복 루프 1건 |
-| S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4: noisy CER 16.01, p90 최대 0.886 s — 순위 5위 (W6, S5, S5b, S3b 다음) |
+| S1b | S1 + 미완결 대기 900 ms + 반복 가드(`postprocess.collapse_repeats`) | L4: noisy CER 16.01, p90 최대 0.886 s — 통과 |
 | S3 | S1b + Zeroth/FLEURS train + 학습용 잡음으로 전체 파인튜닝한 0.6B (`data/scripts/build_train_set.py`, `scripts/colab_finetune.sh`, `notebooks/finetune_colab.ipynb`) | L4: noisy CER **13.75**(S1b 16.01)이지만 0 dB p90 1.0003 s로 제한을 0.3 ms 초과 → 순위 밖 (5절) |
-| S3b | S3 + 미완결 대기 800 ms (`participants/S3b.json`) | L4: noisy CER **14.41**, p90 최대 0.941 s — 통과, 순위 4위 (W6, S5, S5b 다음; 재생 추정 14.19 / 0.938) |
-| S5 | S3b 엔드포인터 + v4 학습셋(v3 + 학사 용어 TTS 음성 복제 2,000문장 + 그 잘린 쌍)으로 파인튜닝한 0.6B (`TRAIN_SET=v4 bash scripts/colab_pipeline.sh`, 모델 `ekgP115/campusvoice-rt-s3-0.6b-v4`) | L4: noisy CER **14.26**, p90 최대 0.939 s — 통과, 순위 2위(당시 1위, 이후 W6이 1위); 학사 세트 **8.38**(S1b 8.80, S3b 9.78)로 비순위 세트도 1위 (2026-12-06, 5절) |
-| S5b | S5 + 종결어미 목록에 구어 어미 5개(야·어·해·줘·돼) 추가 (`extra_endings`, `participants/S5b.json`) | L4: noisy CER 14.32(S5 14.26), p90 최대 0.941 s — 통과, 순위 3위; 뒤 여백 2.5 s 학사 세트(campus2) CER 8.40(S5와 같음), p90 최대 1.068 → 1.008 s로 0 dB만 8 ms 초과 (2026-12-07, 5절; 재생 추정 14.30 / 1.003) |
+| S3b | S3 + 미완결 대기 800 ms (`participants/S3b.json`) | L4: noisy CER **14.41**, p90 최대 0.941 s — 통과 (당시 1위; 재생 추정 14.19 / 0.938) |
+| S5 | S3b 엔드포인터 + v4 학습셋(v3 + 학사 용어 TTS 음성 복제 2,000문장 + 그 잘린 쌍)으로 파인튜닝한 0.6B (`TRAIN_SET=v4 bash scripts/colab_pipeline.sh`, 모델 `ekgP115/campusvoice-rt-s3-0.6b-v4`) | L4: noisy CER **14.26**, p90 최대 0.939 s — 통과(당시 1위); 학사 세트 **8.38**(S1b 8.80, S3b 9.78)로 비순위 세트도 1위 (2026-12-06, 5절) |
+| S5b | S5 + 종결어미 목록에 구어 어미 5개(야·어·해·줘·돼) 추가 (`extra_endings`, `participants/S5b.json`) | L4: noisy CER 14.32(S5 14.26), p90 최대 0.941 s — 통과; 뒤 여백 2.5 s 학사 세트(campus2) CER 8.40(S5와 같음), p90 최대 1.068 → 1.008 s로 0 dB만 8 ms 초과 (2026-12-07, 5절; 재생 추정 14.30 / 1.003) |
 | W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | 잡음 평균 CER 18.22, 제약 통과 (p90 최대 0.91 s) |
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | 잡음 평균 CER 14.97로 가장 낮지만 지연 초과 (p90 5 dB 1.002 s, 0 dB 1.034 s) |
 | W3 | W2에서 미완결 문장 대기 700 → 600 ms | 잡음 평균 CER 16.37, 제약 통과. 0 dB p90이 0.997 s라 여유는 3 ms뿐이고, 일찍 자르는 발화가 늘어 W2보다 CER이 1.4 높다 |
 | W4 | W3 + S3와 같은 학습셋(`train_v3.jsonl`)으로 전체 파인튜닝한 Whisper large-v3-turbo (`scripts/whisper_sft.py`, `scripts/colab_whisper_ft.sh`, `notebooks/finetune_whisper_colab.ipynb`). 학습 뒤 CTranslate2로 변환해 비공개 HF 레포에 올린다 | 잡음 평균 CER 14.71로 모든 조건에서 W3보다 낮다(0 dB 27.72 → 24.38). 0 dB p90이 1.0019 s라 제약을 1.9 ms 넘는다. dev(엔드포인터 없는 비교)에서는 차이가 없었다(4.05 → 4.12) |
 | W4b | W4에서 완결 문장 대기 500 → 480 ms, 미완결 문장 대기 600 → 620 ms. W4의 부분결과를 재생한 추정(`endpointer_eval.py --replay runs/W4/latency.jsonl`, `endpointer_whatif.py`; 600 ms 재생은 실측 p90 1.002 s, CER 14.69를 재현): 미완결 대기만 줄이면 560 ms에서 CER 15.38 / p90 0.996 s, 500 ms에서 16.76 / 0.985 s로 지연은 거의 안 줄고 CER만 오른다. 종료 후 최종 디코드(버퍼 전체 재인식)가 p90 0.40 s라서다. 완결 대기를 480 ms로 줄이면 600 ms에서 15.07 / 0.979 s, 620 ms에서 14.35 / 0.979 s, 650 ms에서 14.22 / 0.984 s, 680 ms 이상은 제약 초과(1.006 s) | 실측: 잡음 평균 CER 14.08(W4 14.71), 0 dB p90 1.0044 s로 제약을 4.4 ms 넘는다. 재생 추정(0.979 s)보다 25 ms 길었다. 10 dB·5 dB p90도 W4보다 0.02~0.03 s 늘어, 이 여유 폭에서는 재생 추정으로 대기값을 고를 수 없다 |
 | W6 | W4 가중치로 최종 디코드를 생략하는 청크 방식(`asr_models.FasterWhisper`의 `reuse_partial_ms`). 부분 인식을 0.5 s마다 하고, 엔드포인터가 종료 직전 무음 길이(`trailing_silence`)를 알려 주면 마지막 부분 인식이 그 무음을 64 ms 이상 들은 경우 그 텍스트를 최종 결과로 쓴다. W4의 종료 후 꼬리(최종 디코드 중앙값 0.24 s, p90 0.40 s)를 없애고 그만큼 미완결 문장 대기를 800 ms로 늘린다 | 잡음 평균 CER 12.27, 제약 통과(p90 최대 0.842 s). W4 대비 p90은 조건마다 0.16~0.19 s 줄었고(p50 0.74~0.77 → 0.53~0.56 s), CER은 모든 조건에서 낮다(clean 8.50 → 6.18, 0 dB 24.38 → 21.29). 0 dB 조기 종료는 19.3 → 15.3%. 디코드가 두 배라 RTFx는 7.0 → 4.0 |
+| W7b | W4 인식기 + 학습한 종료 판별기(`eot_endpointer.EotEndpointer`, 분류기 `eot_v1.pt`). 무음 250 ms에서 분류기가 최근 3 s의 소리로 종료 확률을 내고 192 ms마다 다시 낸다. 0.98 이상이면 무음 300 ms에서 종료, 0.3 이하이면 최대 2.5 s 대기, 그 사이는 종결어미 규칙(500/800 ms). 분류기는 Whisper-tiny 인코더 + 주의 풀링(7.7 M)이고 Zeroth·FLEURS train + 학습용 잡음으로 만든 판단 지점 18.9만 개로 학습(`scripts/colab_eot.sh`) | 잡음 평균 CER **9.03**, 제약 통과(p90 최대 0.971 s, 여유 29 ms). W4 대비 0 dB 조기 종료 19.3 → 8.7%, 종료 검출 지연 중앙값 0.49~0.52 → 0.30~0.35 s. 재생 추정 9.09 / 0.931 s |
+| W8 | W6 인식기(부분 인식 0.5 s마다, 최종 디코드 생략) + W7b와 같은 엔드포인터 | 잡음 평균 CER **9.17**, 제약 통과(p90 최대 0.832 s). W6(12.27 / 0.842 s)와 인식기가 같고 엔드포인터만 다르다 |
 | W5 | W4와 같은 가중치를 오프라인(W1 설정)으로 실행. 지연 여유가 있는 쪽(W1 p90 최대 0.91 s) | 잡음 평균 CER 16.72, 제약 통과(p90 최대 0.896 s). 모든 조건에서 W1보다 낮다(0 dB 28.91 → 26.07). 엔드포인터가 같아 조기 종료 비율과 지연은 W1과 같다 |
 | V1 | Voxtral Mini 4B Realtime (Transformers, 스트리밍, 전사 지연 480 ms) + S1 엔드포인터 | 잡음 평균 CER 22.97, 지연 초과 (p90 최대 2.65 s). L4에서 실시간을 따라가지 못함(RTFx 1.5) |
 | N1 | Nemotron 3.5 ASR Streaming 0.6B (Transformers, 스트리밍, ko-KR 프롬프트, 560 ms 청크) + S1 엔드포인터 | 잡음 평균 CER 20.25, 제약 통과 (p90 최대 0.93 s). 0 dB CER 35.1로 잡음에 약함 |
