@@ -1,0 +1,315 @@
+{
+  "system_id": "H14",
+  "model": "FunAudioLLM/SenseVoiceSmall",
+  "mode": "streaming",
+  "endpointer": "custom:participants.hellcat_eot_endpointer.HellcatEotEndpointer",
+  "hardware": "NVIDIA GeForce RTX 5090 (participant run; organizer L4 re-measurement requested)",
+  "rtfx": 11.2,
+  "cond": {
+    "clean": {
+      "cer": 2.62,
+      "p50": 0.9053,
+      "p90": 0.9564,
+      "endpoint": 0.772,
+      "early_cut": 1.42,
+      "revision": 39.52,
+      "first_partial": 0.5531,
+      "premature_partial": 2.59,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 10.83,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 3.26,
+      "p50": 0.9093,
+      "p90": 0.9812,
+      "endpoint": 0.78,
+      "early_cut": 1.89,
+      "revision": 41.45,
+      "first_partial": 0.5532,
+      "premature_partial": 4.01,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 10.83,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 5.54,
+      "p50": 0.7172,
+      "p90": 0.9528,
+      "endpoint": 0.594,
+      "early_cut": 3.54,
+      "revision": 47.83,
+      "first_partial": 0.5534,
+      "premature_partial": 7.08,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 11.32,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 8.33,
+      "p50": 0.6152,
+      "p90": 0.9095,
+      "endpoint": 0.488,
+      "early_cut": 4.48,
+      "revision": 54.0,
+      "first_partial": 0.5543,
+      "premature_partial": 7.78,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 11.54,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 15.51,
+      "p50": 0.5652,
+      "p90": 0.9751,
+      "endpoint": 0.452,
+      "early_cut": 6.13,
+      "revision": 62.6,
+      "first_partial": 0.6529,
+      "premature_partial": 7.08,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 11.51,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 8.16,
+    "p90": 0.9546,
+    "p90_max": 0.9812
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 3.73,
+      "snr20": 4.79,
+      "snr10": 8.14,
+      "snr5": 10.34,
+      "snr0": 15.45
+    },
+    "zeroth": {
+      "clean": 1.71,
+      "snr20": 2.02,
+      "snr10": 3.44,
+      "snr5": 6.7,
+      "snr0": 15.56
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "fleurs_0105_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "아"
+    },
+    {
+      "id": "fleurs_0129_snr5",
+      "condition": "snr5",
+      "cer": 97.6,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "감사합니다"
+    },
+    {
+      "id": "fleurs_0129_snr10",
+      "condition": "snr10",
+      "cer": 97.6,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "감사합니다."
+    },
+    {
+      "id": "fleurs_0105_snr5",
+      "condition": "snr5",
+      "cer": 97.1,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "다음 시간에 만나요."
+    },
+    {
+      "id": "fleurs_0129_snr0",
+      "condition": "snr0",
+      "cer": 95.1,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "지금까지 한글자막 제공 및 자막 제공 및 광고를 포함하고 있습니다."
+    },
+    {
+      "id": "fleurs_0145_snr5",
+      "condition": "snr5",
+      "cer": 94.4,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "고맙습니다."
+    },
+    {
+      "id": "fleurs_0145_snr0",
+      "condition": "snr0",
+      "cer": 94.4,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "때문에 들어간다."
+    },
+    {
+      "id": "fleurs_0105_snr0",
+      "condition": "snr0",
+      "cer": 94.1,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "이 시각 세계였습니다."
+    },
+    {
+      "id": "fleurs_0012_snr20",
+      "condition": "snr20",
+      "cer": 94.0,
+      "ref": "비록 중앙 무대에서 연주하는 곡은 끝날 수 있지만, 축제 곳곳에서는 밤늦게까지 음악을 연주할 수도 있다는 것을 잊지 마세요.",
+      "hyp": "시청해주셔서 감사합니다."
+    },
+    {
+      "id": "fleurs_0052_snr20",
+      "condition": "snr20",
+      "cer": 92.6,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "감사합니다"
+    },
+    {
+      "id": "fleurs_0145_snr10",
+      "condition": "snr10",
+      "cer": 91.7,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "때문에 도착했습니다."
+    },
+    {
+      "id": "zeroth_0129_snr0",
+      "condition": "snr0",
+      "cer": 81.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 최종단 선거회제의 노동아파전을 부르는 것은 인간노소에 의해 사업을 받는 것으로 알려졌다"
+    },
+    {
+      "id": "zeroth_0129_snr5",
+      "condition": "snr5",
+      "cer": 79.4,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 사공단 성공일대의 노동아터점이 부인 대신은 인간에 대해"
+    },
+    {
+      "id": "zeroth_0084_snr0",
+      "condition": "snr0",
+      "cer": 78.6,
+      "ref": "글이 안 풀릴 때면 인풋이 부족하다는 핑계로 교내 서점으로 도피했다",
+      "hyp": "그리고 안 속을 때만 람푸시 부릅하려는 상처로 보면 하루는 걸 묻고 있다"
+    },
+    {
+      "id": "fleurs_0010_snr0",
+      "condition": "snr0",
+      "cer": 78.0,
+      "ref": "생식 계열 세포의 돌연변이만이 자녀에게 유전될 수 있고, 다른 곳에서의 돌연변이는 세포 사망 또는 암을 유발할 수 있습니다.",
+      "hyp": "삼십 개월 속도의 불염감이 많이 자녀에게 인정될 수 있고"
+    },
+    {
+      "id": "zeroth_0080_snr0",
+      "condition": "snr0",
+      "cer": 76.2,
+      "ref": "이 말이 사실이라면 국정원이 아이디를 만들고 민간인이 이를 활용해 좌파를 공격하도록 했다는 뜻이다",
+      "hyp": "이말이 사십 일 안에 걱정하는 안전 목소리도 안 가리는 요 월에는 좌석으로 공급받는 것 같다는 것이다"
+    },
+    {
+      "id": "zeroth_0204_snr0",
+      "condition": "snr0",
+      "cer": 72.4,
+      "ref": "애가 다니는 어린이집은 방학에 당직 근무를 하지 않고 통째로 쉰다네요",
+      "hyp": "해가 다니는 어린이 집안 강하게 방식 건물을 찾아오는 삼십시 만원"
+    },
+    {
+      "id": "zeroth_0128_snr0",
+      "condition": "snr0",
+      "cer": 71.7,
+      "ref": "김현정 국감에서 우병우 수석 아들한테 왜 운전병 특혜를 줬어라고 물으니까 거기서 나온 경찰 간부의 대답인 거죠",
+      "hyp": "그러니까 여기서 나온 경찰 간부의 대답입니다"
+    },
+    {
+      "id": "fleurs_0135_snr5",
+      "condition": "snr5",
+      "cer": 69.2,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이곳에서 살아남은 사람이 많이 있습니다"
+    },
+    {
+      "id": "fleurs_0135_snr10",
+      "condition": "snr10",
+      "cer": 69.2,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이곳에서 살아남은 사람이 많이 있습니다."
+    }
+  ],
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": null,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "H14",
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "mode": "streaming",
+      "description": "Hellcat. Partials: SenseVoiceSmall fine-tuned (as H4). Final pass: Whisper large-v3-turbo fine-tuned on the participant training set (CTranslate2 float16). Endpointer: Hellcat SNR-adaptive rule + the organizers' eot_v1 classifier (p>=0.98 ends after 400-800 ms by SNR, p<=0.3 holds 2500 ms, otherwise 1000-800 ms / incomplete 2500 ms).",
+      "asr": {
+        "module": "participants.hellcat_hybrid",
+        "class": "HybridStream",
+        "params": {
+          "decode_every_sec": 0.5,
+          "language": "ko",
+          "reuse_partial_ms": 64,
+          "checkpoint": "https://github.com/p030610/asr-challenge/releases/download/hellcat-sv-ft-v1/hellcat_sensevoice_ft_run1.pt",
+          "whisper": "https://github.com/p030610/asr-challenge/releases/download/hellcat-whisper-ft-v1/",
+          "whisper_below_snr_db": 99.0
+        }
+      },
+      "postprocess": {
+        "collapse_repeats": true
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.hellcat_eot_endpointer",
+        "class": "HellcatEotEndpointer",
+        "params": {
+          "model": "participants/eot_v1.pt",
+          "probe_ms": 250,
+          "reprobe_ms": 192,
+          "end_threshold": 0.98,
+          "hold_threshold": 0.3,
+          "hold_ms": 2500,
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "snr_lo": 5.0,
+          "snr_hi": 20.0,
+          "min_silence_incomplete_ms": 2500,
+          "ctc_complete_sec": null,
+          "end_ms_lo": 400,
+          "end_ms_hi": 800,
+          "min_silence_ms_lo": 1000,
+          "min_silence_ms_hi": 800
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.hellcat_eot_endpointer.HellcatEotEndpointer",
+    "n_utterances": 2120
+  }
+}

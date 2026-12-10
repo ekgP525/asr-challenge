@@ -274,7 +274,7 @@
           "decode_every_sec": 0.5,
           "language": "ko",
           "reuse_partial_ms": 64,
-          "checkpoint": "/workspace/hc/t08/ft/run1/best.pt"
+          "checkpoint": "https://github.com/p030610/asr-challenge/releases/download/hellcat-sv-ft-v1/hellcat_sensevoice_ft_run1.pt"
         }
       },
       "postprocess": {
