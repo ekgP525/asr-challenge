@@ -1,0 +1,266 @@
+{
+  "system_id": "W8b",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 4.83,
+  "cond": {
+    "clean": {
+      "cer": 0.55,
+      "p50": 0.6121,
+      "p90": 1.0974,
+      "endpoint": 0.408,
+      "early_cut": 1.2,
+      "revision": 16.2,
+      "first_partial": 0.5098,
+      "premature_partial": 0.0,
+      "n": 83,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 5.18,
+      "n_latency": 83
+    },
+    "snr10": {
+      "cer": 1.77,
+      "p50": 0.6775,
+      "p90": 1.2348,
+      "endpoint": 0.568,
+      "early_cut": 2.41,
+      "revision": 18.23,
+      "first_partial": 0.5091,
+      "premature_partial": 6.02,
+      "n": 83,
+      "start_err": -0.014,
+      "missed": 0.0,
+      "rtfx": 4.82,
+      "n_latency": 83
+    },
+    "snr0": {
+      "cer": 9.48,
+      "p50": 0.8658,
+      "p90": 1.5142,
+      "endpoint": 0.712,
+      "early_cut": 1.2,
+      "revision": 27.32,
+      "first_partial": 0.6095,
+      "premature_partial": 10.84,
+      "n": 83,
+      "start_err": 0.018,
+      "missed": 0.0,
+      "rtfx": 4.54,
+      "n_latency": 83
+    }
+  },
+  "noisy_avg": {
+    "cer": 5.62,
+    "p90": 1.3745,
+    "p90_max": 1.5142
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "demo3": {
+      "clean": 0.55,
+      "snr10": 1.77,
+      "snr0": 9.48
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "demo3_0072_snr0",
+      "condition": "snr0",
+      "cer": 84.6,
+      "ref": "성적 확인은 언제부터 할 수 있어?",
+      "hyp": "경제적 확인을 먼저 볼 수 있습니다"
+    },
+    {
+      "id": "demo3_0082_snr0",
+      "condition": "snr0",
+      "cer": 68.4,
+      "ref": "전공필수 과목을 못 들으면 졸업을 못 하는 거야?",
+      "hyp": "정관표씨도 과목에 입술하면 졸업을 못합니다"
+    },
+    {
+      "id": "demo3_0042_snr0",
+      "condition": "snr0",
+      "cer": 60.0,
+      "ref": "휴학 중에도 계절학기를 들을 수 있어?",
+      "hyp": "휴학 중에도 교절 함께 일을 두루 쉬었어"
+    },
+    {
+      "id": "demo3_0018_snr10",
+      "condition": "snr10",
+      "cer": 48.3,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강 정정 기간의 과목을 바꾸고 싶은데"
+    },
+    {
+      "id": "demo3_0018_snr0",
+      "condition": "snr0",
+      "cer": 48.3,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강 정정 기간에 과목을 바꾸고 싶습니다"
+    },
+    {
+      "id": "demo3_0048_snr0",
+      "condition": "snr0",
+      "cer": 46.7,
+      "ref": "학사경고를 받으면 어떻게 되는 거야?",
+      "hyp": "학사 경고를 받으면 안타깨죠"
+    },
+    {
+      "id": "demo3_0044_snr0",
+      "condition": "snr0",
+      "cer": 46.7,
+      "ref": "휴학 중에도 계절학기를 들을 수 있어?",
+      "hyp": "취학총에도 고대학교를 그릴 수 있어"
+    },
+    {
+      "id": "demo3_0008_snr0",
+      "condition": "snr0",
+      "cer": 44.0,
+      "ref": "수강신청 장바구니에 담아 둔 과목은 자동으로 신청되는 거야?",
+      "hyp": "수강신청 전과관 위에 담아두는 과목은 자정으로 신청됩니다"
+    },
+    {
+      "id": "demo3_0024_snr0",
+      "condition": "snr0",
+      "cer": 40.9,
+      "ref": "재수강한 과목은 최고 성적이 제한된다던데, 정말이야?",
+      "hyp": "두 시간 한 과목은 최고 성적이 제한된다"
+    },
+    {
+      "id": "demo3_0006_snr0",
+      "condition": "snr0",
+      "cer": 36.0,
+      "ref": "수강신청 장바구니에 담아 둔 과목은 자동으로 신청되는 거야?",
+      "hyp": "수강 신청 장바구니에 담화된 광고는 자동으로 신청된다"
+    },
+    {
+      "id": "demo3_0068_snr0",
+      "condition": "snr0",
+      "cer": 22.7,
+      "ref": "상대평가 과목이랑 절대평가 과목은 어떻게 구분해요?",
+      "hyp": "삼대 평가 과목이랑 절대 평가 과목은 어떻게 보면"
+    },
+    {
+      "id": "demo3_0016_snr0",
+      "condition": "snr0",
+      "cer": 21.7,
+      "ref": "수업 시간표가 바뀌었는데, 강의실은 어디에서 확인해요?",
+      "hyp": "수업 시간표가 바뀌었는데 장애실은 어디에서 하세요"
+    },
+    {
+      "id": "demo3_0079_snr10",
+      "condition": "snr10",
+      "cer": 21.4,
+      "ref": "졸업유예는 어떻게 신청하는 거야?",
+      "hyp": "졸업 요인은 어떻게 신청하는 거야"
+    },
+    {
+      "id": "demo3_0079_clean",
+      "condition": "clean",
+      "cer": 21.4,
+      "ref": "졸업유예는 어떻게 신청하는 거야?",
+      "hyp": "졸업 요인은 어떻게 신청하는 거야"
+    },
+    {
+      "id": "demo3_0038_snr0",
+      "condition": "snr0",
+      "cer": 21.4,
+      "ref": "강의계획서 볼 수 있는 곳 좀 알려 줘.",
+      "hyp": "많은 계획서 볼 수 있는 꽃 좀 알려줘"
+    },
+    {
+      "id": "demo3_0020_snr0",
+      "condition": "snr0",
+      "cer": 20.7,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "수강 정정 기간의 권으로 바꾸고 싶은데 정원이 되찾으면 어떻게 해야 돼"
+    },
+    {
+      "id": "demo3_0088_snr0",
+      "condition": "snr0",
+      "cer": 17.6,
+      "ref": "중간고사 기간이 언제부터인지 알려 줄래?",
+      "hyp": "중간고사 기간이 언제부터인지 알려 줍니다"
+    },
+    {
+      "id": "demo3_0014_snr0",
+      "condition": "snr0",
+      "cer": 15.8,
+      "ref": "학생증을 잃어버렸는데, 재발급은 어떻게 해요?",
+      "hyp": "학생증을 잃어버렸는데 재발급은 어쩔지요"
+    },
+    {
+      "id": "demo3_0078_snr0",
+      "condition": "snr0",
+      "cer": 14.3,
+      "ref": "졸업유예는 어떻게 신청하는 거야?",
+      "hyp": "졸업유예는 어떻게 신청하는가"
+    },
+    {
+      "id": "demo3_0054_snr0",
+      "condition": "snr0",
+      "cer": 14.3,
+      "ref": "등록금 고지서는 어디에서 출력해?",
+      "hyp": "등록금 보지서는 어디에서 주력해"
+    }
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": null,
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W8b",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "description": "W8 with the latency margin (p90 max 0.832 s) spent on waiting: end threshold 0.98 -> 0.995, hold threshold 0.3 -> 0.5, incomplete-sentence wait 800 -> 1000 ms. Replay estimate on W8's own partials: noisy CER 8.40, p90 max 0.943 s (the same replay puts W8 itself at 9.04 / 0.887 s against the measured 9.17 / 0.832 s)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1,
+          "decode_every_sec": 0.5,
+          "reuse_partial_ms": 64
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.eot_endpointer",
+        "class": "EotEndpointer",
+        "params": {
+          "model": "participants/eot_v1.pt",
+          "probe_ms": 250,
+          "reprobe_ms": 192,
+          "end_threshold": 0.995,
+          "hold_threshold": 0.5,
+          "end_ms": 300,
+          "hold_ms": 2500,
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 1000,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+    "n_utterances": 249
+  }
+}

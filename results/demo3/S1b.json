@@ -1,0 +1,261 @@
+{
+  "system_id": "S1b",
+  "model": "Qwen/Qwen3-ASR-0.6B",
+  "mode": "streaming",
+  "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 11.17,
+  "cond": {
+    "clean": {
+      "cer": 1.57,
+      "p50": 0.9343,
+      "p90": 1.1254,
+      "endpoint": 0.856,
+      "early_cut": 1.2,
+      "revision": 17.92,
+      "first_partial": 0.5098,
+      "premature_partial": 0.0,
+      "n": 83,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 10.8,
+      "n_latency": 83
+    },
+    "snr10": {
+      "cer": 6.41,
+      "p50": 0.9743,
+      "p90": 1.1736,
+      "endpoint": 0.892,
+      "early_cut": 4.82,
+      "revision": 22.22,
+      "first_partial": 0.5092,
+      "premature_partial": 6.02,
+      "n": 83,
+      "start_err": -0.014,
+      "missed": 0.0,
+      "rtfx": 11.04,
+      "n_latency": 83
+    },
+    "snr0": {
+      "cer": 21.69,
+      "p50": 0.8253,
+      "p90": 1.7807,
+      "endpoint": 0.7,
+      "early_cut": 12.05,
+      "revision": 35.68,
+      "first_partial": 0.6095,
+      "premature_partial": 10.84,
+      "n": 83,
+      "start_err": 0.018,
+      "missed": 0.0,
+      "rtfx": 11.71,
+      "n_latency": 83
+    }
+  },
+  "noisy_avg": {
+    "cer": 14.05,
+    "p90": 1.4771,
+    "p90_max": 1.7807
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": false,
+  "by_source": {
+    "demo3": {
+      "clean": 1.57,
+      "snr10": 6.41,
+      "snr0": 21.69
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "demo3_0065_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "출석 점수는 성적에 몇 퍼센트 반영돼요?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0065_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "출석 점수는 성적에 몇 퍼센트 반영돼요?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0059_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "출석을 몇 번 빠지면 성적이 안 나와?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0059_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "출석을 몇 번 빠지면 성적이 안 나와?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0058_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "출석을 몇 번 빠지면 성적이 안 나와?",
+      "hyp": "네네."
+    },
+    {
+      "id": "demo3_0039_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "교환학생으로 가서 들은 학점은 다 인정되나요?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0035_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "계절학기 수강신청은 따로 하는 건가요?",
+      "hyp": "어."
+    },
+    {
+      "id": "demo3_0035_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "계절학기 수강신청은 따로 하는 건가요?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0033_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "계절학기 수강신청은 따로 하는 건가요?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0033_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "계절학기 수강신청은 따로 하는 건가요?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0027_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "강의평가를 안 하면 성적을 못 본다던데, 진짜야?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0021_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "졸업 이수학점이 백삼십 학점인데, 전공은 그중에 얼마나 들어야 하나요?",
+      "hyp": "."
+    },
+    {
+      "id": "demo3_0072_snr0",
+      "condition": "snr0",
+      "cer": 69.2,
+      "ref": "성적 확인은 언제부터 할 수 있어?",
+      "hyp": "언제부터 시작?"
+    },
+    {
+      "id": "demo3_0044_snr0",
+      "condition": "snr0",
+      "cer": 66.7,
+      "ref": "휴학 중에도 계절학기를 들을 수 있어?",
+      "hyp": "수학 공부도 잘하긴 하실 수 있어."
+    },
+    {
+      "id": "demo3_0008_snr0",
+      "condition": "snr0",
+      "cer": 56.0,
+      "ref": "수강신청 장바구니에 담아 둔 과목은 자동으로 신청되는 거야?",
+      "hyp": "소형 신청 장과금이 담아두는 금액은 자동으로 신청됩니다."
+    },
+    {
+      "id": "demo3_0082_snr0",
+      "condition": "snr0",
+      "cer": 52.6,
+      "ref": "전공필수 과목을 못 들으면 졸업을 못 하는 거야?",
+      "hyp": "전공 코스 가물이 입지 보면 졸업을 못한 거야."
+    },
+    {
+      "id": "demo3_0006_snr0",
+      "condition": "snr0",
+      "cer": 48.0,
+      "ref": "수강신청 장바구니에 담아 둔 과목은 자동으로 신청되는 거야?",
+      "hyp": "수강 신청 정보는 담아둔 방송 자동으로 신청됩니다."
+    },
+    {
+      "id": "demo3_0086_snr0",
+      "condition": "snr0",
+      "cer": 45.5,
+      "ref": "등록금 납부 기간이 언제야?",
+      "hyp": "녹음 낙후 기간이 언제야"
+    },
+    {
+      "id": "demo3_0034_snr0",
+      "condition": "snr0",
+      "cer": 43.8,
+      "ref": "계절학기 수강신청은 따로 하는 건가요?",
+      "hyp": "계절학기 소음 신청 사용하는 건 뭐예요"
+    },
+    {
+      "id": "demo3_0020_snr0",
+      "condition": "snr0",
+      "cer": 37.9,
+      "ref": "수강정정 기간에 과목을 바꾸고 싶은데, 정원이 다 찼으면 어떻게 해야 돼?",
+      "hyp": "추방 정정 기간의 방어를 받고 싶은데 정원이 붙었으면 어떻게 해야지"
+    }
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.9.1",
+    "transformers": "4.57.6",
+    "vllm": "0.14.0",
+    "qwen-asr": "0.0.6",
+    "silero-vad": "6.2.3",
+    "faster-whisper": null,
+    "ctranslate2": null,
+    "mistral-common": "1.13.1",
+    "gpu": "NVIDIA L4",
+    "cuda": "12.8",
+    "config": {
+      "system_id": "S1b",
+      "model": "Qwen/Qwen3-ASR-0.6B",
+      "mode": "streaming",
+      "description": "S1 with the incomplete-sentence wait raised to 900 ms (chosen by replaying S1's own partials: est. noisy CER 15.95, 0 dB p90 0.94 s) and the repetition guard",
+      "backend": "vllm",
+      "gpu_memory_utilization": 0.8,
+      "max_new_tokens": 256,
+      "streaming": {
+        "chunk_sec": 0.5,
+        "unfixed_chunk_num": 2,
+        "unfixed_token_num": 5
+      },
+      "postprocess": {
+        "collapse_repeats": true
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.adaptive_silero",
+        "class": "AdaptiveSileroEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 900,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.adaptive_silero.AdaptiveSileroEndpointer",
+    "n_utterances": 249
+  }
+}
