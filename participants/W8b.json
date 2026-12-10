@@ -1,0 +1,35 @@
+{
+  "system_id": "W8b",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "description": "W8 with the latency margin (p90 max 0.832 s) spent on waiting: end threshold 0.98 -> 0.995, hold threshold 0.3 -> 0.5, incomplete-sentence wait 800 -> 1000 ms. Replay estimate on W8's own partials: noisy CER 8.40, p90 max 0.943 s (the same replay puts W8 itself at 9.04 / 0.887 s against the measured 9.17 / 0.832 s)",
+  "asr": {
+    "module": "participants.asr_models",
+    "class": "FasterWhisper",
+    "params": {
+      "beam_size": 1,
+      "decode_every_sec": 0.5,
+      "reuse_partial_ms": 64
+    }
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.eot_endpointer",
+    "class": "EotEndpointer",
+    "params": {
+      "model": "participants/eot_v1.pt",
+      "probe_ms": 250,
+      "reprobe_ms": 192,
+      "end_threshold": 0.995,
+      "hold_threshold": 0.5,
+      "end_ms": 300,
+      "hold_ms": 2500,
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "min_silence_ms": 500,
+      "min_silence_incomplete_ms": 1000,
+      "use_text": true
+    }
+  }
+}

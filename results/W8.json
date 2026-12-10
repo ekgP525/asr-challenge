@@ -1,0 +1,305 @@
+{
+  "system_id": "W8",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 3.71,
+  "cond": {
+    "clean": {
+      "cer": 4.66,
+      "p50": 0.5138,
+      "p90": 0.6289,
+      "endpoint": 0.304,
+      "early_cut": 4.48,
+      "revision": 25.93,
+      "first_partial": 0.5093,
+      "premature_partial": 4.72,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 3.73,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 5.49,
+      "p50": 0.5405,
+      "p90": 0.6691,
+      "endpoint": 0.322,
+      "early_cut": 4.72,
+      "revision": 25.49,
+      "first_partial": 0.5094,
+      "premature_partial": 5.9,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 3.74,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 6.76,
+      "p50": 0.5539,
+      "p90": 0.7203,
+      "endpoint": 0.342,
+      "early_cut": 5.9,
+      "revision": 27.77,
+      "first_partial": 0.5093,
+      "premature_partial": 8.49,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 3.7,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 8.77,
+      "p50": 0.5629,
+      "p90": 0.7909,
+      "endpoint": 0.338,
+      "early_cut": 6.6,
+      "revision": 32.42,
+      "first_partial": 0.5094,
+      "premature_partial": 9.2,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 3.69,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 15.66,
+      "p50": 0.5502,
+      "p90": 0.8323,
+      "endpoint": 0.344,
+      "early_cut": 8.73,
+      "revision": 43.47,
+      "first_partial": 0.6087,
+      "premature_partial": 8.73,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 3.7,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 9.17,
+    "p90": 0.7531,
+    "p90_max": 0.8323
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 8.44,
+      "snr20": 10.07,
+      "snr10": 10.94,
+      "snr5": 11.8,
+      "snr0": 16.01
+    },
+    "zeroth": {
+      "clean": 1.6,
+      "snr20": 1.78,
+      "snr10": 3.37,
+      "snr5": 6.31,
+      "snr0": 15.37
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "fleurs_0129_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "때문"
+    },
+    {
+      "id": "fleurs_0129_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "때문"
+    },
+    {
+      "id": "fleurs_0105_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "아"
+    },
+    {
+      "id": "fleurs_0105_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "뭐야"
+    },
+    {
+      "id": "fleurs_0105_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "아"
+    },
+    {
+      "id": "fleurs_0052_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "때문"
+    },
+    {
+      "id": "fleurs_0052_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "몇"
+    },
+    {
+      "id": "fleurs_0052_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "때문"
+    },
+    {
+      "id": "fleurs_0012_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "비록 중앙 무대에서 연주하는 곡은 끝날 수 있지만, 축제 곳곳에서는 밤늦게까지 음악을 연주할 수도 있다는 것을 잊지 마세요.",
+      "hyp": "때문"
+    },
+    {
+      "id": "fleurs_0129_snr0",
+      "condition": "snr0",
+      "cer": 97.6,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "높이"
+    },
+    {
+      "id": "fleurs_0145_snr5",
+      "condition": "snr5",
+      "cer": 97.2,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "투데이"
+    },
+    {
+      "id": "fleurs_0145_snr10",
+      "condition": "snr10",
+      "cer": 97.2,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "투데이"
+    },
+    {
+      "id": "fleurs_0145_snr0",
+      "condition": "snr0",
+      "cer": 97.2,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "투데이"
+    },
+    {
+      "id": "zeroth_0181_snr0",
+      "condition": "snr0",
+      "cer": 83.3,
+      "ref": "그런데 지금 미국은 중국보고 하라고 했는데 하지 않으면 우리가 하겠다 이러고 있는데요",
+      "hyp": "관 대표도 미국은 바르코의 항목 때문인데 항목이 아니냐는 언론자 할 것과 아니라고 있는데요"
+    },
+    {
+      "id": "zeroth_0129_snr0",
+      "condition": "snr0",
+      "cer": 81.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 수공장 성공할 때의 노동아카페인 교육에서는 인간의 개혁"
+    },
+    {
+      "id": "zeroth_0129_snr5",
+      "condition": "snr5",
+      "cer": 76.2,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 사전장 성공 일대의 노동아카제는 부인 교수는 인간과 대회의"
+    },
+    {
+      "id": "fleurs_0010_snr0",
+      "condition": "snr0",
+      "cer": 76.0,
+      "ref": "생식 계열 세포의 돌연변이만이 자녀에게 유전될 수 있고, 다른 곳에서의 돌연변이는 세포 사망 또는 암을 유발할 수 있습니다.",
+      "hyp": "삼십 개월 소포의 불협감이 나면 자녀에게 이전될 수 있고"
+    },
+    {
+      "id": "zeroth_0048_snr0",
+      "condition": "snr0",
+      "cer": 73.5,
+      "ref": "처음 하느님을 믿게 되었을 때 나는 대학교에서 삼 년째 과학 연구를 하던 중이었지요",
+      "hyp": "청하다는 말을 믿게 대학교 때 나는 대학교"
+    },
+    {
+      "id": "zeroth_0129_snr10",
+      "condition": "snr10",
+      "cer": 73.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 사 중단 성공회대 노동아카제미 주인 교수는 인간협회에"
+    },
+    {
+      "id": "fleurs_0148_snr20",
+      "condition": "snr20",
+      "cer": 72.0,
+      "ref": "바르셀로나의 공용어는 카탈루냐어와 스페인어다. 절반 정도는 카탈로니아어를 사용하는 것을 선호하고, 대다수가 그 언어를 이해하고 있으며, 또한 거의 모든 사람들이 스페인어를 안다.",
+      "hyp": "바르셀로나의 공용어는 카탈루니아어와 스페인어다."
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": null,
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W8",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "description": "W7b endpointer on the W6 recognizer (0.5 s partial passes, final pass skipped when the latest partial already heard 64 ms of the closing silence)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1,
+          "decode_every_sec": 0.5,
+          "reuse_partial_ms": 64
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.eot_endpointer",
+        "class": "EotEndpointer",
+        "params": {
+          "model": "participants/eot_v1.pt",
+          "probe_ms": 250,
+          "reprobe_ms": 192,
+          "end_threshold": 0.98,
+          "hold_threshold": 0.3,
+          "end_ms": 300,
+          "hold_ms": 2500,
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 800,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+    "n_utterances": 2120
+  }
+}
