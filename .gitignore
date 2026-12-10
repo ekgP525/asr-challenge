@@ -18,3 +18,5 @@ data/raw/
 runs/
 *.log
 .ipynb_checkpoints/
+data/eot/
+data/noise_train/
