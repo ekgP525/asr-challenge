@@ -144,6 +144,7 @@ Track B는 `evaluation/stream_sim.py`의 `OfflineSystem` / `StreamingSystem` 인
 | W5 | W4와 같은 파인튜닝 가중치 (오프라인) | W1과 동일 | 잡음 평균 CER 16.72(W1보다 1.50 낮음), 제약 통과(0 dB p90 0.896 s) |
 | V1 / N1 | Voxtral Mini 4B Realtime / Nemotron 3.5 ASR Streaming 0.6B (스트리밍, `participants/asr_models.py`) | S1과 동일 | V1: 잡음 평균 CER 22.97, 지연 초과(0 dB p90 2.65 s). N1: 20.25, 제약 통과(0 dB p90 0.926 s) |
 | S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 잡음 평균 CER 13.75, 지연 초과(0 dB p90 1.0003 s). 이후 시도(S3b, S5, S5b)는 `participants/README.md` |
+| S6 | S5(v4 학습셋으로 파인튜닝한 0.6B)와 동일 | 학습한 종료 판별기(`participants/eot_endpointer.py`, W7b와 같은 분류기) | 잡음 평균 CER 11.68(S5 14.26), 제약 통과(0 dB p90 0.840 s) |
 
 엔드포인터 설계는 GPU 없이 `evaluation/endpointer_eval.py`(엔드포인터만 실행)와 `evaluation/endpointer_whatif.py`(기록된 실행에 투영)로 골랐다.
 S1 자신의 부분결과를 재생하면 실제 S1의 종료 시각을 2,120개 중 2,086개에서 20 ms 이내로 재현한다. 과정은 `participants/S1_design.md`.
