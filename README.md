@@ -141,6 +141,7 @@ Track B는 `evaluation/stream_sim.py`의 `OfflineSystem` / `StreamingSystem` 인
 | W6 | W4 가중치, 부분 인식 0.5 s마다, 마지막 부분 인식이 종료 무음을 들었으면 최종 디코드 생략 | 완결 대기 500 ms, 미완결 대기 800 ms | 잡음 평균 CER 12.27, 제약 통과(0 dB p90 0.842 s) |
 | W7b | W4와 동일 | 학습한 종료 판별기(`participants/eot_endpointer.py`): 최근 3 s의 소리로 종료 확률을 내는 분류기가 대기 시간을 정함 | 잡음 평균 CER 9.03, 제약 통과(0 dB p90 0.971 s) |
 | W8 | W6과 동일 | W7b와 동일 | 잡음 평균 CER 9.17, 제약 통과(0 dB p90 0.832 s) |
+| W8b | W6과 동일 | W8에서 종료 기준 0.98 → 0.995, 대기 기준 0.3 → 0.5, 미완결 대기 800 → 1000 ms | 잡음 평균 CER 8.69, 제약 통과(0 dB p90 0.901 s) |
 | W5 | W4와 같은 파인튜닝 가중치 (오프라인) | W1과 동일 | 잡음 평균 CER 16.72(W1보다 1.50 낮음), 제약 통과(0 dB p90 0.896 s) |
 | V1 / N1 | Voxtral Mini 4B Realtime / Nemotron 3.5 ASR Streaming 0.6B (스트리밍, `participants/asr_models.py`) | S1과 동일 | V1: 잡음 평균 CER 22.97, 지연 초과(0 dB p90 2.65 s). N1: 20.25, 제약 통과(0 dB p90 0.926 s) |
 | S3 | S1b + 0.6B 전체 파인튜닝 (Zeroth·FLEURS train + 학습용 잡음, `scripts/colab_finetune.sh`) | 동일 | 잡음 평균 CER 13.75, 지연 초과(0 dB p90 1.0003 s). 이후 시도(S3b, S5, S5b)는 `participants/README.md` |

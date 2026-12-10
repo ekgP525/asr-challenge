@@ -1,0 +1,305 @@
+{
+  "system_id": "W8b",
+  "model": "ekgP115/campusvoice-rt-w4-turbo",
+  "mode": "streaming",
+  "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+  "hardware": "NVIDIA L4",
+  "rtfx": 3.75,
+  "cond": {
+    "clean": {
+      "cer": 4.43,
+      "p50": 0.5337,
+      "p90": 0.6788,
+      "endpoint": 0.316,
+      "early_cut": 4.01,
+      "revision": 25.85,
+      "first_partial": 0.5093,
+      "premature_partial": 4.72,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 3.78,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 5.16,
+      "p50": 0.5538,
+      "p90": 0.7069,
+      "endpoint": 0.348,
+      "early_cut": 4.25,
+      "revision": 25.51,
+      "first_partial": 0.5093,
+      "premature_partial": 5.66,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 3.79,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 6.32,
+      "p50": 0.5632,
+      "p90": 0.7504,
+      "endpoint": 0.378,
+      "early_cut": 5.19,
+      "revision": 27.78,
+      "first_partial": 0.5093,
+      "premature_partial": 8.49,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 3.74,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 8.37,
+      "p50": 0.573,
+      "p90": 0.8114,
+      "endpoint": 0.398,
+      "early_cut": 5.9,
+      "revision": 32.39,
+      "first_partial": 0.5093,
+      "premature_partial": 9.2,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 3.73,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 14.89,
+      "p50": 0.5709,
+      "p90": 0.9006,
+      "endpoint": 0.396,
+      "early_cut": 6.6,
+      "revision": 43.57,
+      "first_partial": 0.6085,
+      "premature_partial": 8.49,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 3.71,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 8.69,
+    "p90": 0.7923,
+    "p90_max": 0.9006
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 7.92,
+      "snr20": 9.32,
+      "snr10": 10.04,
+      "snr5": 11.04,
+      "snr0": 14.65
+    },
+    "zeroth": {
+      "clean": 1.6,
+      "snr20": 1.78,
+      "snr10": 3.3,
+      "snr5": 6.21,
+      "snr0": 15.09
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "zeroth_0181_snr0",
+      "condition": "snr0",
+      "cer": 122.2,
+      "ref": "그런데 지금 미국은 중국보고 하라고 했는데 하지 않으면 우리가 하겠다 이러고 있는데요",
+      "hyp": "관 대표들 미국은 바리케오 황홀케이미가 황홀케아르메�리아르메�리아르메�리아르메�리아르메�리아르메�리아르메"
+    },
+    {
+      "id": "fleurs_0129_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "몇"
+    },
+    {
+      "id": "fleurs_0105_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "라카 싱은 또한 차판 보그 바잔도 선보였다. 가수 라주 칸델왈이 라카 싱과 함께 불렀다.",
+      "hyp": "아"
+    },
+    {
+      "id": "fleurs_0012_snr20",
+      "condition": "snr20",
+      "cer": 100.0,
+      "ref": "비록 중앙 무대에서 연주하는 곡은 끝날 수 있지만, 축제 곳곳에서는 밤늦게까지 음악을 연주할 수도 있다는 것을 잊지 마세요.",
+      "hyp": "높이 아들아야죠."
+    },
+    {
+      "id": "fleurs_0145_snr5",
+      "condition": "snr5",
+      "cer": 97.2,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "투데이"
+    },
+    {
+      "id": "fleurs_0145_snr10",
+      "condition": "snr10",
+      "cer": 97.2,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "투데이"
+    },
+    {
+      "id": "fleurs_0052_snr5",
+      "condition": "snr5",
+      "cer": 96.3,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "때문에"
+    },
+    {
+      "id": "fleurs_0052_snr10",
+      "condition": "snr10",
+      "cer": 96.3,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "때문에"
+    },
+    {
+      "id": "fleurs_0129_snr10",
+      "condition": "snr10",
+      "cer": 95.1,
+      "ref": "좀 더 작은 섬의 대부분은 독립 국가이거나 프랑스와 관련이 있고, 호화로운 비치 리조트로 알려져 있다.",
+      "hyp": "고맙습니다"
+    },
+    {
+      "id": "fleurs_0145_snr0",
+      "condition": "snr0",
+      "cer": 94.4,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "그러나 미카안스텔"
+    },
+    {
+      "id": "zeroth_0129_snr0",
+      "condition": "snr0",
+      "cer": 81.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 수공장 성공할 때의 노동아카페인 교육에서는 인간의 개혁"
+    },
+    {
+      "id": "zeroth_0204_snr0",
+      "condition": "snr0",
+      "cer": 79.3,
+      "ref": "애가 다니는 어린이집은 방학에 당직 근무를 하지 않고 통째로 쉰다네요",
+      "hyp": "애가 다니는 어린이집은 강아들 관습 건물을 찾은 후 숨진 후 시간이나 같은 경우가"
+    },
+    {
+      "id": "zeroth_0129_snr5",
+      "condition": "snr5",
+      "cer": 76.2,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 사전장 성공 일대의 노동아카제는 부인 교수는 인간과 대회의"
+    },
+    {
+      "id": "zeroth_0129_snr10",
+      "condition": "snr10",
+      "cer": 73.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 사 중단 성공회대 노동아카제미 주인 교수는 인간협회에"
+    },
+    {
+      "id": "fleurs_0148_snr20",
+      "condition": "snr20",
+      "cer": 72.0,
+      "ref": "바르셀로나의 공용어는 카탈루냐어와 스페인어다. 절반 정도는 카탈로니아어를 사용하는 것을 선호하고, 대다수가 그 언어를 이해하고 있으며, 또한 거의 모든 사람들이 스페인어를 안다.",
+      "hyp": "바르셀로나의 공용어는 카탈루니아어와 스페인어다."
+    },
+    {
+      "id": "fleurs_0148_clean",
+      "condition": "clean",
+      "cer": 72.0,
+      "ref": "바르셀로나의 공용어는 카탈루냐어와 스페인어다. 절반 정도는 카탈로니아어를 사용하는 것을 선호하고, 대다수가 그 언어를 이해하고 있으며, 또한 거의 모든 사람들이 스페인어를 안다.",
+      "hyp": "바르셀로나의 공용어는 카탈루니아어와 스페인어다."
+    },
+    {
+      "id": "zeroth_0140_snr0",
+      "condition": "snr0",
+      "cer": 69.7,
+      "ref": "실제로 우두머리 수컷은 화가 나거나 흥분하면 코가 부풀어 오르면서 빨개집니다",
+      "hyp": "실제로 오두머루 슈퍼스는 터가 나거나 한 번 하면 하루 종일 젊은데 더 빨리 씻어야 합니다"
+    },
+    {
+      "id": "fleurs_0173_snr0",
+      "condition": "snr0",
+      "cer": 69.5,
+      "ref": "인공위성은 로켓으로 우주에 발사되었습니다. 과학자들은 지구의 대기가 우리의 빛과 시야를 왜곡시키기 때문에 우주에서 망원경을 사용합니다.",
+      "hyp": "인공위생은 로켓으로 우주에 발사되었습니다."
+    },
+    {
+      "id": "fleurs_0135_snr5",
+      "condition": "snr5",
+      "cer": 69.2,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이곳에서 살아남은 사람이 많이 있습니다"
+    },
+    {
+      "id": "fleurs_0135_snr20",
+      "condition": "snr20",
+      "cer": 69.2,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이곳에서 살아남은 사람이 많이 있습니다."
+    }
+  ],
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.2",
+    "mistral-common": null,
+    "gpu": "NVIDIA L4",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "W8b",
+      "model": "ekgP115/campusvoice-rt-w4-turbo",
+      "mode": "streaming",
+      "description": "W8 with the latency margin (p90 max 0.832 s) spent on waiting: end threshold 0.98 -> 0.995, hold threshold 0.3 -> 0.5, incomplete-sentence wait 800 -> 1000 ms. Replay estimate on W8's own partials: noisy CER 8.40, p90 max 0.943 s (the same replay puts W8 itself at 9.04 / 0.887 s against the measured 9.17 / 0.832 s)",
+      "asr": {
+        "module": "participants.asr_models",
+        "class": "FasterWhisper",
+        "params": {
+          "beam_size": 1,
+          "decode_every_sec": 0.5,
+          "reuse_partial_ms": 64
+        }
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.eot_endpointer",
+        "class": "EotEndpointer",
+        "params": {
+          "model": "participants/eot_v1.pt",
+          "probe_ms": 250,
+          "reprobe_ms": 192,
+          "end_threshold": 0.995,
+          "hold_threshold": 0.5,
+          "end_ms": 300,
+          "hold_ms": 2500,
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms": 500,
+          "min_silence_incomplete_ms": 1000,
+          "use_text": true
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.eot_endpointer.EotEndpointer",
+    "n_utterances": 2120
+  }
+}
