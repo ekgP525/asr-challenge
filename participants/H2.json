@@ -1,0 +1,12 @@
+{
+  "system_id": "H2",
+  "model": "FunAudioLLM/SenseVoiceSmall",
+  "mode": "streaming",
+  "description": "Hellcat. SenseVoiceSmall (non-autoregressive CTC, no fine-tuning) re-transcribing the whole buffer at every 0.5 s chunk end (one pass, shared by endpointer and recognizer); Hellcat endpointer: S1/W6 VAD rule with the sentence-final wait moved between 400 ms (estimated SNR <= 5 dB) and 700 ms (>= 25 dB) by an SNR estimate from pre-speech noise power, incomplete-sentence wait 2.5 s",
+  "asr": {"module": "participants.hellcat_sensevoice", "class": "SenseVoiceStream", "params": {"decode_every_sec": 0.5, "language": "ko"}},
+  "postprocess": {"collapse_repeats": true},
+  "endpointer": {"type": "custom", "module": "participants.hellcat_endpointer", "class": "HellcatEndpointer",
+                 "params": {"start_threshold": 0.5, "end_speech_threshold": 0.8, "end_silence_threshold": 0.65,
+                            "min_silence_ms_lo": 400, "min_silence_ms_hi": 700, "snr_lo": 5.0, "snr_hi": 25.0,
+                            "min_silence_incomplete_ms": 2500, "ctc_complete_sec": null}}
+}

@@ -1,0 +1,305 @@
+{
+  "system_id": "H5",
+  "model": "FunAudioLLM/SenseVoiceSmall",
+  "mode": "streaming",
+  "endpointer": "custom:participants.hellcat_endpointer.HellcatEndpointer",
+  "hardware": "NVIDIA GeForce RTX 5090 (participant run; organizer L4 re-measurement requested)",
+  "rtfx": 12.81,
+  "cond": {
+    "clean": {
+      "cer": 3.97,
+      "p50": 0.7815,
+      "p90": 0.8465,
+      "endpoint": 0.776,
+      "early_cut": 1.65,
+      "revision": 37.21,
+      "first_partial": 0.5538,
+      "premature_partial": 2.59,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 12.47,
+      "n_latency": 424
+    },
+    "snr20": {
+      "cer": 4.34,
+      "p50": 0.7868,
+      "p90": 0.865,
+      "endpoint": 0.78,
+      "early_cut": 1.89,
+      "revision": 39.49,
+      "first_partial": 0.5541,
+      "premature_partial": 3.77,
+      "n": 424,
+      "start_err": -0.018,
+      "missed": 0.0,
+      "rtfx": 12.48,
+      "n_latency": 424
+    },
+    "snr10": {
+      "cer": 7.35,
+      "p50": 0.6204,
+      "p90": 0.8215,
+      "endpoint": 0.608,
+      "early_cut": 4.01,
+      "revision": 45.63,
+      "first_partial": 0.5549,
+      "premature_partial": 7.31,
+      "n": 424,
+      "start_err": -0.01,
+      "missed": 0.0,
+      "rtfx": 12.84,
+      "n_latency": 424
+    },
+    "snr5": {
+      "cer": 10.58,
+      "p50": 0.5365,
+      "p90": 0.8139,
+      "endpoint": 0.52,
+      "early_cut": 5.9,
+      "revision": 51.27,
+      "first_partial": 0.5572,
+      "premature_partial": 7.55,
+      "n": 424,
+      "start_err": -0.002,
+      "missed": 0.0,
+      "rtfx": 12.96,
+      "n_latency": 424
+    },
+    "snr0": {
+      "cer": 17.94,
+      "p50": 0.4943,
+      "p90": 0.8564,
+      "endpoint": 0.484,
+      "early_cut": 10.85,
+      "revision": 59.47,
+      "first_partial": 0.6527,
+      "premature_partial": 6.6,
+      "n": 424,
+      "start_err": 0.01,
+      "missed": 0.0,
+      "rtfx": 13.35,
+      "n_latency": 424
+    }
+  },
+  "noisy_avg": {
+    "cer": 10.05,
+    "p90": 0.8392,
+    "p90_max": 0.865
+  },
+  "latency_constraint_p90_sec": 1.0,
+  "meets_latency_constraint": true,
+  "by_source": {
+    "fleurs": {
+      "clean": 5.93,
+      "snr20": 6.65,
+      "snr10": 11.52,
+      "snr5": 14.41,
+      "snr0": 19.32
+    },
+    "zeroth": {
+      "clean": 2.37,
+      "snr20": 2.47,
+      "snr10": 3.97,
+      "snr5": 7.48,
+      "snr0": 16.81
+    }
+  },
+  "normalizer_version": "1.1",
+  "missing_predictions": [],
+  "worst_examples": [
+    {
+      "id": "fleurs_0145_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "그"
+    },
+    {
+      "id": "fleurs_0145_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "그"
+    },
+    {
+      "id": "fleurs_0068_snr5",
+      "condition": "snr5",
+      "cer": 100.0,
+      "ref": "사람들은 고대부터 금, 은, 구리와 같은 기본적인 화학 원소를 알고 있었는데, 이것들은 모두 자연에서 천연 그대로의 형태로 발견이 가능하고 원시적인 도구로 채굴하는 것이 비교적 간단하기 때문이다",
+      "hyp": "아요"
+    },
+    {
+      "id": "fleurs_0068_snr10",
+      "condition": "snr10",
+      "cer": 100.0,
+      "ref": "사람들은 고대부터 금, 은, 구리와 같은 기본적인 화학 원소를 알고 있었는데, 이것들은 모두 자연에서 천연 그대로의 형태로 발견이 가능하고 원시적인 도구로 채굴하는 것이 비교적 간단하기 때문이다",
+      "hyp": "아 다요"
+    },
+    {
+      "id": "fleurs_0052_snr0",
+      "condition": "snr0",
+      "cer": 100.0,
+      "ref": "크러스트는 마리아 아래에서 더 얇고 고원 아래에서 더 두껍습니다.",
+      "hyp": "안하세요"
+    },
+    {
+      "id": "fleurs_0145_snr10",
+      "condition": "snr10",
+      "cer": 97.2,
+      "ref": "양배추 주스는 화학 물질이 얼마나 산성 혹은 염기성 (알카리성)인지에 따라 색이 변합니다.",
+      "hyp": "그래 그지"
+    },
+    {
+      "id": "zeroth_0082_snr0",
+      "condition": "snr0",
+      "cer": 96.8,
+      "ref": "소망교회 관계자는 교회 세습을 막기 위해 김 담임목사가 부임했는데 이를 반대하고 교회를 어렵게 하는 사람들로 인해 송사가 끊이지 않고 있다고 말했다",
+      "hyp": "대마하세요"
+    },
+    {
+      "id": "zeroth_0028_snr0",
+      "condition": "snr0",
+      "cer": 87.1,
+      "ref": "야권은 여당에서 분명한 입장을 표해야 한다고 연일 압박 수위를 높이고 있다",
+      "hyp": "야권은 여 여자"
+    },
+    {
+      "id": "zeroth_0129_snr5",
+      "condition": "snr5",
+      "cer": 81.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 해공당 성공일대 노동마카제닉 부인이되지 인간보험"
+    },
+    {
+      "id": "zeroth_0129_snr0",
+      "condition": "snr0",
+      "cer": 81.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "당면 해공당 성공일대 노동마카존이 부이 되지 인간도"
+    },
+    {
+      "id": "zeroth_0129_snr10",
+      "condition": "snr10",
+      "cer": 73.0,
+      "ref": "반면 하종강 성공회대 노동아카데미 주임교수는 인간에 대한 이해 부족이 낳은 현상이라며 실직하는 노동자의 비인간적 고통을 생각해야 한다고 강조했다",
+      "hyp": "반면 하등강 성공일대의 노동마카데미 주인 교수는 인간관계"
+    },
+    {
+      "id": "fleurs_0135_snr5",
+      "condition": "snr5",
+      "cer": 72.3,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이 곳에서에서 살아남은 사람이 많이 있습니다"
+    },
+    {
+      "id": "fleurs_0135_snr0",
+      "condition": "snr0",
+      "cer": 72.3,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이 곳에서에서 살아남은 사람이 많이 있습니다"
+    },
+    {
+      "id": "fleurs_0135_snr10",
+      "condition": "snr10",
+      "cer": 69.2,
+      "ref": "아직도 이곳에서 살아남은 사람이 많이 있습니다. 여기서 살해당하거나 노동에 시달리다 죽은 소중한 이를 둔 사람은 훨씬 많죠. 유대인이든 그렇지 않든 말입니다.",
+      "hyp": "아직도 이 곳에서 살아남은 사람이 많이 있습니다"
+    },
+    {
+      "id": "fleurs_0134_snr0",
+      "condition": "snr0",
+      "cer": 68.0,
+      "ref": "상트페테르부르크 크루즈는 시내에서의 시간이 포함됩니다. 크루즈 승객은 비자 요건에서 제외됩니다(약관을 확인하세요).",
+      "hyp": "상트팩트를를 두르고 들어주는 시내에서의 시간이 포함됩니다"
+    },
+    {
+      "id": "fleurs_0146_snr0",
+      "condition": "snr0",
+      "cer": 67.9,
+      "ref": "선로를 고정하기 위해서 침목은 상당히 일찍 도입되었습니다. 그러나 점차 철로가 철제 침목 위에 있으면 더 효율적이란 것이 드러났습니다.",
+      "hyp": "선로를 고장하기 위해서 침모금 상당히당이 일찍직 도입입되었습니다"
+    },
+    {
+      "id": "fleurs_0173_snr5",
+      "condition": "snr5",
+      "cer": 67.8,
+      "ref": "인공위성은 로켓으로 우주에 발사되었습니다. 과학자들은 지구의 대기가 우리의 빛과 시야를 왜곡시키기 때문에 우주에서 망원경을 사용합니다.",
+      "hyp": "인공위성은 로켓으로 우주에 발사되었습니다"
+    },
+    {
+      "id": "fleurs_0173_snr20",
+      "condition": "snr20",
+      "cer": 67.8,
+      "ref": "인공위성은 로켓으로 우주에 발사되었습니다. 과학자들은 지구의 대기가 우리의 빛과 시야를 왜곡시키기 때문에 우주에서 망원경을 사용합니다.",
+      "hyp": "인공위성은 로켓으로 우주에 발사되었습니다"
+    },
+    {
+      "id": "fleurs_0173_snr10",
+      "condition": "snr10",
+      "cer": 67.8,
+      "ref": "인공위성은 로켓으로 우주에 발사되었습니다. 과학자들은 지구의 대기가 우리의 빛과 시야를 왜곡시키기 때문에 우주에서 망원경을 사용합니다.",
+      "hyp": "인공위성은 로켓으로 우주에 발사되었습니다"
+    },
+    {
+      "id": "fleurs_0173_snr0",
+      "condition": "snr0",
+      "cer": 67.8,
+      "ref": "인공위성은 로켓으로 우주에 발사되었습니다. 과학자들은 지구의 대기가 우리의 빛과 시야를 왜곡시키기 때문에 우주에서 망원경을 사용합니다.",
+      "hyp": "인공위성은 로켓으로 우주에 발사되었습니다"
+    }
+  ],
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.0",
+    "vllm": null,
+    "qwen-asr": null,
+    "silero-vad": "6.2.3",
+    "faster-whisper": null,
+    "ctranslate2": null,
+    "mistral-common": null,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "cuda": "13.0",
+    "config": {
+      "system_id": "H5",
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "mode": "streaming",
+      "description": "Hellcat (H4 with a larger latency margin: 450 ms sentence-final wait in heavy noise). SenseVoiceSmall fine-tuned on the participant training set (Zeroth/FLEURS train + non-eval FSD50K noise; checkpoint chosen on FLEURS dev), re-transcribing the whole buffer at every 0.5 s chunk end (one pass shared by endpointer and recognizer); no pass after the endpoint when the last chunk-end pass already heard >= 64 ms of the final silence. Hellcat endpointer: S1/W6 VAD rule with the sentence-final wait moved from 450 ms (estimated SNR <= 5 dB) to 800 ms (>= 20 dB) by an SNR estimate from pre-speech noise power; incomplete-sentence wait 2.5 s",
+      "asr": {
+        "module": "participants.hellcat_sensevoice",
+        "class": "SenseVoiceStream",
+        "params": {
+          "decode_every_sec": 0.5,
+          "language": "ko",
+          "reuse_partial_ms": 64,
+          "checkpoint": "https://github.com/p030610/asr-challenge/releases/download/hellcat-sv-ft-v1/hellcat_sensevoice_ft_run1.pt"
+        }
+      },
+      "postprocess": {
+        "collapse_repeats": true
+      },
+      "endpointer": {
+        "type": "custom",
+        "module": "participants.hellcat_endpointer",
+        "class": "HellcatEndpointer",
+        "params": {
+          "start_threshold": 0.5,
+          "end_speech_threshold": 0.8,
+          "end_silence_threshold": 0.65,
+          "min_silence_ms_lo": 450,
+          "min_silence_ms_hi": 800,
+          "snr_lo": 5.0,
+          "snr_hi": 20.0,
+          "min_silence_incomplete_ms": 2500,
+          "ctc_complete_sec": null
+        }
+      }
+    },
+    "mock": false,
+    "repeats": 1,
+    "endpointer": "custom:participants.hellcat_endpointer.HellcatEndpointer",
+    "n_utterances": 2120
+  }
+}

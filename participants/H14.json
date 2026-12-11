@@ -1,0 +1,45 @@
+{
+  "system_id": "H14",
+  "model": "FunAudioLLM/SenseVoiceSmall",
+  "mode": "streaming",
+  "description": "Hellcat. Partials: SenseVoiceSmall fine-tuned (as H4). Final pass: Whisper large-v3-turbo fine-tuned on the participant training set (CTranslate2 float16). Endpointer: Hellcat SNR-adaptive rule + the organizers' eot_v1 classifier (p>=0.98 ends after 400-800 ms by SNR, p<=0.3 holds 2500 ms, otherwise 1000-800 ms / incomplete 2500 ms).",
+  "asr": {
+    "module": "participants.hellcat_hybrid",
+    "class": "HybridStream",
+    "params": {
+      "decode_every_sec": 0.5,
+      "language": "ko",
+      "reuse_partial_ms": 64,
+      "checkpoint": "https://github.com/p030610/asr-challenge/releases/download/hellcat-sv-ft-v1/hellcat_sensevoice_ft_run1.pt",
+      "whisper": "https://github.com/p030610/asr-challenge/releases/download/hellcat-whisper-ft-v1/",
+      "whisper_below_snr_db": 99.0
+    }
+  },
+  "postprocess": {
+    "collapse_repeats": true
+  },
+  "endpointer": {
+    "type": "custom",
+    "module": "participants.hellcat_eot_endpointer",
+    "class": "HellcatEotEndpointer",
+    "params": {
+      "model": "participants/eot_v1.pt",
+      "probe_ms": 250,
+      "reprobe_ms": 192,
+      "end_threshold": 0.98,
+      "hold_threshold": 0.3,
+      "hold_ms": 2500,
+      "start_threshold": 0.5,
+      "end_speech_threshold": 0.8,
+      "end_silence_threshold": 0.65,
+      "snr_lo": 5.0,
+      "snr_hi": 20.0,
+      "min_silence_incomplete_ms": 2500,
+      "ctc_complete_sec": null,
+      "end_ms_lo": 400,
+      "end_ms_hi": 800,
+      "min_silence_ms_lo": 1000,
+      "min_silence_ms_hi": 800
+    }
+  }
+}
