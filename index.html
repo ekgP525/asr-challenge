@@ -67,6 +67,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
 /* hero */
 .hero{padding-top:24px}
 .hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+figure.photo{margin:0 0 24px}
+figure.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 45%;border-radius:var(--radius);background:var(--surface)}
+figure.photo figcaption{margin-top:8px;font-size:13px;color:var(--sub)}
 .mascot{margin:0;flex:0 0 auto;text-align:center}
 .mascot img{display:block;height:180px;width:auto}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:32px 0 0}
@@ -345,6 +348,10 @@ ol.refs li{margin:4px 0}
   </figure>
 
   <div class="col">
+<figure class="photo">
+  <img data-res="cheeto_campus.jpg" alt="학생회관 앞 잔디밭 가장자리 돌담에 앉아 있는 아주대학교 캐릭터 치토 조형물" width="1440" height="1080" loading="lazy">
+  <figcaption>학생회관 앞 잔디밭의 치토. 이 챌린지가 가정하는 장소다. (직접 촬영)</figcaption>
+</figure>
 <div class="box"><div class="box-title">시나리오</div><div class="box-body">
     <ul class="plain">
       <li>학생회관 앞 잔디밭에 있는 마스코트와 음성으로 대화하는 상황을 가정한다.</li>
@@ -1008,6 +1015,7 @@ $('#campus-rows').innerHTML = [...CAMPUS].sort((a,b) => a.cerNoisy - b.cerNoisy 
 
 /* demo: video paths and the summary table */
 const DEMO_BASE = location.pathname.includes('/submission/') ? '../resource/Team_08/' : 'resource/Team_08/';
+document.querySelectorAll('img[data-res]').forEach(i => { i.src = DEMO_BASE + i.dataset.res; });
 const demoVideos = [...document.querySelectorAll('video[data-demo]')];
 demoVideos.forEach(v => { v.src = DEMO_BASE + v.dataset.demo;
   v.addEventListener('play', () => demoVideos.forEach(o => { if (o !== v) o.pause(); })); });
