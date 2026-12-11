@@ -1,5 +1,31 @@
 # 참가 시스템 만들기
 
+## 빠른 시작
+
+설정 파일 하나로 실행부터 채점까지 됩니다. 순위가 계산되는 방식과 같은 안내는 [챌린지 페이지](https://ekgp525.github.io/asr-challenge/#howto)에도 있습니다.
+
+```bash
+# 1. 저장소와 평가셋 (평가 음성은 Hugging Face에 공개, 약 1 GB)
+git clone https://github.com/ekgP525/asr-challenge && cd asr-challenge
+pip install -r requirements.txt            # Qwen3-ASR, faster-whisper 포함. Transformers 5.x가 필요한 인식기는 별도 환경(아래 'Qwen3-ASR이 아닌 인식기')
+hf download ekgP115/campusvoice-rt-eval --repo-type dataset --include manifest.jsonl audio.tar.gz --local-dir data/eval
+tar -xzf data/eval/audio.tar.gz -C data/eval
+
+# 2. 설정 파일: 기존 것을 복사해 system_id와 바꿀 부분(model, endpointer, asr)만 고친다
+cp participants/S1.json participants/MY1.json
+
+# 3. 실행과 채점 (GPU 없이 흐름만 보려면 첫 명령에 --mock --limit 20)
+python baseline/run_qwen3_asr.py --config participants/MY1.json --manifest data/eval/manifest.jsonl --audio-root data/eval --out-dir runs/MY1
+python evaluation/evaluate.py --config participants/MY1.json --manifest data/eval/manifest.jsonl \
+    --predictions runs/MY1/predictions.jsonl --latency runs/MY1/latency.jsonl --env runs/MY1/environment.json --hardware "측정한 GPU 이름"
+```
+
+4. Pull Request로 설정 파일, 추가한 코드, 결과 JSON(`results/MY1.json`)을 올립니다. 새로 학습한 가중치는 내려받을 수 있는 주소와 sha256을 함께 적습니다. 주최 측이 같은 설정과 가중치로 NVIDIA L4에서 다시 측정해 리더보드에 반영합니다.
+
+지켜야 할 것은 두 가지입니다. 평가셋을 학습이나 체크포인트 선택에 쓰지 않습니다. 엔드포인터는 오디오와 인식 결과만 보고, manifest의 정답 시각이나 잡음 조건을 읽지 않습니다. 주최 측이 공개한 모델(`ekgP115/campusvoice-rt-*`)과 종료 판별기(`participants/eot_v1.pt`), 학습셋 생성 스크립트는 그대로 써도 됩니다.
+
+아래는 인터페이스와 각 단계의 자세한 설명입니다.
+
 참가 시스템은 **ASR + 엔드포인터** 한 쌍입니다. 둘 다 바꿔도 되고 한쪽만 바꿔도 됩니다. 측정은 베이스라인과 같은
 시뮬레이터(`evaluation/stream_sim.py`)로 하며, 엔드포인터의 연산 시간도 같은 가상 시계에 더해집니다.
 

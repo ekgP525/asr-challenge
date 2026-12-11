@@ -123,6 +123,26 @@ table.metrics td:first-child{white-space:nowrap;min-width:220px;padding-right:28
 
 /* 순위 규칙 */
 .rule{margin:32px 0 0;padding:20px 24px 8px;border-radius:var(--radius-card);background:var(--surface)}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0;counter-reset:calc}
+.calc>div{border:1px solid var(--line);border-radius:var(--radius-card);padding:16px 20px;background:var(--bg);counter-increment:calc}
+.calc b{display:block;font-size:15px;margin-bottom:4px}
+.calc b::before{content:counter(calc);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px}
+.calc p{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.eq{display:block;margin:8px 0;padding:8px 12px;border-radius:8px;background:var(--surface);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:nowrap}
+.eq sub{font-size:.8em}
+td.bad{color:var(--amber-ink);background:var(--amber-soft);font-weight:600}
+.arch{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.arch>div{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;background:var(--bg)}
+.arch>div b{display:block;font-size:14px}
+.arch>div span{color:var(--sub)}
+.arch>i{flex:0 0 auto;align-self:center;font-style:normal;color:var(--sub)}
+ol.steps{margin:0 0 12px;padding:0;list-style:none;counter-reset:st}
+ol.steps>li{counter-increment:st;position:relative;padding:0 0 16px 36px}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:2px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700}
+ol.steps>li>b{display:block}
+ol.steps>li>span{display:block;font-size:14px;color:var(--sub)}
+ol.steps pre{overflow-x:auto;background:var(--surface);padding:12px 16px;border-radius:8px;margin:8px 0 0;font-size:13px;line-height:1.6}
+ol.steps pre code{background:none;padding:0}
 .rule h3{margin:0 0 8px}
 
 /* leaderboard */
@@ -258,7 +278,7 @@ ol.refs li{margin:4px 0}
   section{padding-top:48px;scroll-margin-top:calc(var(--bar) + 56px)}
   h1{font-size:32px}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tracks,.links{grid-template-columns:1fr}
+  .tracks,.links,.calc{grid-template-columns:1fr}
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .box{grid-template-columns:minmax(0,1fr)}
   .hero-top{flex-direction:column-reverse;align-items:flex-start;gap:8px}
@@ -415,10 +435,38 @@ ol.refs li{margin:4px 0}
       <li>참가 시스템은 ASR과 엔드포인터 한 쌍이다. 기본 엔드포인터(Silero VAD)를 그대로 써도 되고 직접 구현한 것으로 바꿔도 되며, 어느 쪽이든 연산 시간이 같은 가상 시계에 더해지고 종료 검출 오차·조기 절단율이 시스템별로 함께 공개된다.</li>
     </ul>
     </div>
+    <h3>순위가 정해지는 과정</h3>
+    <p class="small muted">시스템 하나는 조건마다 424개 발화를 처리한다. 순위에는 잡음 4개 조건(SNR 20 / 10 / 5 / 0 dB)만 쓰고, Clean은 참고로 함께 보여 준다.</p>
+  </div>
+  <div class="calc">
+    <div><b>발화마다 지연을 잰다</b>
+      <p>말이 실제로 끝난 순간부터 최종 텍스트가 나온 순간까지의 시간이다.</p>
+      <span class="eq">지연<sub>u</sub> = t<sub>최종 결과</sub>(u) − t<sub>말 끝</sub>(u)</span>
+      <p>조건 c의 424개 지연을 작은 순으로 세웠을 때 90% 지점의 값이 그 조건의 p90이다.</p>
+      <span class="eq">p90<sub>c</sub> = 90번째 백분위수{ 지연<sub>u</sub> : u ∈ 조건 c }</span>
+    </div>
+    <div><b>지연 관문을 통과해야 한다</b>
+      <p>잡음 4개 조건의 p90 가운데 가장 큰 값이 1.0초 이하여야 한다. 하나라도 넘으면 CER과 무관하게 순위 밖이다.</p>
+      <span class="eq">max( p90<sub>20</sub>, p90<sub>10</sub>, p90<sub>5</sub>, p90<sub>0</sub> ) ≤ 1.0초</span>
+    </div>
+    <div><b>통과한 시스템끼리 CER로 줄을 세운다</b>
+      <p>조건별 CER은 그 조건 전체의 편집거리를 전체 정답 글자 수로 나눈 값이고, 점수는 잡음 4개 조건의 평균이다. 낮을수록 앞선다.</p>
+      <span class="eq">CER<sub>c</sub> = Σ<sub>u</sub> 편집거리(u) ÷ Σ<sub>u</sub> 정답 글자 수(u) × 100</span>
+      <span class="eq">점수 = ( CER<sub>20</sub> + CER<sub>10</sub> + CER<sub>5</sub> + CER<sub>0</sub> ) ÷ 4</span>
+      <p>점수가 같으면 잡음 4개 조건의 p90 평균이 짧은 쪽이 앞선다.</p>
+    </div>
+  </div>
+  <div class="col">
+    <p class="small" style="margin-top:24px"><b>실제 예.</b> 지금 리더보드의 1위 시스템과, CER은 더 낮지만 순위 밖인 시스템이다. 관문을 넘은 칸은 색으로 표시했다.</p>
+  </div>
+  <div class="tablewrap">
+    <table class="small">
+      <thead><tr><th>시스템</th><th class="r">p90 지연 (초)<br>20 dB</th><th class="r">10 dB</th><th class="r">5 dB</th><th class="r">0 dB</th><th class="r">최댓값</th><th>관문</th><th class="r">CER<br>20 dB</th><th class="r">10 dB</th><th class="r">5 dB</th><th class="r">0 dB</th><th class="r">점수<br>(평균)</th><th>순위</th></tr></thead>
+      <tbody id="rank-example"></tbody>
+    </table>
   </div>
 </section>
 
-<!-- 데이터셋 -->
 <section id="dataset">
   <div class="col">
     <div class="sec-head"><h2>데이터셋</h2></div>
@@ -543,7 +591,48 @@ ol.refs li{margin:4px 0}
   <div class="col"><div class="box"><div class="box-title">엔드포인터를 고른 방법</div><div class="box-body">
   <ul class="plain small">
     <li>엔드포인터는 GPU 없이 골랐다. 엔드포인터만 전체 평가셋에 돌리는 도구(<code>evaluation/endpointer_eval.py</code>, CPU 1분)와 기록된 실행에 투영해 최종 지연·CER을 추정하는 도구(<code>evaluation/endpointer_whatif.py</code>)로 후보 10여 개를 비교했다. S1의 부분결과를 재생하면 실제 S1의 종료 시각을 2,120개 중 2,086개에서 20 ms 이내로 재현한다.</li>
-    <li>설계 기록과 후보 비교표: <a href="https://github.com/ekgP525/asr-challenge/blob/main/participants/S1_design.md">participants/S1_design.md</a>, 참가 방법: <a href="https://github.com/ekgP525/asr-challenge/blob/main/participants/README.md">participants/README.md</a></li>
+    <li>설계 기록과 후보 비교표: <a href="https://github.com/ekgP525/asr-challenge/blob/main/participants/S1_design.md">participants/S1_design.md</a></li>
+  </ul>
+</div></div>
+<div class="box"><div class="box-title">종료 판별기: 구조와 학습</div><div class="box-body">
+  <p class="small">W7b, W8, W8b, S6의 엔드포인터가 쓰는 부품이다. 무음이 250 ms 이어지면 최근 3초의 소리를 보고 말이 끝났을 확률 p를 낸다.</p>
+  <div class="arch" aria-label="종료 판별기의 구조">
+    <div><b>최근 3초 음성</b><span>16 kHz, 48,000 샘플</span></div><i>→</i>
+    <div><b>log-mel</b><span>80 × 300 프레임</span></div><i>→</i>
+    <div><b>Whisper-tiny 인코더</b><span>합성곱 2층 + 트랜스포머 4층, 384차원 (사전학습 후 파인튜닝)</span></div><i>→</i>
+    <div><b>주의 풀링</b><span>150개 프레임을 가중 평균해 벡터 하나로</span></div><i>→</i>
+    <div><b>선형 + 시그모이드</b><span>p = 말이 끝났을 확률</span></div>
+  </div>
+  <ul class="plain small">
+    <li>정답 라벨: 판단 지점이 실제 말 끝 이후이면 1, 문장 중간의 쉼이거나 잡음에 말끝이 묻힌 지점이면 0. 리더보드가 세는 조기 절단과 같은 정의다.
+      <span class="eq">y = 1 ( t<sub>판단 지점</sub> ≥ t<sub>말 끝</sub> )</span></li>
+    <li>손실 함수: 이진 교차 엔트로피.
+      <span class="eq">L = − [ y · log p + (1 − y) · log(1 − p) ]</span></li>
+    <li>학습: 판단 지점 18.9만 개, AdamW(인코더 학습률 1e-4, 분류 머리 1e-3), 배치 64, 4 에폭 중 검증 AUC가 가장 높은 에폭을 사용. 파라미터 770만 개, CPU 한 스레드에서 돌고 그 계산 시간은 지연에 포함된다.</li>
+    <li>쓰는 법: 확률에 따라 종료까지 필요한 무음 길이 T를 정한다. 무음이 이어지는 동안 192 ms마다 다시 계산한다.
+      <span class="eq">T(p) = 300 ms (p ≥ 0.98) · 2,500 ms (p ≤ 0.3) · 그 사이는 종결어미 규칙 500 / 800 ms</span></li>
+    <li>인식기 파인튜닝(S3, S5, W4)의 손실은 정답 텍스트에 대한 토큰 단위 교차 엔트로피다. 코드: <code>participants/eot_model.py</code>, <code>scripts/eot_train.py</code>, <code>scripts/whisper_sft.py</code></li>
+  </ul>
+</div></div>
+<div class="box" id="howto"><div class="box-title">참가 방법</div><div class="box-body">
+  <p class="small">참가 시스템은 인식기와 엔드포인터 한 쌍이다. 둘 다 바꿔도 되고 한쪽만 바꿔도 된다. 설정 파일 하나로 실행부터 채점까지 된다.</p>
+  <ol class="steps">
+    <li><b>저장소와 평가셋 받기</b><span>평가 음성은 Hugging Face에 공개돼 있다(약 1 GB). <code>requirements.txt</code>에는 Qwen3-ASR와 Whisper(faster-whisper) 실행에 필요한 패키지가 들어 있다. Transformers 5.x가 필요한 인식기는 버전이 충돌하므로 별도 환경에 설치한다.</span>
+<pre><code>git clone https://github.com/ekgP525/asr-challenge && cd asr-challenge
+pip install -r requirements.txt
+hf download ekgP115/campusvoice-rt-eval --repo-type dataset --include manifest.jsonl audio.tar.gz --local-dir data/eval
+tar -xzf data/eval/audio.tar.gz -C data/eval</code></pre></li>
+    <li><b>설정 파일 만들기</b><span>기존 설정을 복사해 <code>system_id</code>와 바꿀 부분만 고친다. 모델은 <code>model</code>, 엔드포인터는 <code>endpointer</code> 키다. 직접 만든 인식기나 엔드포인터는 파이썬 클래스로 꽂는다.</span>
+<pre><code>cp participants/S1.json participants/MY1.json</code></pre></li>
+    <li><b>실행하고 채점하기</b><span>GPU 없이 흐름만 확인하려면 첫 명령에 <code>--mock --limit 20</code>을 붙인다.</span>
+<pre><code>python baseline/run_qwen3_asr.py --config participants/MY1.json --manifest data/eval/manifest.jsonl --audio-root data/eval --out-dir runs/MY1
+python evaluation/evaluate.py --config participants/MY1.json --manifest data/eval/manifest.jsonl --predictions runs/MY1/predictions.jsonl --latency runs/MY1/latency.jsonl --env runs/MY1/environment.json --hardware "측정한 GPU 이름"</code></pre></li>
+    <li><b>Pull Request로 제출하기</b><span>설정 파일, 추가한 코드, 결과 JSON(<code>results/MY1.json</code>)을 올린다. 새로 학습한 가중치는 내려받을 수 있는 주소와 sha256을 함께 적는다. 주최 측이 같은 설정과 가중치로 NVIDIA L4에서 다시 측정해 리더보드에 반영한다.</span></li>
+  </ol>
+  <ul class="plain small">
+    <li>지켜야 할 것: 평가셋을 학습이나 체크포인트 선택에 쓰지 않는다. 엔드포인터는 오디오와 인식 결과만 보고, manifest의 정답 시각이나 잡음 조건을 읽지 않는다.</li>
+    <li>학습에 쓸 수 있는 데이터를 만드는 스크립트(<code>data/scripts/build_train_set.py</code>)와 주최 측이 공개한 모델·종료 판별기를 그대로 써도 된다.</li>
+    <li>인터페이스와 예시 코드: <a href="https://github.com/ekgP525/asr-challenge/blob/main/participants/README.md">participants/README.md</a></li>
   </ul>
 </div></div></div>
 </section>
@@ -973,6 +1062,19 @@ $('#lb-toggle').addEventListener('click', e => {
   e.currentTarget.setAttribute('aria-pressed', full ? 'true' : 'false');
   e.currentTarget.textContent = full ? '간단히 보기' : '자세히 보기';
 });
+
+/* worked example of the ranking rule: the top system and the over-limit system with the lowest CER */
+(() => {
+  const ex = [ranked[0], [...over].sort((a, b) => a.cerNoisy - b.cerNoisy)[0]].filter(Boolean);
+  $('#rank-example').innerHTML = ex.map(r => {
+    const p = NOISY.map(k => r.cond[k].p90), mx = Math.max(...p), rk = ranked.indexOf(r) + 1;
+    const cell = v => `<td class="r num${v > CONFIG.latencyLimit ? ' bad' : ''}">${val(v, 3)}</td>`;
+    return `<tr><td style="white-space:nowrap"><b>${r.id}</b>${EXTERNAL[r.id] ? ' <span class="tag">다른 참가자</span>' : ''}</td>${p.map(cell).join('')}${cell(mx)}
+      <td style="white-space:nowrap">${r.withinLimit ? '<span class="tag pass">통과</span>' : '<span class="tag amber">초과</span>'}</td>
+      ${NOISY.map(k => `<td class="r num">${val(r.cond[k].cer, 2)}</td>`).join('')}<td class="r num"><b>${val(r.cerNoisy, 2)}</b></td>
+      <td style="white-space:nowrap">${rk ? rk + '위' : '순위 밖'}</td></tr>`;
+  }).join('');
+})();
 
 /* system notes: a row under the clicked system */
 $('#lb-rows').addEventListener('click', e => {
