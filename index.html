@@ -130,7 +130,6 @@ table.metrics td:first-child{white-space:nowrap;min-width:220px;padding-right:28
 .calc p{margin:0 0 8px;font-size:14px;color:var(--sub)}
 .eq{display:block;margin:8px 0;padding:8px 12px;border-radius:8px;background:var(--surface);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.7;overflow-x:auto;white-space:nowrap}
 .eq sub{font-size:.8em}
-td.bad{color:var(--amber-ink);background:var(--amber-soft);font-weight:600}
 .arch{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
 .arch>div{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;background:var(--bg)}
 .arch>div b{display:block;font-size:14px}
@@ -455,15 +454,6 @@ ol.refs li{margin:4px 0}
       <span class="eq">점수 = ( CER<sub>20</sub> + CER<sub>10</sub> + CER<sub>5</sub> + CER<sub>0</sub> ) ÷ 4</span>
       <p>점수가 같으면 잡음 4개 조건의 p90 평균이 짧은 쪽이 앞선다.</p>
     </div>
-  </div>
-  <div class="col">
-    <p class="small" style="margin-top:24px"><b>실제 예.</b> 지금 리더보드의 1위 시스템과, CER은 더 낮지만 순위 밖인 시스템이다. 관문을 넘은 칸은 색으로 표시했다.</p>
-  </div>
-  <div class="tablewrap">
-    <table class="small">
-      <thead><tr><th>시스템</th><th class="r">p90 지연 (초)<br>20 dB</th><th class="r">10 dB</th><th class="r">5 dB</th><th class="r">0 dB</th><th class="r">최댓값</th><th>관문</th><th class="r">CER<br>20 dB</th><th class="r">10 dB</th><th class="r">5 dB</th><th class="r">0 dB</th><th class="r">점수<br>(평균)</th><th>순위</th></tr></thead>
-      <tbody id="rank-example"></tbody>
-    </table>
   </div>
 </section>
 
@@ -1062,19 +1052,6 @@ $('#lb-toggle').addEventListener('click', e => {
   e.currentTarget.setAttribute('aria-pressed', full ? 'true' : 'false');
   e.currentTarget.textContent = full ? '간단히 보기' : '자세히 보기';
 });
-
-/* worked example of the ranking rule: the top system and the over-limit system with the lowest CER */
-(() => {
-  const ex = [ranked[0], [...over].sort((a, b) => a.cerNoisy - b.cerNoisy)[0]].filter(Boolean);
-  $('#rank-example').innerHTML = ex.map(r => {
-    const p = NOISY.map(k => r.cond[k].p90), mx = Math.max(...p), rk = ranked.indexOf(r) + 1;
-    const cell = v => `<td class="r num${v > CONFIG.latencyLimit ? ' bad' : ''}">${val(v, 3)}</td>`;
-    return `<tr><td style="white-space:nowrap"><b>${r.id}</b>${EXTERNAL[r.id] ? ' <span class="tag">다른 참가자</span>' : ''}</td>${p.map(cell).join('')}${cell(mx)}
-      <td style="white-space:nowrap">${r.withinLimit ? '<span class="tag pass">통과</span>' : '<span class="tag amber">초과</span>'}</td>
-      ${NOISY.map(k => `<td class="r num">${val(r.cond[k].cer, 2)}</td>`).join('')}<td class="r num"><b>${val(r.cerNoisy, 2)}</b></td>
-      <td style="white-space:nowrap">${rk ? rk + '위' : '순위 밖'}</td></tr>`;
-  }).join('');
-})();
 
 /* system notes: a row under the clicked system */
 $('#lb-rows').addEventListener('click', e => {
