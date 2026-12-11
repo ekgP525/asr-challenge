@@ -3,7 +3,7 @@
 #   install -> train set (same stages as colab_pipeline.sh) -> fine-tune Whisper -> CTranslate2 -> HF upload -> dev CER
 # Every stage is skipped if its output already exists, so re-running after a disconnect continues where it stopped
 # (the fine-tune resumes from $OUT/last). A VM that already ran colab_pipeline.sh has the train set; the stages are
-# then skipped. $OUT/last is also uploaded to the private repo $CKPT_REPO every $CKPT_STEPS steps: on a new VM (the
+# then skipped. $OUT/last is also uploaded to the repo $CKPT_REPO every $CKPT_STEPS steps: on a new VM (the
 # old one deleted) it is downloaded back and the fine-tune continues from there. The repo is deleted after the final
 # model is uploaded. Keep EPOCHS the same when continuing (the learning-rate schedule depends on it).
 #   nohup bash scripts/colab_whisper_ft.sh > w4.log 2>&1 &

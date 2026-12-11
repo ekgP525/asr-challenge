@@ -69,7 +69,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;bac
 .hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 figure.photo{margin:0;flex:0 0 auto}
 figure.photo img{display:block;height:220px;width:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);background:var(--surface)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:32px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:32px 0 0}
 .facts div{padding:12px 16px 12px 0}
 .facts dt{font-size:13px;color:var(--sub)}
 .facts dd{margin:0;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
@@ -327,7 +327,6 @@ ol.refs li{margin:4px 0}
     <div><dt>주 지표</dt><dd>잡음 4조건 평균 CER</dd></div>
     <div><dt>지연 제약</dt><dd>p90 최종 지연 ≤ 1.0초</dd></div>
     <div><dt>잡음 조건</dt><dd>SNR 20 / 10 / 5 / 0 dB</dd></div>
-    <div><dt>참가자</dt><dd>이다혜 202422051</dd></div>
   </dl>
 
   <figure class="timeline" aria-label="잡음 때문에 발화 종료 검출이 늦어져 최종 결과가 늦게 나오는 과정을 보여주는 예시">
@@ -710,6 +709,7 @@ ol.refs li{margin:4px 0}
     <a data-link="data" href="#"><b>Dataset</b><span>평가셋 manifest, 잡음 합성 스크립트, 라이선스 목록</span></a>
     <a data-link="evaluation" href="#"><b>Evaluation 코드</b><span>정규화기, CER, 스트리밍 지연·종료 검출·수정률 측정, 리더보드 생성</span></a>
     <a data-link="hfDataset" href="#"><b>평가 음성 (Hugging Face)</b><span>조건별 평가 오디오</span></a>
+    <a data-link="hfModels" href="#"><b>파인튜닝 모델 (Hugging Face)</b><span>S3·S5(Qwen3-ASR-0.6B), W4~W8b(Whisper large-v3-turbo)의 가중치. 종료 판별기는 저장소의 participants/eot_v1.pt</span></a>
     <a data-link="notebook" href="#"><b>재현 노트북</b><span>Colab L4에서 평가셋 다운로드부터 베이스라인·리더보드까지 실행</span></a>
   </div>
   <div class="col">
@@ -760,6 +760,7 @@ const CONFIG = {
     data:       "https://github.com/ekgP525/asr-challenge/tree/main/data",
     evaluation: "https://github.com/ekgP525/asr-challenge/tree/main/evaluation",
     hfDataset:  "https://huggingface.co/datasets/ekgP115/campusvoice-rt-eval",
+    hfModels:   "https://huggingface.co/models?search=ekgP115/campusvoice-rt",
     notebook:   "https://github.com/ekgP525/asr-challenge/blob/main/notebooks/reproduce_colab.ipynb"
   },
   latencyLimit: 1.0,

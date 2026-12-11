@@ -2,7 +2,7 @@
   "system_id": "S3",
   "model": "ekgP115/campusvoice-rt-s3-0.6b",
   "mode": "streaming",
-  "description": "S1b endpointer + Qwen3-ASR-0.6B fully fine-tuned on Zeroth/FLEURS train with disjoint FSD50K noise (data/scripts/build_train_set.py, scripts/colab_finetune.sh); model id = private HF checkpoint",
+  "description": "S1b endpointer + Qwen3-ASR-0.6B fully fine-tuned on Zeroth/FLEURS train with disjoint FSD50K noise (data/scripts/build_train_set.py, scripts/colab_finetune.sh); model id = HF checkpoint",
   "backend": "vllm",
   "gpu_memory_utilization": 0.8,
   "max_new_tokens": 256,

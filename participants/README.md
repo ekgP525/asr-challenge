@@ -87,7 +87,7 @@ GPU 없이 파이프라인만 확인하려면 `--mock --limit 20`을 붙입니�
 | W1 | Whisper large-v3-turbo (faster-whisper, 오프라인) + S1 종료 임계값(텍스트 미사용, 무음 500 ms) | 잡음 평균 CER 18.22, 제약 통과 (p90 최대 0.91 s) |
 | W2 | Whisper large-v3-turbo 청크 방식(버퍼 전체를 1 s마다 다시 인식) + S1 엔드포인터 | 잡음 평균 CER 14.97로 가장 낮지만 지연 초과 (p90 5 dB 1.002 s, 0 dB 1.034 s) |
 | W3 | W2에서 미완결 문장 대기 700 → 600 ms | 잡음 평균 CER 16.37, 제약 통과. 0 dB p90이 0.997 s라 여유는 3 ms뿐이고, 일찍 자르는 발화가 늘어 W2보다 CER이 1.4 높다 |
-| W4 | W3 + S3와 같은 학습셋(`train_v3.jsonl`)으로 전체 파인튜닝한 Whisper large-v3-turbo (`scripts/whisper_sft.py`, `scripts/colab_whisper_ft.sh`, `notebooks/finetune_whisper_colab.ipynb`). 학습 뒤 CTranslate2로 변환해 비공개 HF 레포에 올린다 | 잡음 평균 CER 14.71로 모든 조건에서 W3보다 낮다(0 dB 27.72 → 24.38). 0 dB p90이 1.0019 s라 제약을 1.9 ms 넘는다. dev(엔드포인터 없는 비교)에서는 차이가 없었다(4.05 → 4.12) |
+| W4 | W3 + S3와 같은 학습셋(`train_v3.jsonl`)으로 전체 파인튜닝한 Whisper large-v3-turbo (`scripts/whisper_sft.py`, `scripts/colab_whisper_ft.sh`, `notebooks/finetune_whisper_colab.ipynb`). 학습 뒤 CTranslate2로 변환해 HF 레포에 올린다(가중치 공개: `ekgP115/campusvoice-rt-w4-turbo`) | 잡음 평균 CER 14.71로 모든 조건에서 W3보다 낮다(0 dB 27.72 → 24.38). 0 dB p90이 1.0019 s라 제약을 1.9 ms 넘는다. dev(엔드포인터 없는 비교)에서는 차이가 없었다(4.05 → 4.12) |
 | W4b | W4에서 완결 문장 대기 500 → 480 ms, 미완결 문장 대기 600 → 620 ms. W4의 부분결과를 재생한 추정(`endpointer_eval.py --replay runs/W4/latency.jsonl`, `endpointer_whatif.py`; 600 ms 재생은 실측 p90 1.002 s, CER 14.69를 재현): 미완결 대기만 줄이면 560 ms에서 CER 15.38 / p90 0.996 s, 500 ms에서 16.76 / 0.985 s로 지연은 거의 안 줄고 CER만 오른다. 종료 후 최종 디코드(버퍼 전체 재인식)가 p90 0.40 s라서다. 완결 대기를 480 ms로 줄이면 600 ms에서 15.07 / 0.979 s, 620 ms에서 14.35 / 0.979 s, 650 ms에서 14.22 / 0.984 s, 680 ms 이상은 제약 초과(1.006 s) | 실측: 잡음 평균 CER 14.08(W4 14.71), 0 dB p90 1.0044 s로 제약을 4.4 ms 넘는다. 재생 추정(0.979 s)보다 25 ms 길었다. 10 dB·5 dB p90도 W4보다 0.02~0.03 s 늘어, 이 여유 폭에서는 재생 추정으로 대기값을 고를 수 없다 |
 | W6 | W4 가중치로 최종 디코드를 생략하는 청크 방식(`asr_models.FasterWhisper`의 `reuse_partial_ms`). 부분 인식을 0.5 s마다 하고, 엔드포인터가 종료 직전 무음 길이(`trailing_silence`)를 알려 주면 마지막 부분 인식이 그 무음을 64 ms 이상 들은 경우 그 텍스트를 최종 결과로 쓴다. W4의 종료 후 꼬리(최종 디코드 중앙값 0.24 s, p90 0.40 s)를 없애고 그만큼 미완결 문장 대기를 800 ms로 늘린다 | 잡음 평균 CER 12.27, 제약 통과(p90 최대 0.842 s). W4 대비 p90은 조건마다 0.16~0.19 s 줄었고(p50 0.74~0.77 → 0.53~0.56 s), CER은 모든 조건에서 낮다(clean 8.50 → 6.18, 0 dB 24.38 → 21.29). 0 dB 조기 종료는 19.3 → 15.3%. 디코드가 두 배라 RTFx는 7.0 → 4.0 |
 | W7b | W4 인식기 + 학습한 종료 판별기(`eot_endpointer.EotEndpointer`, 분류기 `eot_v1.pt`). 무음 250 ms에서 분류기가 최근 3 s의 소리로 종료 확률을 내고 192 ms마다 다시 낸다. 0.98 이상이면 무음 300 ms에서 종료, 0.3 이하이면 최대 2.5 s 대기, 그 사이는 종결어미 규칙(500/800 ms). 분류기는 Whisper-tiny 인코더 + 주의 풀링(7.7 M)이고 Zeroth·FLEURS train + 학습용 잡음으로 만든 판단 지점 18.9만 개로 학습(`scripts/colab_eot.sh`) | 잡음 평균 CER **9.03**, 제약 통과(p90 최대 0.971 s, 여유 29 ms). W4 대비 0 dB 조기 종료 19.3 → 8.7%, 종료 검출 지연 중앙값 0.49~0.52 → 0.30~0.35 s. 재생 추정 9.09 / 0.931 s |
@@ -172,7 +172,7 @@ TRAIN=data/train/train_v3.jsonl RUN=v3 MODEL=Qwen/Qwen3-ASR-0.6B HF_REPO=<user>/
 ```
 
 학습은 Qwen3-ASR 공식 `finetuning/qwen3_asr_sft.py`(전체 파라미터 SFT)를 `scripts/sft_patched.py`로 감싸서 돌리고, 마지막
-체크포인트를 비공개 HF 레포에 올려 `participants/S3.json`의 `model`로 지정한다.
+체크포인트를 HF 레포에 올려 `participants/S3.json`의 `model`로 지정한다.
 
 ### 1차 학습(2026-11-13)에서 배운 것
 

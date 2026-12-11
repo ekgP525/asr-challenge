@@ -2,7 +2,7 @@
   "system_id": "W4",
   "model": "ekgP115/campusvoice-rt-w4-turbo",
   "mode": "streaming",
-  "description": "W3 with Whisper large-v3-turbo fully fine-tuned on Zeroth/FLEURS train with disjoint FSD50K noise plus truncated-audio pairs (scripts/whisper_sft.py, scripts/colab_whisper_ft.sh); model id = private HF repo with the CTranslate2 files",
+  "description": "W3 with Whisper large-v3-turbo fully fine-tuned on Zeroth/FLEURS train with disjoint FSD50K noise plus truncated-audio pairs (scripts/whisper_sft.py, scripts/colab_whisper_ft.sh); model id = HF repo with the CTranslate2 files",
   "asr": {
     "module": "participants.asr_models",
     "class": "FasterWhisper",
