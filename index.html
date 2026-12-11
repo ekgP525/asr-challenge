@@ -354,9 +354,9 @@ ol.refs li{margin:4px 0}
 </div></div>
   </div>
   <div class="box demo" id="demo-intro">
-    <div class="demo-head"><div><b>잡음이 없을 때와 있을 때</b><span>같은 발화, 같은 시스템. 조용한 음성과 잡음이 섞인 음성을 차례로 재생</span></div><span class="tag amber">Clean → 사람들 말소리 · SNR 0 dB</span><span class="tag">S1b</span></div>
-    <video controls preload="metadata" playsinline data-demo="demo_0_noise.mp4"></video>
-    <p class="demo-note">조용할 때는 문장 전체를 맞게 쓰고 말 끝 0.71초 뒤에 확정한다. 잡음이 섞이면 문장 중간의 쉼에서 말이 끝났다고 판단해 1.71초 일찍 끊고, 들은 부분도 "수업 시간표가 발견됨"으로 틀린다.</p>
+    <div class="demo-head"><div><b>잡음이 없을 때와 있을 때</b><span>같은 음성, 같은 시스템(베이스라인). 조용한 음성과 잡음이 섞인 음성을 차례로 재생</span></div><span class="tag amber">Clean → 사람들 말소리 · SNR 0 dB</span><span class="tag">B4</span></div>
+    <video controls preload="metadata" playsinline data-demo="demo_0_baseline.mp4"></video>
+    <p class="demo-note">조용할 때는 문장 전체를 맞게 쓰고 말 끝 0.64초 뒤에 확정한다. 잡음이 섞이면 "삼 제품값 가격이랑 절대품값 가격은 어떻게 구분이요"로 무너지고, 말 끝을 찾지 못해 음성이 끝난 2.56초 뒤에야 확정한다.</p>
   </div>
   <div class="col">
 <div class="box"><div class="box-title">목표</div><div class="box-body">
@@ -657,28 +657,32 @@ ol.refs li{margin:4px 0}
 <section id="demo" class="band band-soft">
   <div class="col">
     <div class="sec-head"><h2>데모</h2></div>
-    <p>캠퍼스 시나리오 발화를 각 시스템에 넣었을 때의 실측 로그(NVIDIA L4)를 그대로 재생한 영상이다. 평가 음성이 재생되는 동안 부분결과, 종료 판단, 최종 결과가 기록된 시각에 나타난다. 잡음이 없을 때와 있을 때를 비교한 영상은 <a href="#demo-intro">개요</a>에 있다.</p>
+    <p>캠퍼스 시나리오 발화를 각 시스템에 넣었을 때의 실측 로그(NVIDIA L4)를 그대로 재생한 영상이다. 평가 음성이 재생되는 동안 부분결과, 종료 판단, 최종 결과가 기록된 시각에 나타난다. 영상에 쓴 잡음은 모두 CC0 클립이다. 잡음이 없을 때와 있을 때를 비교한 영상은 <a href="#demo-intro">개요</a>에 있다.</p>
   </div>
   <div class="box demo" id="demo-1">
-    <div class="demo-head"><span class="demo-n">1</span><div><b>종료 판단</b><span>같은 음성, 같은 인식기, 엔드포인터만 교체</span></div><span class="tag amber">사람들 말소리 · SNR 0 dB</span><span class="tag">B4 · S1b</span></div>
-    <video controls preload="metadata" playsinline data-demo="demo_1_endpointer.mp4"></video>
-    <p class="demo-note">B4는 "학점인데," 뒤의 쉼에서 종료해 말이 끝나기 2.14초 전에 끊는다. S1b는 "…인데"가 문장 끝이 아니라고 보고 기다려 문장 전체를 말 끝 0.68초 뒤에 확정한다.</p>
+    <div class="demo-head"><span class="demo-n">1</span><div><b>엔드포인터 규칙</b><span>같은 음성, 같은 인식기, 엔드포인터만 교체</span></div><span class="tag amber">사람들 말소리 · SNR 0 dB</span><span class="tag">B4 · S1b</span></div>
+    <video controls preload="metadata" playsinline data-demo="demo_1_endpointer_rule.mp4"></video>
+    <p class="demo-note">B4는 말 끝 2.08초 뒤, S1b는 0.69초 뒤에 확정한다. 글자는 둘 다 "과목이랑"을 "검은이랑"으로 틀린다.</p>
   </div>
   <div class="box demo" id="demo-2">
-    <div class="demo-head"><span class="demo-n">2</span><div><b>잡음 파인튜닝</b><span>같은 음성, 원본 모델과 잡음 합성 음성으로 파인튜닝한 모델</span></div><span class="tag amber">사람들 말소리 · SNR 0 dB</span><span class="tag">S1b · S3b</span></div>
-    <video controls preload="metadata" playsinline data-demo="demo_2_noise_ft.mp4"></video>
-    <p class="demo-note">원본 모델은 들은 부분을 "수업 시간표가 변경."으로 바꿔 쓰고, 파인튜닝한 모델은 "수업 시간표가 바뀌었는데"로 맞게 쓴다. 두 시스템 모두 쉼에서 말이 끝났다고 판단해 뒷부분은 놓친다.</p>
-    <p class="small muted">잡음 음원: Freesound 84718 "annoucement-1-Liceu.wav" (xserra), CC BY 3.0. 나머지 영상의 잡음은 CC0 클립이다.</p>
+    <div class="demo-head"><span class="demo-n">2</span><div><b>인식기 파인튜닝</b><span>1번과 같은 음성, 인식기만 파인튜닝</span></div><span class="tag amber">사람들 말소리 · SNR 0 dB</span><span class="tag">S1b · S5</span></div>
+    <video controls preload="metadata" playsinline data-demo="demo_2_finetune.mp4"></video>
+    <p class="demo-note">S1b의 "검은이랑"이 S5에서 "과목이랑"으로 맞는다. S5는 말 끝 0.97초 뒤에 확정한다.</p>
   </div>
   <div class="box demo" id="demo-3">
-    <div class="demo-head"><span class="demo-n">3</span><div><b>캠퍼스 용어 학습</b><span>같은 음성, 낭독 음성만 학습한 모델과 학사 용어 문장까지 학습한 모델</span></div><span class="tag amber">사람들 말소리 · SNR 20 dB</span><span class="tag">S3b · S5</span></div>
-    <video controls preload="metadata" playsinline data-demo="demo_3_campus_ft.mp4"></video>
-    <p class="demo-note">낭독 음성만 학습한 모델은 "유학 신청하고", 학사 용어 문장까지 학습한 모델은 "휴학 신청하고"로 받아쓴다. 둘 다 말 끝 0.8초 뒤에 확정한다.</p>
+    <div class="demo-head"><span class="demo-n">3</span><div><b>모델 교체</b><span>같은 음성, 인식기를 Qwen에서 Whisper로 교체</span></div><span class="tag amber">사람들 말소리 · SNR 0 dB</span><span class="tag">S5 · W6</span></div>
+    <video controls preload="metadata" playsinline data-demo="demo_3_model.mp4"></video>
+    <p class="demo-note">S5는 "등록금 보증서", W6는 "등록금 고지서"로 받아쓴다. 이 음성에서는 두 시스템 모두 1.0초를 넘겨 확정한다(1.29초, 1.18초).</p>
   </div>
   <div class="box demo" id="demo-4">
-    <div class="demo-head"><span class="demo-n">4</span><div><b>모델 비교</b><span>같은 음성, 인식기만 교체</span></div><span class="tag amber">바람 소리 · SNR 0 dB</span><span class="tag">S1b · S5 · W3 · W6 · N1 · V1</span></div>
-    <video controls preload="metadata" playsinline data-demo="demo_4_models.mp4"></video>
-    <p class="demo-note">Qwen 원본(S1b)과 Whisper 계열(W3, W6)은 글자가 맞다. 파인튜닝한 Qwen(S5), Nemotron(N1), Voxtral(V1)은 "개절학기"로 틀리고, Voxtral은 말 끝 1.82초 뒤에야 확정한다.</p>
+    <div class="demo-head"><span class="demo-n">4</span><div><b>종료 판단 학습</b><span>같은 음성, 같은 인식기, 종료 판단만 규칙에서 학습한 판별기로 교체</span></div><span class="tag amber">바람 소리 · SNR 0 dB</span><span class="tag">W6 · W8b</span></div>
+    <video controls preload="metadata" playsinline data-demo="demo_4_eot.mp4"></video>
+    <p class="demo-note">W6는 바람 소리를 말로 듣고 학생이 말을 시작하기 0.70초 전에 "고맙습니다"로 끝낸다. W8b는 끝까지 듣고 말 끝 0.66초 뒤에 문장 전체를 확정한다.</p>
+  </div>
+  <div class="box demo" id="demo-5">
+    <div class="demo-head"><span class="demo-n">5</span><div><b>다섯 단계</b><span>같은 음성을 다섯 시스템에 동시에</span></div><span class="tag amber">사람들 말소리 · SNR 0 dB</span><span class="tag">B4 · S1b · S5 · W6 · W8b</span></div>
+    <video controls preload="metadata" playsinline data-demo="demo_5_all.mp4"></video>
+    <p class="demo-note">확정 시각이 말 끝 2.60초 → 1.23초 → 1.16초 → 1.04초 → 0.95초로 줄어든다. 글자는 B4만 "수광신천"으로 틀리고, 1.0초 안에 확정하는 것은 W8b뿐이다.</p>
   </div>
   <div class="box" id="demo-summary">
     <div class="box-title">정리: 본 평가셋 잡음 평균 CER</div>
