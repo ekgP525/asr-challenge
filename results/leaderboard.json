@@ -276,6 +276,279 @@
     },
     {
       "rank": 4,
+      "system_id": "H4",
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "mode": "streaming",
+      "endpointer": "custom:participants.hellcat_endpointer.HellcatEndpointer",
+      "noisy_cer": 9.92,
+      "noisy_p90": 0.8594,
+      "noisy_p90_max": 0.8905,
+      "clean_cer": 3.98,
+      "cond": {
+        "clean": {
+          "cer": 3.98,
+          "p50": 0.7896,
+          "p90": 0.8482,
+          "endpoint": 0.776,
+          "early_cut": 1.65,
+          "revision": 37.04,
+          "first_partial": 0.5773,
+          "premature_partial": 2.59,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 8.97,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 4.32,
+          "p50": 0.7929,
+          "p90": 0.8853,
+          "endpoint": 0.784,
+          "early_cut": 1.89,
+          "revision": 39.4,
+          "first_partial": 0.5776,
+          "premature_partial": 3.54,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 8.97,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 6.86,
+          "p50": 0.6581,
+          "p90": 0.834,
+          "endpoint": 0.64,
+          "early_cut": 3.3,
+          "revision": 45.45,
+          "first_partial": 0.5781,
+          "premature_partial": 7.31,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 9.17,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 10.47,
+          "p50": 0.5847,
+          "p90": 0.828,
+          "endpoint": 0.56,
+          "early_cut": 5.42,
+          "revision": 51.59,
+          "first_partial": 0.5784,
+          "premature_partial": 7.78,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 9.3,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 18.04,
+          "p50": 0.5341,
+          "p90": 0.8905,
+          "endpoint": 0.516,
+          "early_cut": 10.85,
+          "revision": 59.55,
+          "first_partial": 0.6773,
+          "premature_partial": 6.6,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 9.59,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 9.19,
+      "meets_latency_constraint": true,
+      "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": 5,
+      "system_id": "H5",
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "mode": "streaming",
+      "endpointer": "custom:participants.hellcat_endpointer.HellcatEndpointer",
+      "noisy_cer": 10.05,
+      "noisy_p90": 0.8484,
+      "noisy_p90_max": 0.8857,
+      "clean_cer": 3.97,
+      "cond": {
+        "clean": {
+          "cer": 3.97,
+          "p50": 0.7907,
+          "p90": 0.8482,
+          "endpoint": 0.776,
+          "early_cut": 1.65,
+          "revision": 37.21,
+          "first_partial": 0.5788,
+          "premature_partial": 2.59,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 8.82,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 4.34,
+          "p50": 0.7929,
+          "p90": 0.8857,
+          "endpoint": 0.78,
+          "early_cut": 1.89,
+          "revision": 39.49,
+          "first_partial": 0.5787,
+          "premature_partial": 3.77,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 8.83,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 7.35,
+          "p50": 0.6235,
+          "p90": 0.8238,
+          "endpoint": 0.608,
+          "early_cut": 4.01,
+          "revision": 45.63,
+          "first_partial": 0.5788,
+          "premature_partial": 7.31,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 9.09,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 10.58,
+          "p50": 0.5441,
+          "p90": 0.8174,
+          "endpoint": 0.52,
+          "early_cut": 5.9,
+          "revision": 51.27,
+          "first_partial": 0.5796,
+          "premature_partial": 7.55,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 9.19,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 17.94,
+          "p50": 0.4975,
+          "p90": 0.8666,
+          "endpoint": 0.484,
+          "early_cut": 10.85,
+          "revision": 59.47,
+          "first_partial": 0.6777,
+          "premature_partial": 6.6,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 9.44,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 9.07,
+      "meets_latency_constraint": true,
+      "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": 6,
+      "system_id": "H2",
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "mode": "streaming",
+      "endpointer": "custom:participants.hellcat_endpointer.HellcatEndpointer",
+      "noisy_cer": 11.1,
+      "noisy_p90": 0.8093,
+      "noisy_p90_max": 0.8786,
+      "clean_cer": 5.2,
+      "cond": {
+        "clean": {
+          "cer": 5.2,
+          "p50": 0.7665,
+          "p90": 0.8309,
+          "endpoint": 0.676,
+          "early_cut": 2.59,
+          "revision": 43.9,
+          "first_partial": 0.5781,
+          "premature_partial": 3.07,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 8.56,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 5.86,
+          "p50": 0.7249,
+          "p90": 0.8195,
+          "endpoint": 0.632,
+          "early_cut": 3.3,
+          "revision": 43.24,
+          "first_partial": 0.5782,
+          "premature_partial": 3.54,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 8.62,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 8.33,
+          "p50": 0.5968,
+          "p90": 0.7675,
+          "endpoint": 0.51,
+          "early_cut": 4.95,
+          "revision": 48.81,
+          "first_partial": 0.5782,
+          "premature_partial": 6.84,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 8.81,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 11.67,
+          "p50": 0.554,
+          "p90": 0.7716,
+          "endpoint": 0.454,
+          "early_cut": 7.31,
+          "revision": 55.04,
+          "first_partial": 0.5789,
+          "premature_partial": 6.84,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 8.88,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 18.54,
+          "p50": 0.5138,
+          "p90": 0.8786,
+          "endpoint": 0.424,
+          "early_cut": 10.85,
+          "revision": 61.0,
+          "first_partial": 0.677,
+          "premature_partial": 6.84,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 9.02,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 8.77,
+      "meets_latency_constraint": true,
+      "hardware": "NVIDIA L4"
+    },
+    {
+      "rank": 7,
       "system_id": "S6",
       "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
       "mode": "streaming",
@@ -366,7 +639,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 5,
+      "rank": 8,
       "system_id": "W6",
       "model": "ekgP115/campusvoice-rt-w4-turbo",
       "mode": "streaming",
@@ -457,7 +730,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 6,
+      "rank": 9,
       "system_id": "S5",
       "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
       "mode": "streaming",
@@ -548,7 +821,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 7,
+      "rank": 10,
       "system_id": "S5b",
       "model": "ekgP115/campusvoice-rt-s3-0.6b-v4",
       "mode": "streaming",
@@ -639,7 +912,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 8,
+      "rank": 11,
       "system_id": "S3b",
       "model": "ekgP115/campusvoice-rt-s3-0.6b",
       "mode": "streaming",
@@ -730,7 +1003,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 9,
+      "rank": 12,
       "system_id": "S1b",
       "model": "Qwen/Qwen3-ASR-0.6B",
       "mode": "streaming",
@@ -821,7 +1094,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 10,
+      "rank": 13,
       "system_id": "W3",
       "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
       "mode": "streaming",
@@ -912,7 +1185,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 11,
+      "rank": 14,
       "system_id": "W5",
       "model": "ekgP115/campusvoice-rt-w4-turbo",
       "mode": "offline",
@@ -1003,7 +1276,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 12,
+      "rank": 15,
       "system_id": "S1",
       "model": "Qwen/Qwen3-ASR-0.6B",
       "mode": "streaming",
@@ -1094,7 +1367,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 13,
+      "rank": 16,
       "system_id": "W1",
       "model": "deepdml/faster-whisper-large-v3-turbo-ct2",
       "mode": "offline",
@@ -1185,7 +1458,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 14,
+      "rank": 17,
       "system_id": "S2",
       "model": "Qwen/Qwen3-ASR-1.7B",
       "mode": "streaming",
@@ -1276,7 +1549,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 15,
+      "rank": 18,
       "system_id": "N1",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "streaming",
@@ -1367,7 +1640,7 @@
       "hardware": "NVIDIA L4"
     },
     {
-      "rank": 16,
+      "rank": 19,
       "system_id": "N0",
       "model": "nvidia/nemotron-3.5-asr-streaming-0.6b",
       "mode": "offline",
@@ -1459,6 +1732,97 @@
     }
   ],
   "other": [
+    {
+      "rank": null,
+      "system_id": "H14",
+      "model": "FunAudioLLM/SenseVoiceSmall",
+      "mode": "streaming",
+      "endpointer": "custom:participants.hellcat_eot_endpointer.HellcatEotEndpointer",
+      "noisy_cer": 8.16,
+      "noisy_p90": 1.1284,
+      "noisy_p90_max": 1.1614,
+      "clean_cer": 2.62,
+      "cond": {
+        "clean": {
+          "cer": 2.62,
+          "p50": 1.0734,
+          "p90": 1.1391,
+          "endpoint": 0.772,
+          "early_cut": 1.42,
+          "revision": 39.53,
+          "first_partial": 0.5799,
+          "premature_partial": 2.12,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 6.95,
+          "n_latency": 424
+        },
+        "snr20": {
+          "cer": 3.25,
+          "p50": 1.0747,
+          "p90": 1.1614,
+          "endpoint": 0.78,
+          "early_cut": 1.89,
+          "revision": 41.45,
+          "first_partial": 0.5797,
+          "premature_partial": 3.77,
+          "n": 424,
+          "start_err": -0.018,
+          "missed": 0.0,
+          "rtfx": 6.95,
+          "n_latency": 424
+        },
+        "snr10": {
+          "cer": 5.59,
+          "p50": 0.8924,
+          "p90": 1.1226,
+          "endpoint": 0.594,
+          "early_cut": 3.54,
+          "revision": 47.83,
+          "first_partial": 0.5803,
+          "premature_partial": 6.84,
+          "n": 424,
+          "start_err": -0.01,
+          "missed": 0.0,
+          "rtfx": 7.2,
+          "n_latency": 424
+        },
+        "snr5": {
+          "cer": 8.32,
+          "p50": 0.7859,
+          "p90": 1.0781,
+          "endpoint": 0.488,
+          "early_cut": 4.48,
+          "revision": 54.0,
+          "first_partial": 0.5802,
+          "premature_partial": 7.78,
+          "n": 424,
+          "start_err": -0.002,
+          "missed": 0.0,
+          "rtfx": 7.33,
+          "n_latency": 424
+        },
+        "snr0": {
+          "cer": 15.47,
+          "p50": 0.7301,
+          "p90": 1.1515,
+          "endpoint": 0.452,
+          "early_cut": 6.13,
+          "revision": 62.6,
+          "first_partial": 0.6791,
+          "premature_partial": 6.84,
+          "n": 424,
+          "start_err": 0.01,
+          "missed": 0.0,
+          "rtfx": 7.34,
+          "n_latency": 424
+        }
+      },
+      "rtfx": 7.15,
+      "meets_latency_constraint": false,
+      "hardware": "NVIDIA L4"
+    },
     {
       "rank": null,
       "system_id": "S3",
